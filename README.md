@@ -4,8 +4,11 @@ Backtesting the PD estimates of five big Canadian banks against the defaults the
 
 ## In plain words
 
-TODO: three short sentences that a person with no technical background can follow.
-Say what goes in, what comes out, and why someone would care.
+Each year, big banks publish the default rate they predicted for each group of retail
+borrowers, next to the share that really defaulted. This repo reads those tables from
+five Canadian banks' public reports and tests each group for more defaults than
+predicted. It is a check anyone can rerun from public files, and it does not rank the
+banks.
 
 ## Try it
 
@@ -22,18 +25,37 @@ saved page text in `data/interim/`. Neither is in git.
 
 ## Result
 
-TODO: one number with its [confidence interval](docs/glossary.md#confidence-interval),
-compared against a simple [baseline](docs/glossary.md#baseline). Every number here
-needs a row in [CLAIMS.md](CLAIMS.md) that points to `reports/metrics.json`.
+Fiscal 2025, five banks, 146 retail PD bands tested with a one-sided
+[Jeffreys interval](docs/glossary.md#jeffreys-interval) test: 118 green, 4 amber and 24
+red. If every PD were right and defaults were independent, about 7.3 bands would come
+up amber or red by chance. So the count is well above chance. Defaults are not
+independent, though, so the true chance count is higher than 7.3, and the gap is
+smaller than it looks.
 
-TODO: one chart, with a caption that says what to notice.
+At the portfolio level the picture turns around. In 20 of 23 retail portfolios, there
+were fewer defaults than the PDs predicted in total. The red bands sit inside portfolios
+that are conservative overall. A PD set to a long-run average can do this in a calm
+year: too high in some bands and too low in others.
+
+The first full run counted 27 red bands. Three of those came from bands whose PD was
+printed as 0.00%. That zero means the band had no obligors left at the year end. A dated <!-- not-a-claim -->
+change to the plan now leaves those bands untested. Both counts are in
+[CLAIMS.md](CLAIMS.md).
+
+![TD retail PD bands, fiscal 2025](docs/img/cr9_td.png)
+
+What to notice: in TD's credit card portfolio (Qualifying Revolving Retail), six of seven
+bands sit just above the diagonal and are red. With millions of accounts per band, even
+a small gap between the PD and the default rate is far outside what chance allows.
 
 ## How I worked
 
 - Evaluation plan, written before any results: [docs/eval_plan.md](docs/eval_plan.md)
-  (TODO: the commit hash that added it).
+  (commit `192ff8c`). The three dated changes, all made before or right after the first
+  run, are listed at its end.
 - Decision records: [docs/decisions/](docs/decisions/).
-- Error analysis: TODO: link.
+- Band by band results, each with its source file and page:
+  [reports/backtest_bands.csv](reports/backtest_bands.csv).
 - How ready it is for production, scored against Breck et al.'s checklist:
   [docs/ml_test_score.md](docs/ml_test_score.md).
 
@@ -41,14 +63,24 @@ TODO: one chart, with a caption that says what to notice.
 
 ```mermaid
 flowchart LR
-    A[Input] --> B[Model] --> C[Output]
+    A[Bank PDFs] --> B[CR9 page text] --> C[One parser per bank] --> D[bands.csv]
+    D --> E[Jeffreys test per band] --> F[Summary, charts, page]
 ```
 
-TODO: five lines of text that explain the diagram.
+Each bank's report is a PDF. `make data` pulls the text of the CR9 pages and runs that
+bank's own parser, which checks every row against the page totals. The result is one
+table of PD bands with the file and page each row came from. `make eval` tests each
+retail band, counts the colours against what chance would give, and draws one chart per
+bank. The page in `site/` is built from those files and is not published.
 
 ## What's weak
 
-TODO: the main weaknesses, ranked by how much each could change the result.
+1. Defaults are treated as independent, so the chance count of 7.3 is too low and the
+   red count looks more surprising than it is.
+2. One year of data per bank, apart from National Bank. A single year cannot tell a
+   wrong PD from a long-run PD meeting an unusual year.
+3. BMO is missing: its report would not download, so the test covers five banks.
+
 The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 
 ## Docs
@@ -72,6 +104,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 | `docs/` | Evaluation plan, decisions, glossary and the four kinds of docs |
 | `Makefile` | One command for each step: setup, lint, test, eval, demo |
 | `reports/` | Generated results, including metrics.json |
+| `site/` | The static page with one chart per bank, built by `make eval` and not published |
 | `src/` | The package code |
 | `tests/` | Unit and data tests |
 | `tools/` | Checks for claims, readability, writing style and links |

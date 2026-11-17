@@ -22,7 +22,7 @@ data:
 	$(RUN) python -m $(PKG).build
 
 eval:
-	@echo "evaluation not built yet; see docs/eval_plan.md"
+	$(RUN) python -m $(PKG).report
 
 demo:
 	$(RUN) python -m $(PKG).demo

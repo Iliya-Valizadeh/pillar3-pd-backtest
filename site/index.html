@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pillar 3 PD backtest</title>
+<style>
+:root { --bg: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151514; --ink: #f2f1ec; --ink2: #b9b8b1; }
+  img { background: #fcfcfb; border-radius: 6px; }
+}
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 8px; }
+.note { color: var(--ink2); font-size: 0.92rem; }
+img { width: 100%; height: auto; display: block; margin: 12px 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Do published PDs match the defaults banks later report?</h1>
+<p>Each big Canadian bank publishes, once a year, its predicted default rate (PD) for
+each group of retail borrowers next to the share that actually defaulted. This page
+puts the two side by side for fiscal 2025, using table CR9 of
+each bank's own Pillar 3 report. Banks: CIBC, National Bank, RBC, Scotiabank, TD.</p>
+<p>Across all 146 retail bands tested: 118 green,
+4 amber and 24 red. If every PD were right and defaults
+were independent, about 7.3 amber or red
+bands would show up by chance alone. Defaults are not independent: a bad year raises
+them in many accounts at once, so amber and red come up more often than this even when
+a PD is right.</p>
+<p class="note">Banks count obligors in different ways, and one uses its own PD bands,
+so the charts are not comparable across banks and the page does not rank them. A red
+band means more defaults than the published PD allows for in that year. It does not
+show that a model is wrong: banks may set PDs to a long-run average over a full
+cycle.</p>
+<section>
+<h2>CIBC</h2>
+<p class="note">Unit: accounts (retail). 22 bands tested: 16 green,
+0 amber, 6 red. About 1.1 amber or red bands would be
+expected by chance alone if every PD were right and defaults were independent.</p>
+<img src="img/cr9_cibc.png" alt="CIBC: published PD against the observed
+default rate for each retail PD band, with Jeffreys intervals.">
+</section>
+<section>
+<h2>National Bank</h2>
+<p class="note">Unit: accounts (retail). 28 bands tested: 27 green,
+1 amber, 0 red. About 1.4 amber or red bands would be
+expected by chance alone if every PD were right and defaults were independent.</p>
+<img src="img/cr9_national_bank.png" alt="National Bank: published PD against the observed
+default rate for each retail PD band, with Jeffreys intervals.">
+</section>
+<section>
+<h2>RBC</h2>
+<p class="note">Unit: borrowers in each PD band (a retail borrower can repeat across bands). 36 bands tested: 31 green,
+0 amber, 5 red. About 1.9 amber or red bands would be
+expected by chance alone if every PD were right and defaults were independent.</p>
+<img src="img/cr9_rbc.png" alt="RBC: published PD against the observed
+default rate for each retail PD band, with Jeffreys intervals.">
+</section>
+<section>
+<h2>Scotiabank</h2>
+<p class="note">Unit: accounts. 25 bands tested: 18 green,
+2 amber, 5 red. About 1.2 amber or red bands would be
+expected by chance alone if every PD were right and defaults were independent.</p>
+<img src="img/cr9_scotiabank.png" alt="Scotiabank: published PD against the observed
+default rate for each retail PD band, with Jeffreys intervals.">
+</section>
+<section>
+<h2>TD</h2>
+<p class="note">Unit: not stated for retail. 35 bands tested: 26 green,
+1 amber, 8 red. About 1.7 amber or red bands would be
+expected by chance alone if every PD were right and defaults were independent.</p>
+<img src="img/cr9_td.png" alt="TD: published PD against the observed
+default rate for each retail PD band, with Jeffreys intervals.">
+</section>
+<p class="note">Source: each bank's fiscal Q4 Pillar 3 or Supplementary Regulatory
+Capital Disclosure, table CR9. Test: one-sided Jeffreys test. Built from the repo's
+reports. Not published.</p>
+</main>
+</body>
+</html>

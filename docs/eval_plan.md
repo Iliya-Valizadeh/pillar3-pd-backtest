@@ -143,4 +143,28 @@ PDF, PDF page and table title it came from.
 
 ## Changes to this plan
 
-None yet.
+2026-11-16, after parsing and before any default rate was computed. Three facts about
+the printed tables needed a rule the plan did not have.
+
+- RBC prints "Retail residential mortgages" as the sum of its insured, uninsured and
+  HELOC rows. Rows marked as a sum of other rows are left out of the test and the
+  summaries, so no default is counted twice.
+- At CIBC, six retail bands print a dash for the start count, and some of them print
+  no PD. They have no obligors at the start, so they get no colour, as the plan
+  already says for `n = 0`. One of them, SME retail 0.14 to < 0.35, prints 2 defaults <!-- not-a-claim -->
+  and 1 new default against that dash. That breaks the parsing check `g - h <= e`. The <!-- not-a-claim -->
+  row is kept as printed with a note, and it is the only row allowed past that check.
+  The run still stops for any other row that breaks it.
+- National Bank's Q4 2024 footnote counts retail "individual borrowers", while its Q4
+  2025 footnote counts "retail accounts". Each year keeps its own unit in the reports,
+  and the two years are not added together.
+
+2026-11-16, after the first full run. The first run coloured three bands red only <!-- not-a-claim -->
+because their PD was printed as 0.00%: RBC qualifying revolving retail and RBC other <!-- not-a-claim -->
+retail in the 0.50 to < 0.75 band, and Scotiabank insured residential in the 2.50 to <!-- not-a-claim -->
+< 10.00 band. The PD columns describe the band at the end of the year. These bands had <!-- not-a-claim -->
+obligors at the start but none at the end, so the bank printed a zero, not a forecast.
+A PD printed as 0.00% is now read as "no PD given". Such a band gets no colour, and the <!-- not-a-claim -->
+summary counts it on its own line. This rule was added after results were seen. It
+changes only those three bands, and the first run's count is kept in the README next
+to the new one.

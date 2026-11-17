@@ -1,0 +1,10 @@
+{
+  "what": "The fiscal 2025 counts printed by the first full run of make eval on 2026-11-16, before the rule for a PD printed as 0.00% (docs/eval_plan.md, Changes to this plan). Copied from that run's output.",
+  "year": 2025,
+  "bands_tested": 149,
+  "bands_empty": 12,
+  "green": 118,
+  "amber": 4,
+  "red": 27,
+  "expected_amber_or_red_if_pd_right": 10.3131
+}
