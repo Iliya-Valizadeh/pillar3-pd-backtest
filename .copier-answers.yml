@@ -1,0 +1,13 @@
+# Written by Copier. Do not edit by hand; `copier update` reads it.
+_commit: v1.2
+_src_path: ./ds-project-standard
+author_name: Iliya Valizadeh
+copyright_year: 2026
+github_user: Iliya-Valizadeh
+has_dataset: true
+has_model: false
+one_line: Backtesting the PD estimates of five big Canadian banks against the defaults
+    they later report, from public Pillar 3 table CR9.
+package_name: pillar3_pd_backtest
+project_name: pillar3-pd-backtest
+python_version: '3.11'
