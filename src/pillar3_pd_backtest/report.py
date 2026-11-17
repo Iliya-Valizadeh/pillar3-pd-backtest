@@ -155,7 +155,8 @@ def run(root: Path = ROOT) -> dict[str, Any]:
             }
         )
     primary = next(o for o in summary["overall"] if o["year"] == PRIMARY_YEAR)
-    (site / "index.html").write_text(charts.page_html(primary, per_bank), encoding="utf-8")
+    (site / "index.html").write_text(charts.page_html(primary, per_bank), encoding="utf-8", newline="
+")
     return summary
 
 
