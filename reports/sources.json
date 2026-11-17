@@ -1,0 +1,86 @@
+{
+  "rbc": {
+    "bank": "rbc",
+    "file": "rbc_2025q4_pillar3.pdf",
+    "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2025q4pillar3.pdf",
+    "cr9_pages": [
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "table_title": "CR9: A-IRB – Credit risk exposures by portfolio and PD range",
+    "obligor_unit": "borrowers in each PD band (a retail borrower can repeat across bands)",
+    "obligor_unit_quote": "Number of obligors is defined as the number of borrowers in each PD band. For Retail exposures, a borrower can appear in multiple PD bands if the borrower has more than one type of product with the bank.",
+    "pd_band_scheme": "BCBS prescribed",
+    "sha256": "3dab7aac0bfd7f8313eea18dd632dbc11fa84400ccbae6e179d5dd3ce5f9a79c",
+    "bytes": 3425900
+  },
+  "td": {
+    "bank": "td",
+    "file": "td_2025q4_supp_reg.pdf",
+    "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2025/q4/q4-2025-supplemental-regulatory-disclosure-en.pdf",
+    "cr9_pages": [
+      88,
+      89
+    ],
+    "table_title": "IRB – Backtesting of Probability of Default (PD) per Portfolio – Retail (CR9)",
+    "obligor_unit": "not stated for retail",
+    "obligor_unit_quote": "(none: the footnotes define retail default only, as delinquency of 90 days or more for most retail products)",
+    "pd_band_scheme": "BCBS prescribed",
+    "sha256": "44c5c883f686268d239e4c6b639ab85ae68e5751b558884d4309f28d4983e408",
+    "bytes": 7994451
+  },
+  "bns": {
+    "bank": "bns",
+    "file": "bns_2025q4_suppreg.pdf",
+    "url": "https://www.scotiabank.com/content/dam/scotiabank/corporate/quarterly-reports/2025/q4/Q425_Supplementary_Regulatory_Capital_Disclosures-EN.pdf",
+    "cr9_pages": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "table_title": "CR9: IRB – Backtesting of probability of default (PD) per portfolio - Retail(1)",
+    "obligor_unit": "accounts",
+    "obligor_unit_quote": "Number of obligors is based on the number of accounts.",
+    "pd_band_scheme": "BCBS prescribed",
+    "sha256": "e6fa9adead2bdc4cc11272318aca5951c7a223c59f2c34e519a1a0a35d954f86",
+    "bytes": 2258131
+  },
+  "cibc": {
+    "bank": "cibc",
+    "file": "cibc_2025q4_disclosure.pdf",
+    "url": "https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/2025/q425disclosure-en.pdf",
+    "cr9_pages": [
+      58,
+      59
+    ],
+    "table_title": "CR9: IRB - BACK-TESTING OF PD PER PORTFOLIO (1)",
+    "obligor_unit": "accounts (retail)",
+    "obligor_unit_quote": "The number of obligors for retail products reflects account level information rather than individual borrowers.",
+    "pd_band_scheme": "bank's own",
+    "sha256": "e449774d879c0fd68c278b67d1fb5cc496a7c7d687adc385932c09f0a4df26f3",
+    "bytes": 15832511
+  },
+  "nbc": {
+    "bank": "nbc",
+    "file": "nbc_2025q4_regcap.pdf",
+    "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/resultats-trimestriels/2025/suppack-regulatory-capital-q4-2025.pdf",
+    "cr9_pages": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "table_title": "CR9 – IRB - Backtesting of Probability of Default (PD) per Portfolio",
+    "obligor_unit": "accounts (retail)",
+    "obligor_unit_quote": "Represents the number of retail accounts.",
+    "pd_band_scheme": "BCBS prescribed",
+    "sha256": "a1b2e6fac70f1b3c4a37bc179f395af968018852cc4db7d1f5147dbc454b4c89",
+    "bytes": 7870859
+  }
+}
