@@ -21,7 +21,11 @@
       "amber": 2,
       "red": 3,
       "expected_amber_or_red_if_pd_right": 1.39751,
-      "note": "defaults are treated as independent, which understates real noise"
+      "note": "defaults are treated as independent, which understates real noise",
+      "amber_or_red": 5,
+      "portfolios": 4,
+      "portfolios_fewer_defaults_than_pd": 4,
+      "sensitivity_amber_or_red": 8
     },
     {
       "year": 2025,
@@ -39,7 +43,11 @@
       "amber": 4,
       "red": 24,
       "expected_amber_or_red_if_pd_right": 7.31306,
-      "note": "defaults are treated as independent, which understates real noise"
+      "note": "defaults are treated as independent, which understates real noise",
+      "amber_or_red": 28,
+      "portfolios": 23,
+      "portfolios_fewer_defaults_than_pd": 20,
+      "sensitivity_amber_or_red": 34
     }
   ],
   "by_bank": [
