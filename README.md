@@ -68,7 +68,8 @@ flowchart LR
 ```
 
 Each bank's report is a PDF. `make data` pulls the text of the CR9 pages and runs that
-bank's own parser, which checks every row against the page totals. The result is one
+bank's own parser, which checks each row for impossible values (such as more old defaults
+than obligors at the start). The result is one
 table of PD bands with the file and page each row came from. `make eval` tests each
 retail band, counts the colours against what chance would give, and draws one chart per
 bank. The page in `site/` is built from those files and is not published.
