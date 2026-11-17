@@ -7,30 +7,45 @@ Facts to look up: commands, files and settings.
 | Target | What it does |
 |---|---|
 | `make setup` | Installs the pinned packages with `uv` |
+| `make data` | Extracts the CR9 pages if their text is missing, parses five banks, checks every row, and writes `reports/bands.csv` and `reports/sources.json` |
 | `make lint` | Runs ruff and mypy |
 | `make test` | Runs pytest with a coverage report for `src/` |
-| `make eval` | Runs the evaluation and writes `reports/metrics.json` |
-| `make demo` | Runs a short demo that needs no downloads or keys |
+| `make eval` | Prints that the evaluation is not built yet. It exits with success |
+| `make demo` | Parses the short page samples in `tests/fixtures/` and prints a table. It runs offline |
 | `make check-docs` | Runs the claims, readability, writing style, link and README checks |
-| `make all` | Runs every step above in order |
+| `make all` | Runs every step above in order, except `make data` |
+
+`python -m pillar3_pd_backtest.build --refresh` reads the PDFs in `data/raw/` again
+instead of reusing the text in `data/interim/`.
 
 ## Output files
 
 | File | What it holds |
 |---|---|
-| `reports/metrics.json` | The headline numbers, read by `CLAIMS.md` and the portfolio site |
-| `reports/figures/mae_by_model.png` | The headline chart that `make eval` draws |
+| `reports/bands.csv` | One row per PD band: labels, columns c to i, source file, PDF page and table title |
+| `reports/sources.json` | Per bank: file name, URL, PDF pages, table title, obligor unit, PD band scheme and the SHA-256 hash of the PDF |
+
+Local only, not in git: `data/raw/` holds the PDFs and `data/interim/` holds the
+extracted page text.
 
 ## Package
 
-The template ships a small worked example. Replace these modules with your own and
-update this table.
-
 | Module | What it does |
 |---|---|
-| `data.py` | Makes a seeded synthetic dataset and splits it into train and test rows |
-| `models.py` | A [baseline](glossary.md#baseline) that predicts the training mean, and a linear model |
-| `metrics.py` | [Mean absolute error](glossary.md#mean-absolute-error) with a [bootstrap](glossary.md#bootstrap) [confidence interval](glossary.md#confidence-interval) |
-| `plots.py` | Draws the headline chart |
-| `evaluate.py` | Runs the evaluation for `make eval` and writes the files above |
-| `demo.py` | Runs the same evaluation for `make demo` and prints it, with no files written |
+| `sources.py` | The `SOURCES` table for each bank, and the function that hashes the raw PDFs |
+| `extract.py` | Pulls the CR9 pages out of one PDF with pdfplumber, one page at a time. `dedouble` undoes TD's doubled characters |
+| `parsers/base.py` | The `Band` row, number reading, the row checks and the list of known printed anomalies |
+| `parsers/rbc.py`, `td.py`, `bns.py`, `cibc.py`, `nbc.py` | One parser per bank, each with its hand-counted `EXPECTED_*` constants |
+| `build.py` | The command that runs extraction, parsing, checks and writing |
+| `demo.py` | The offline demo |
+
+## Reading a parser
+
+Each parser has `parse(text)`. It takes the interim text with its page headers and
+returns validated `Band` rows. The constants `EXPECTED_RETAIL_BANDS`,
+`EXPECTED_RETAIL_BY_PORTFOLIO` and `EXPECTED_WHOLESALE_BANDS` are counts typed by hand
+from the page. `tests/test_full_files.py` compares them with the parser output and is
+skipped where `data/interim/` is missing.
+
+The design reasons are in
+[decisions/0001-one-parser-per-bank.md](decisions/0001-one-parser-per-bank.md).

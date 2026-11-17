@@ -1,0 +1,6 @@
+=== PDF page 41 ===
+CR9 – IRB - Backtesting of Probability of Default (PD) per Portfolio
+Q4 2025
+Residential Mortgages 0.00 to < 0.15 AAA to BBB+ Aaa to Baa1 0.08% 0.08% 43,669 40,988 27 − 0.06%
+– insured 0.15 to < 0.25 BBB Baa2 0.19% 0.20% 10,644 10,165 15 − 0.11%
+0.25 to < 0.50 BBB- Baa3 0.36% 0.35% 12,577 10,472 20 − 0.17%
