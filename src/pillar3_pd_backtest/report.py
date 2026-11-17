@@ -48,13 +48,14 @@ def bank_counts(bands: list[dict[str, Any]], year: int) -> list[dict[str, Any]]:
     out = []
     for bank in sorted({str(b["bank"]) for b in bands if b["year"] == year}):
         rows = [b for b in bands if b["bank"] == bank and b["year"] == year]
-        tested = [b for b in rows if b["colour"] != "empty"]
+        tested = [b for b in rows if b["colour"] in bt.COLOURS]
         out.append(
             {
                 "bank": bank,
                 "year": year,
                 "bands_tested": len(tested),
-                "bands_empty": len(rows) - len(tested),
+                "bands_empty": sum(b["colour"] == "empty" for b in rows),
+                "bands_pd_printed_as_zero": sum(b["colour"] == "no_pd" for b in rows),
                 **{c: sum(b["colour"] == c for b in tested) for c in bt.COLOURS},
                 "expected_amber_or_red_if_pd_right": sum(
                     float(b["chance_of_alarm_if_pd_right"]) for b in tested

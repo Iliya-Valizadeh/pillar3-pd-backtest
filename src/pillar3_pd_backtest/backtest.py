@@ -139,8 +139,11 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             raise ValueError(f"{row.get('bank')} {row.get('pd_range')}: no arithmetic PD")
         # A band with no obligors at the start gets no test (plan, "Traffic lights"). Such
         # a band may print no PD at all, and its default counts are kept as printed.
-        main = None if pd is None else test_band(max(g - h, 0) if n else 0, n, pd)
-        sens = None if pd is None or n == 0 else test_band(min(g, n), n, pd)
+        # A PD printed as 0.00% is a placeholder for a band with no obligors at the end
+        # of the year, not a prediction (plan change of 2026-11-16, after the first run).
+        no_pd = pd is None or (pd == 0.0 and n > 0)
+        main = None if no_pd else test_band(max(g - h, 0) if n else 0, n, pd or 0.0)
+        sens = None if no_pd or n == 0 else test_band(min(g, n), n, pd or 0.0)
         record: dict[str, Any] = {
             key: row.get(key)
             for key in (
@@ -161,10 +164,12 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             "pd_arith": pd,
             "pd_weighted": _float(row, "c_weighted_pd"),
             "hist_default_rate": _float(row, "i_hist_default_rate"),
-            "expected_defaults": 0.0 if pd is None else n * pd,
-            "chance_of_alarm_if_pd_right": 0.0 if pd is None else chance_of_alarm(n, pd),
+            "expected_defaults": 0.0 if no_pd or pd is None else n * pd,
+            "chance_of_alarm_if_pd_right": 0.0 if no_pd or pd is None else chance_of_alarm(n, pd),
         }
-        if main is None:
+        if no_pd and n > 0:
+            record |= {"colour": "no_pd"}
+        elif main is None:
             record |= {"colour": "empty"}
         else:
             record |= {
@@ -203,7 +208,7 @@ def portfolio_summary(bands: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "year": year,
                 "portfolio": portfolio,
                 "bands": len(rows),
-                **{c: sum(r["colour"] == c for r in rows) for c in (*COLOURS, "empty")},
+                **{c: sum(r["colour"] == c for r in rows) for c in (*COLOURS, "empty", "no_pd")},
                 "defaults_main": observed,
                 "expected_defaults": expected,
                 "observed_over_expected": observed / expected if expected else None,
@@ -218,12 +223,13 @@ def portfolio_summary(bands: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def overall(bands: list[dict[str, Any]], year: Any) -> dict[str, Any]:
     """The count of colours for one year, next to the count expected by chance alone."""
     rows = [b for b in bands if b["year"] == year]
-    tested = [b for b in rows if b["colour"] != "empty"]
+    tested = [b for b in rows if b["colour"] in COLOURS]
     return {
         "year": year,
         "banks": sorted({str(b["bank"]) for b in rows}),
         "bands_tested": len(tested),
-        "bands_empty": len(rows) - len(tested),
+        "bands_empty": sum(b["colour"] == "empty" for b in rows),
+        "bands_pd_printed_as_zero": sum(b["colour"] == "no_pd" for b in rows),
         **{c: sum(b["colour"] == c for b in tested) for c in COLOURS},
         "expected_amber_or_red_if_pd_right": sum(
             float(b["chance_of_alarm_if_pd_right"]) for b in tested

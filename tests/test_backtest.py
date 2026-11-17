@@ -180,3 +180,11 @@ def test_empty_band_with_no_pd_and_printed_defaults_is_kept_untested() -> None:
 def test_aggregate_rows_are_left_out() -> None:
     rows = bt.band_rows([_row(), _row(portfolio="All mortgages", is_aggregate="True")])
     assert [r["portfolio"] for r in rows] == ["Other retail"]
+
+
+def test_pd_printed_as_zero_is_not_tested() -> None:
+    """RBC prints 0.00% for a band whose obligors all left it by the year end."""
+    rows = bt.band_rows([_row(d_arith_pd=0.0, c_weighted_pd=0.0, g_defaulted=0, h_new_defaulted=0)])
+    assert rows[0]["colour"] == "no_pd" and rows[0]["expected_defaults"] == 0.0
+    total = bt.overall(rows, 2025)
+    assert total["bands_tested"] == 0 and total["bands_pd_printed_as_zero"] == 1

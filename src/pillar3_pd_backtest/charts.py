@@ -44,7 +44,7 @@ def _clip(x: float) -> float:
 
 def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path: Path) -> Path:
     """One bank: a panel per retail portfolio, shared log axes."""
-    rows = [b for b in bands if b["bank"] == bank and b["year"] == year and b["colour"] != "empty"]
+    rows = [b for b in bands if b["bank"] == bank and b["year"] == year and b["colour"] in LIGHTS]
     if not rows:
         raise ValueError(f"no tested bands for {bank} in {year}")
     portfolios = list(dict.fromkeys(str(b["portfolio"]) for b in rows))
