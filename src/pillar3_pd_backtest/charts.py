@@ -68,7 +68,9 @@ def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path
         for b in (r for r in rows if r["portfolio"] == name):
             colour, marker, _ = LIGHTS[str(b["colour"])]
             x = float(b["pd_arith"])
-            y = _clip(float(b["rate"]))
+            # A zero rate cannot sit on a log axis: draw it on the bottom edge, hollow.
+            zero = float(b["rate"]) == 0.0
+            y = lo * 1.25 if zero else float(b["rate"])
             ax.vlines(
                 x,
                 _clip(float(b["interval_low"])),
@@ -76,7 +78,15 @@ def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path
                 color=colour,
                 linewidth=1.4,
             )
-            ax.plot(x, y, marker=marker, color=colour, markersize=6, linestyle="none")
+            ax.plot(
+                x,
+                y,
+                marker=marker,
+                color=colour,
+                markerfacecolor="none" if zero else colour,
+                markersize=6,
+                linestyle="none",
+            )
             if b.get("hist_default_rate") is not None:
                 ax.plot(
                     x * 1.12,
@@ -98,7 +108,9 @@ def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path
             ax.spines[side].set_visible(False)
     for ax in list(axes.flat)[len(portfolios) :]:
         ax.set_visible(False)
-    fig.supxlabel("Published PD (arithmetic average by obligor)", fontsize=8, color=INK_SECONDARY)
+    fig.supxlabel(
+        "Published PD (arithmetic average by obligor)", y=0.085, fontsize=8, color=INK_SECONDARY
+    )
     fig.supylabel(f"Observed one-year default rate ({unit})", fontsize=8, color=INK_SECONDARY)
     fig.suptitle(
         f"{bank}: retail PD bands, fiscal {year}", x=0.01, ha="left", fontsize=11, color=INK
@@ -118,9 +130,25 @@ def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path
             label="Bank's long-run default rate",
         ),
         Line2D([], [], color=MUTED, linestyle="--", label="Defaults equal to the PD"),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            markerfacecolor="none",
+            markeredgecolor=LIGHTS["green"][0],
+            linestyle="none",
+            label="Hollow on the bottom edge: no defaults",
+        ),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7)
-    fig.tight_layout(rect=(0, 0.08, 1, 0.97))
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.0),
+        ncol=3,
+        frameon=False,
+        fontsize=7,
+    )
+    fig.tight_layout(rect=(0, 0.11, 1, 0.97))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, facecolor=SURFACE, metadata={"Software": None})
     plt.close(fig)
