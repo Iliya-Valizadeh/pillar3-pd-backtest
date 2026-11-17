@@ -143,4 +143,18 @@ PDF, PDF page and table title it came from.
 
 ## Changes to this plan
 
-None yet.
+2026-11-16, after parsing and before any default rate was computed. Three facts about
+the printed tables needed a rule the plan did not have.
+
+- RBC prints "Retail residential mortgages" as the sum of its insured, uninsured and
+  HELOC rows. Rows marked as a sum of other rows are left out of the test and the
+  summaries, so no default is counted twice.
+- At CIBC, six retail bands print a dash for the start count, and some of them print
+  no PD. They have no obligors at the start, so they get no colour, as the plan
+  already says for `n = 0`. One of them, SME retail 0.14 to < 0.35, prints 2 defaults <!-- not-a-claim -->
+  and 1 new default against that dash. That breaks the parsing check `g - h <= e`. The <!-- not-a-claim -->
+  row is kept as printed with a note, and it is the only row allowed past that check.
+  The run still stops for any other row that breaks it.
+- National Bank's Q4 2024 footnote counts retail "individual borrowers", while its Q4
+  2025 footnote counts "retail accounts". Each year keeps its own unit in the reports,
+  and the two years are not added together.
