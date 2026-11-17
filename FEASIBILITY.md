@@ -89,7 +89,7 @@ RBC also has `data/raw/rbc_2025q4_supp.pdf` (Supplementary Financial Information
   - 1.45 to <11.00: 3.48, 3.68, 77,378, 77,001, 907, 43, 3.22
   - Over 11%: 35.24, 34.14, 5,193, 5,384, 2,429, -, 28.25
 - Data quality: the "Other retail" total row extracts as "4.50 7 .73 886 ,608 914 ,160", a spacing glitch to repair when parsing. Total rows have no label.
-- Earlier reports: .../2024/q424disclosure-en.pdf and .../2023/q423disclosure-en.pdf (under https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/) both answer HTTP 200 (not opened). No Excel found.
+- Earlier reports: .../2024/q424disclosure-en.pdf and .../2023/q423disclosure-en.pdf (under `https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/`, a folder, not a page) both answer HTTP 200 (not opened). No Excel found.
 - CR6: present. Title "CR6: IRB - CREDIT RISK EXPOSURES BY PORTFOLIO AND PD RANGE (1)", starts PDF 43 (printed 40). Retail blocks (insured, uninsured, qualifying revolving, other retail, SME retail) appear on PDF 45, 48, 51, 54 (several quarters laid out in sequence; end page not verified). Columns: original on-balance exposure, off-balance sheet exposures pre CCF, average CCF, EAD post CRM and post CCF, average PD, number of obligors, average LGD, average maturity, RWA, RWA density, expected losses, provisions. PD bands as in CR9.
 
 ## National Bank of Canada
@@ -113,7 +113,7 @@ RBC also has `data/raw/rbc_2025q4_supp.pdf` (Supplementary Financial Information
 
 Searches run: "Pillar 3 CR9 backtesting probability of default parser github"; "Canadian banks Pillar 3 CR9 PD backtesting realized default rate vs estimated PD analysis"; "Pillar 3 disclosures scraper extract tables CR6 EBA transparency exercise python tool"; "academic paper Pillar 3 disclosures IRB probability of default versus realized default rates banks comparison CR9 template". I did not search GitHub directly (only web search). No project that parses CR9 or CR6 from Canadian bank reports turned up.
 
-- Brazil central bank open data, CR9 dataset (https://dadosabertos.bcb.gov.br/en_AU/dataset/pilar3-v2/resource/7902eab9-0e95-448c-9986-1aee0b884e12). Official machine-readable CR9 for Brazilian banks. It is a data feed, not Canadian, and not an analysis.
+- Brazil central bank open data, CR9 dataset (found by search at `https://dadosabertos.bcb.gov.br/en_AU/dataset/pilar3-v2/resource/7902eab9-0e95-448c-9986-1aee0b884e12`; the link returned 404 when checked on 2026-11-16). Official machine-readable CR9 for Brazilian banks. It is a data feed, not Canadian, and not an analysis.
 - EBA staff paper, "Systematic backtesting of probability of default models with regulatory data" (https://eba.europa.eu/sites/default/files/2026-04/9917133d-9e43-4ceb-89ff-e3578f731c13/Staff%20paper%20-%20Systematic%20backtesting%20of%20probability%20of%20default%20models%20with%20regulatory%20data.pdf). Regulator study on EU supervisory data, not public Pillar 3 PDFs. I only saw the title and a snippet.
 - EBA credit risk benchmarking reports (for example https://www.eba.europa.eu/sites/default/files/2025-04/2c624ffe-e2bd-4711-b748-50a48914d7b2/EBA%20Report%20results%20from%20the%202024%20Credit%20Risk%20Benchmarking%20Exercise.pdf). Compare PDs with default rates across EU banks using supervisory data. Not Canadian, not reproducible from public files.
 - EBA Pillar 3 Data Hub (https://www.eba.europa.eu/node/18415). Official EU data portal for Pillar 3. Not Canada.
