@@ -158,3 +158,13 @@ the printed tables needed a rule the plan did not have.
 - National Bank's Q4 2024 footnote counts retail "individual borrowers", while its Q4
   2025 footnote counts "retail accounts". Each year keeps its own unit in the reports,
   and the two years are not added together.
+
+2026-11-16, after the first full run. The first run coloured three bands red only <!-- not-a-claim -->
+because their PD was printed as 0.00%: RBC qualifying revolving retail and RBC other <!-- not-a-claim -->
+retail in the 0.50 to < 0.75 band, and Scotiabank insured residential in the 2.50 to <!-- not-a-claim -->
+< 10.00 band. The PD columns describe the band at the end of the year. These bands had <!-- not-a-claim -->
+obligors at the start but none at the end, so the bank printed a zero, not a forecast.
+A PD printed as 0.00% is now read as "no PD given". Such a band gets no colour, and the <!-- not-a-claim -->
+summary counts it on its own line. This rule was added after results were seen. It
+changes only those three bands, and the first run's count is kept in the README next
+to the new one.
