@@ -1,0 +1,146 @@
+# Evaluation plan
+
+This plan was written and committed before any default rate was computed or compared
+with any PD. The commit that adds this file is the proof. After results exist, this
+file is not edited. A change goes under "Changes to this plan" with a date and a
+reason.
+
+One thing was seen before this plan: the feasibility check in `FEASIBILITY.md` copied
+the text of the CR9 pages, and while writing this plan I read National Bank's retail
+rows as printed. No rate was computed, no band was compared with its PD, and no other
+bank's rows were read for this plan.
+
+## In plain words
+
+Each big Canadian bank gives every borrower a PD: its own guess of the chance that the
+borrower defaults within a year. Once a year the bank must also publish how many
+borrowers in each PD group actually defaulted. This project puts the two side by side.
+For each group it asks whether the defaults are in line with the guess, given that a
+small count can move by chance. It uses only what the banks publish. It does not rank
+the banks, because they count borrowers and draw their groups in different ways.
+
+## Question
+
+For the retail portfolios that five big Canadian banks report in Pillar 3 table CR9,
+how does each band's one-year observed default rate compare with the PD the bank
+assigned to that band?
+
+## Data
+
+- Source: each bank's fiscal Q4 2025 Pillar 3 or Supplementary Regulatory Capital
+  Disclosure (year ended October 31, 2025), table CR9, "IRB: Backtesting of <!-- not-a-claim -->
+  probability of default (PD) per portfolio". File names, URLs and pages are in
+  `FEASIBILITY.md`. The pipeline records each file's SHA-256 hash.
+- Banks: RBC, TD, Scotiabank, CIBC and National Bank. BMO is in scope but its file
+  could not be downloaded. If the file is added later, BMO goes through the same
+  parser rules and the same tests. Until then, every result says "five banks".
+- Portfolios: retail only. Each bank's retail rows are used as printed (residential
+  mortgages insured and uninsured, HELOCs, qualifying revolving retail, retail SME,
+  other retail, as each bank splits them). Wholesale rows are parsed but not analysed.
+- The default band (PD of 100%) is left out. It has no default rate to test. <!-- not-a-claim -->
+- National Bank prints Q4 2024 next to Q4 2025. The Q4 2024 rows are parsed and kept
+  as a secondary result. The primary result uses Q4 2025 for every bank.
+- Earlier years from older reports are out of scope for this plan. Adding them is a
+  dated change.
+
+## Measures for each band
+
+The CR9 columns are named by letter as the template prints them.
+
+- Obligors at the start, `n`: column e, the number of obligors at the end of the
+  previous year.
+- Defaults among them, `k`: column g minus column h. Column g is all obligors that
+  defaulted in the year. Column h is the new obligors among them, who were not in the
+  portfolio at the start. They are taken out because they are not in `n`.
+- Observed default rate: `k / n`.
+- Predicted rate: column d, the arithmetic average PD by obligors. It counts each
+  obligor once, which matches a count of obligors. Column c, the exposure-weighted
+  PD, is reported next to it but is not tested.
+- Long-run rate: column i, the bank's average historical annual default rate. It is
+  shown as printed. It has no count behind it, so it gets no interval.
+- Sensitivity: the same test with `k` equal to column g alone (new defaults kept in).
+  It is reported for every band. It never replaces the main result.
+
+## The test
+
+For each band, the [Jeffreys interval](glossary.md#jeffreys-interval) for the default
+rate, and the one-sided Jeffreys test that European supervisors use to check a PD.
+
+- Posterior: `Beta(k + 0.5, n - k + 0.5)`.
+- Interval: its 2.5% and 97.5% quantiles, a 95% interval for the default rate. <!-- not-a-claim -->
+- Test for a PD that is too low: `p_low = Beta.cdf(PD)`, the chance under that
+  posterior that the true default rate is at or below the PD. A small `p_low` means
+  more defaults than the PD allows for.
+- Test for a PD that is too high: `p_high = 1 - Beta.cdf(PD)`. It is reported. It does
+  not set the colour, because a PD that is too high is conservative, not a capital
+  shortfall.
+
+### Traffic lights
+
+Fixed now, for the test for a PD that is too low:
+
+| Colour | Rule | What it says |
+|---|---|---|
+| Green | `p_low >= 0.05` | The defaults are within what chance allows for at this PD |
+| Amber | `0.01 <= p_low < 0.05` | More defaults than the PD allows for, at the 5% level | <!-- not-a-claim -->
+| Red | `p_low < 0.01` | More defaults than the PD allows for, at the 1% level | <!-- not-a-claim -->
+
+A band with `n = 0` gets no colour and is listed as empty.
+
+### Reading the colours
+
+- The test treats defaults as independent. They are not: a downturn raises defaults
+  in many accounts at once. So the intervals are too narrow, and amber and red come up
+  more often than 5% and 1% in a bad year even when the PD is right. The memo says <!-- not-a-claim -->
+  this next to every count of colours.
+- Banks may set PDs to the long-run average over a cycle. One year can be above or
+  below that average for reasons that are not a model error. Column i is shown next
+  to each band for this reason.
+- With about 140 retail bands, about 7 amber or red bands are expected by chance <!-- not-a-claim -->
+  alone if every PD were right and defaults were independent. The summary gives this
+  expected count next to the real count. No correction for many tests is applied,
+  because no single band is reported as a finding.
+
+## Portfolio summary
+
+For each bank and portfolio: the count of green, amber and red bands, the sum of `k`,
+and the expected defaults, the sum of `n x PD` over the bands. The ratio of the two is
+reported as a description. It gets no test, for the reason under "Reading the
+colours".
+
+## What the write-up may say
+
+- Neutral wording only. Allowed: "in this band, 1,234 defaults against about 1,000 <!-- not-a-claim -->
+  expected at the published PD; the Jeffreys test gives p = 0.003 (red)". Not <!-- not-a-claim -->
+  allowed: "Bank X's model is wrong", "Bank X is riskier", or any ordering of banks.
+- No ranking or league table of banks, in words or in charts. Charts show one bank at
+  a time, with the same axes for that bank's portfolios.
+- Units differ: some banks count accounts, some count borrowers, and CIBC uses its own
+  PD bands. Every chart and table names the unit the bank states.
+- A red band is "more defaults than the published PD allows for in fiscal 2025", never
+  "a failed model".
+
+## Parsing rules
+
+- One parser per bank, because each bank lays out the table in its own way. Each
+  parser reads the text of the pages listed in `FEASIBILITY.md` from the PDF in
+  `data/raw/` and returns one row per band with: bank, file, PDF page, table title,
+  portfolio as printed, PD range as printed, columns c to i, and the year.
+- Checks on every parsed row, and the run stops if one fails:
+  - `0 <= h <= g`, and `g - h <= e`.
+  - `0 <= d <= 1` and `0 <= c <= 1` once percent signs are removed.
+  - The bands of each portfolio are in increasing PD order and do not overlap.
+  - Each bank's parsed retail band count equals the count written into the parser's
+    test by hand from the PDF.
+- Each parser has a test on a short text sample copied from its PDF page, with the
+  expected values typed by hand from the page.
+
+## Traceability
+
+Every number in the README and the docs traces to `CLAIMS.md`. Each CLAIMS row names
+the report file in `reports/`, and each row of `reports/bands.csv` names the source
+PDF, PDF page and table title it came from.
+
+## Changes to this plan
+
+None yet.
