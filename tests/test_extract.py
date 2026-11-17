@@ -11,12 +11,15 @@ from pillar3_pd_backtest.extract import dedouble, dedouble_text, extract_bank
 
 def test_a_doubled_line_is_undone() -> None:
     assert dedouble("IIRRBB") == "IRB"
-    assert dedouble("BBaacckktteessttiinngg") == "Backtesting"
+    assert dedouble("IIRRBB –– BBaacckktteessttiinngg") == "IRB – Backtesting"
 
 
-def test_doubled_spaces_and_digits() -> None:
-    assert dedouble("CCaannaaddaa  8888") == "Canada 88"
-    assert dedouble("1100..0000  ttoo  <<00..1155") == "10.00 to <0.15"
+def test_doubled_numbers_with_single_spaces() -> None:
+    # As pdfplumber returns TD's row: characters doubled, gaps single.
+    assert (
+        dedouble("1100 0000..0000 ttoo <<00..1155 %% 7777,,335533") == "10 00.00 to <0.15 % 77,353"
+    )
+    assert dedouble("88 TToottaall 11..5599") == "8 Total 1.59"
 
 
 def test_a_real_88_stays_88_when_the_line_is_not_doubled() -> None:
@@ -24,11 +27,13 @@ def test_a_real_88_stays_88_when_the_line_is_not_doubled() -> None:
     assert dedouble("88") == "88"
     assert dedouble("1100") == "1100"
     assert dedouble("Total 88 88") == "Total 88 88"
+    assert dedouble("2 0.15 to <0.25 0.19 0.19 29,630 26,267 51 – 0.18") != ""
 
 
-def test_a_line_with_one_odd_pair_is_not_changed() -> None:
+def test_a_line_with_one_undoubled_word_is_not_changed() -> None:
     assert dedouble("IIRRBA") == "IIRRBA"
     assert dedouble("IIRRB") == "IIRRB"  # odd length
+    assert dedouble("IIRRBB 88 Page") == "IIRRBB 88 Page"
 
 
 def test_dedouble_text_works_line_by_line() -> None:

@@ -7,6 +7,7 @@ per page, the same as the files the parsers read.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -18,19 +19,26 @@ from pillar3_pd_backtest.sources import INTERIM_DIR, RAW_DIR, SOURCES
 DOUBLED_BANKS = frozenset({"td"})
 
 
+def _is_doubled(token: str) -> bool:
+    return len(token) % 2 == 0 and all(token[i] == token[i + 1] for i in range(0, len(token), 2))
+
+
 def dedouble(line: str) -> str:
     """Undo a line in which every character is printed twice ('IIRRBB' -> 'IRB').
 
-    The line is changed only if all of these hold: it has an even number of characters,
-    at least four, at least one letter, and the characters at positions 0, 2, 4 ...
-    equal the ones at 1, 3, 5 ... for the whole line. Any other line is returned as it
-    is, so a real "88" in "Page 88" or a line of "1100" stays unchanged.
+    TD's PDF doubles each character but not the gaps between words, so the line is read
+    word by word. The line is changed only if it has at least one letter and every
+    space-separated word has an even length with the characters at positions 0, 2, 4 ...
+    equal to the ones at 1, 3, 5 ... A real "88" is safe, because "Page 88" has a word
+    ("Page") that is not doubled, so the whole line is left alone. A line made only of
+    ambiguous words such as "AA 88" cannot be told apart and is treated as doubled.
     """
-    if len(line) < 4 or len(line) % 2 or not any(ch.isalpha() for ch in line):
+    words = line.split()
+    if not words or not any(ch.isalpha() for ch in line):
         return line
-    if all(line[i] == line[i + 1] for i in range(0, len(line), 2)):
-        return line[::2]
-    return line
+    if not all(_is_doubled(word) for word in words):
+        return line
+    return re.sub(r"\S+", lambda m: m.group(0)[::2], line)
 
 
 def dedouble_text(text: str) -> str:
