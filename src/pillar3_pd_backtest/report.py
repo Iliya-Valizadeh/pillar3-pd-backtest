@@ -26,6 +26,7 @@ from pillar3_pd_backtest import charts
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIMARY_YEAR = 2025
+LF = "\n"  # same bytes on Windows and in CI
 NAMES = {
     "bns": "Scotiabank",
     "cibc": "CIBC",
@@ -130,7 +131,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     reports.mkdir(exist_ok=True)
     write_bands(bands, reports / "backtest_bands.csv")
     (reports / "backtest_summary.json").write_text(
-        json.dumps(_round(summary), indent=2) + "\n", encoding="utf-8"
+        json.dumps(_round(summary), indent=2) + LF, encoding="utf-8", newline=LF
     )
 
     img, site = root / "docs" / "img", root / "site"
@@ -155,8 +156,9 @@ def run(root: Path = ROOT) -> dict[str, Any]:
             }
         )
     primary = next(o for o in summary["overall"] if o["year"] == PRIMARY_YEAR)
-    (site / "index.html").write_text(charts.page_html(primary, per_bank), encoding="utf-8", newline="
-")
+    (site / "index.html").write_text(
+        charts.page_html(primary, per_bank), encoding="utf-8", newline=LF
+    )
     return summary
 
 
