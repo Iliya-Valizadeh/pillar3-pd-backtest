@@ -9,15 +9,16 @@ Say what goes in, what comes out, and why someone would care.
 
 ## Try it
 
-TODO: a live link if one exists. Otherwise these three commands:
+There is no live link. These commands need no downloads and no keys:
 
 ```bash
 make setup
 make demo
-make all
 ```
 
-`make demo` needs no downloads and no keys.
+`make demo` parses short page samples from `tests/fixtures/` and prints a table.
+`make data` builds the full band table. It needs the bank PDFs in `data/raw/` or the
+saved page text in `data/interim/`. Neither is in git.
 
 ## Result
 
@@ -67,6 +68,7 @@ The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 |---|---|
 | `.github/` | CI workflows and GitHub settings |
 | `CLAIMS.md` | Every number in the docs, with its source file and command |
+| `data/` | Small data files, or scripts that download the data |
 | `docs/` | Evaluation plan, decisions, glossary and the four kinds of docs |
 | `Makefile` | One command for each step: setup, lint, test, eval, demo |
 | `reports/` | Generated results, including metrics.json |

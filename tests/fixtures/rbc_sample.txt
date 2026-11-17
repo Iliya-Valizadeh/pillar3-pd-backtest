@@ -1,0 +1,9 @@
+=== PDF page 71 ===
+CR9: A-IRB – Credit risk exposures by portfolio and PD range (continued)
+As at October 31, 2025
+5c Of which: HELOCs
+0.00 to < 0.15 AAA to A- Aaa to A3 AAA to A- AAA to AL AAA to A- 0.10% 0.10% 874,435 888,583 487 5 0.05%
+0.15 to < 0.25 BBB+ to BBB Baa1 to Baa2 BBB+ to BBB BBBH to BBB BBB+ to BBB 0.00% 0.00% - - - 0.00%
+0.25 to < 0.50 BBB- to BB+ Baa3 to Ba1 BBB- to BB+ BBBL to BBH BBB- to BB+ 0.34% 0.34% 763- 801 - - 0.00%
+100.00 (default) C or lower C or lower C or lower C or lower C or lower 100.00% 100.00% 941 906 - -
+Total HELOCs 0.33% 0.39% 934,707 946,928 2,105 9

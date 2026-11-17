@@ -5,7 +5,7 @@ PKG := pillar3_pd_backtest
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test eval demo check-docs all
+.PHONY: setup lint test data eval demo check-docs all
 
 setup:
 	uv sync
@@ -18,8 +18,11 @@ lint:
 test:
 	$(RUN) pytest
 
+data:
+	$(RUN) python -m $(PKG).build
+
 eval:
-	$(RUN) python -m $(PKG).evaluate
+	@echo "evaluation not built yet; see docs/eval_plan.md"
 
 demo:
 	$(RUN) python -m $(PKG).demo
