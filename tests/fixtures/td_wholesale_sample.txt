@@ -1,0 +1,9 @@
+=== PDF page 88 ===
+IRB – Backtesting of Probability of Default (PD) per Portfolio – Non-Retail (CR9)
+($ millions, except as noted) LINE 2025
+As at # Q4
+Bank 25 0.00 to <0.15 % AAA to BBB- 0.06 0.06 414 420 – – –
+26 0.15 to <0.25 BB+ 0.20 0.20 19 15 – – –
+10.00 to <100.00 CCC to CC
+31 and below – – – 2 – – –
+32 Total 0.08 % 0.20 % 524 518 – – – %

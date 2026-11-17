@@ -1,0 +1,7 @@
+=== PDF page 89 ===
+IRB – Backtesting of Probability of Default (PD) per Portfolio – Retail (CR9)
+LINE 2025
+Canada Insured2 1 0.00 to <0.15 % 0.07 % 0.04 % 256,440 232,297 115 – 0.04 %
+2 0.15 to <0.25 0.19 0.19 29,630 26,267 51 – 0.18
+3 0.25 to <0.50 0.32 0.35 33,382 30,498 115 1 0.31
+8 Total 0.73 0.58 359,223 324,592 890 2 0.22
