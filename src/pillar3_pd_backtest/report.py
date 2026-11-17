@@ -115,6 +115,18 @@ def run(root: Path = ROOT) -> dict[str, Any]:
         "by_portfolio": bt.portfolio_summary(bands),
         "notes": sorted({str(b["note"]) for b in bands if b.get("note")}),
     }
+    for o in summary["overall"]:
+        ports = [
+            p
+            for p in summary["by_portfolio"]
+            if p["year"] == o["year"] and p.get("observed_over_expected") is not None
+        ]
+        o["amber_or_red"] = o["amber"] + o["red"]
+        o["portfolios"] = len(ports)
+        o["portfolios_fewer_defaults_than_pd"] = sum(p["observed_over_expected"] < 1 for p in ports)
+        o["sensitivity_amber_or_red"] = sum(
+            b["sensitivity_amber_or_red"] for b in summary["by_bank"] if b["year"] == o["year"]
+        )
     reports.mkdir(exist_ok=True)
     write_bands(bands, reports / "backtest_bands.csv")
     (reports / "backtest_summary.json").write_text(

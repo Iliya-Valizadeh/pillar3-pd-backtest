@@ -49,6 +49,8 @@ def test_run_writes_reports_charts_and_page(tmp_path: Path) -> None:
     years = {o["year"]: o for o in summary["overall"]}
     assert years[2025]["bands_tested"] == 6 and years[2024]["bands_tested"] == 3
     assert years[2025]["banks"] == ["National Bank", "RBC"]
+    assert years[2025]["portfolios"] == 2
+    assert 0 <= years[2025]["portfolios_fewer_defaults_than_pd"] <= 2
     by_bank = {(b["bank"], b["year"]): b for b in summary["by_bank"]}
     assert (
         by_bank[("RBC", 2025)]["green"]
