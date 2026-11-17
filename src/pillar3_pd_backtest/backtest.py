@@ -117,17 +117,30 @@ def _float(row: Mapping[str, Any], key: str) -> float | None:
     return float(value)
 
 
+def is_aggregate(row: Mapping[str, Any]) -> bool:
+    """A printed total of other portfolios (RBC's "Retail residential mortgages")."""
+    return str(row.get("is_aggregate", "")).strip().lower() in ("true", "1")
+
+
 def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """The per-band table: the main test, the sensitivity test and the shown columns."""
+    """The per-band table: the main test, the sensitivity test and the shown columns.
+
+    Aggregate rows are left out, so no default is counted twice (plan change of
+    2026-11-16).
+    """
     out: list[dict[str, Any]] = []
     for row in rows:
+        if is_aggregate(row):
+            continue
         n = _int(row, "e_obligors_start")
         g, h = _int(row, "g_defaulted"), _int(row, "h_new_defaulted")
         pd = _float(row, "d_arith_pd")
-        if pd is None:
+        if pd is None and n > 0:
             raise ValueError(f"{row.get('bank')} {row.get('pd_range')}: no arithmetic PD")
-        main = test_band(g - h, n, pd)
-        sens = test_band(min(g, n), n, pd)
+        # A band with no obligors at the start gets no test (plan, "Traffic lights"). Such
+        # a band may print no PD at all, and its default counts are kept as printed.
+        main = None if pd is None else test_band(max(g - h, 0) if n else 0, n, pd)
+        sens = None if pd is None or n == 0 else test_band(min(g, n), n, pd)
         record: dict[str, Any] = {
             key: row.get(key)
             for key in (
@@ -138,6 +151,7 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
                 "source_file",
                 "pdf_page",
                 "table_title",
+                "note",
             )
         }
         record |= {
@@ -147,8 +161,8 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             "pd_arith": pd,
             "pd_weighted": _float(row, "c_weighted_pd"),
             "hist_default_rate": _float(row, "i_hist_default_rate"),
-            "expected_defaults": n * pd,
-            "chance_of_alarm_if_pd_right": chance_of_alarm(n, pd),
+            "expected_defaults": 0.0 if pd is None else n * pd,
+            "chance_of_alarm_if_pd_right": 0.0 if pd is None else chance_of_alarm(n, pd),
         }
         if main is None:
             record |= {"colour": "empty"}

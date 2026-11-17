@@ -156,3 +156,27 @@ def test_portfolio_summary_and_overall_counts() -> None:
     assert total["bands_tested"] == 2 and total["bands_empty"] == 1
     assert total["red"] == 1 and total["banks"] == ["Bank A"]
     assert 0 < total["expected_amber_or_red_if_pd_right"] < 0.2
+
+
+def test_empty_band_with_no_pd_and_printed_defaults_is_kept_untested() -> None:
+    """CIBC prints a dash for the start count and the PD, but 2 defaults, 1 new."""
+    rows = bt.band_rows(
+        [
+            _row(
+                e_obligors_start=0,
+                g_defaulted=2,
+                h_new_defaulted=1,
+                d_arith_pd="",
+                c_weighted_pd="",
+                note="printed as is",
+            )
+        ]
+    )
+    r = rows[0]
+    assert r["colour"] == "empty" and r["defaults_all"] == 2
+    assert r["expected_defaults"] == 0.0 and r["note"] == "printed as is"
+
+
+def test_aggregate_rows_are_left_out() -> None:
+    rows = bt.band_rows([_row(), _row(portfolio="All mortgages", is_aggregate="True")])
+    assert [r["portfolio"] for r in rows] == ["Other retail"]
