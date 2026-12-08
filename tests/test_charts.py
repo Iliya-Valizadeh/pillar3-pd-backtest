@@ -70,3 +70,10 @@ def test_page_lists_banks_alphabetically_and_gives_the_chance_count() -> None:
     assert "does not\nrank them" in page or "does not rank them" in page
     for word in ("best", "worst", "rank 1", "proves"):
         assert word not in page.lower().replace("does not rank them", "")
+
+
+def test_page_gives_the_shared_shock_count_when_the_summary_has_one() -> None:
+    total = bt.overall(_bands(), 2025)
+    assert "shared shock" not in charts.page_html(total, [])
+    page = charts.page_html(total | {"expected_amber_or_red_basel_rho": 46.3}, [])
+    assert "about 46.3 would show up" in page

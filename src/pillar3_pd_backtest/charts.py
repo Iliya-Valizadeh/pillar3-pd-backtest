@@ -176,6 +176,13 @@ default rate for each retail PD band, with Jeffreys intervals.">
 </section>"""
         for b in sorted(banks, key=lambda r: str(r["bank"]))
     )
+    basel = summary.get("expected_amber_or_red_basel_rho")
+    shared = (
+        f" With one shared shock of the size Basel's retail rules assume, about {basel:.1f}"
+        " would show up even if every PD were right."
+        if basel is not None
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -208,7 +215,7 @@ each bank's own Pillar 3 report. Banks: {esc(", ".join(summary["banks"]))}.</p>
 were independent, about {summary["expected_amber_or_red_if_pd_right"]:.1f} amber or red
 bands would show up by chance alone. Defaults are not independent: a bad year raises
 them in many accounts at once, so amber and red come up more often than this even when
-a PD is right.</p>
+a PD is right.{shared}</p>
 <p class="note">Banks count obligors in different ways, and one uses its own PD bands,
 so the charts are not comparable across banks and the page does not rank them. A red
 band means more defaults than the published PD allows for in that year. It does not
