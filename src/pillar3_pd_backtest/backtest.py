@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from functools import cache
 from typing import Any
 
 from scipy.stats import beta, binom
@@ -59,6 +60,16 @@ def p_low(k: int, n: int, pd: float) -> float:
     return float(beta.cdf(pd, k + 0.5, n - k + 0.5))
 
 
+def p_binomial(k: int, n: int, pd: float) -> float:
+    """Exact one-sided binomial test for a PD that is too low: P(X >= k) at the PD.
+
+    It is a cross-check on the Jeffreys test, not the plan's test. The Jeffreys p-value
+    sits close to the mid-p value, so the exact test is the more cautious of the two.
+    """
+    _check_counts(k, n)
+    return float(binom.sf(k - 1, n, pd))
+
+
 def colour(p: float) -> str:
     if p < RED:
         return "red"
@@ -80,17 +91,15 @@ def test_band(k: int, n: int, pd: float) -> Test | None:
     )
 
 
-def chance_of_alarm(n: int, pd: float, line: float = AMBER) -> float:
-    """P(amber or red) for a band whose PD is right, if defaults were independent.
+@cache
+def alarm_threshold(n: int, pd: float, line: float = AMBER) -> int | None:
+    """The smallest default count that turns a band amber or red, or None if none can.
 
     p_low falls as k rises, so the alarm is k >= k_star, the smallest k with
-    p_low(k) < line. The chance is the binomial tail at the PD. It is exact for the
-    binomial model, which the plan says understates real noise.
+    p_low(k) < line.
     """
-    if n == 0:
-        return 0.0
-    if p_low(n, n, pd) >= line:
-        return 0.0
+    if n == 0 or p_low(n, n, pd) >= line:
+        return None
     lo, hi = 0, n  # p_low(hi) < line; find the smallest such k
     while lo < hi:
         mid = (lo + hi) // 2
@@ -98,7 +107,19 @@ def chance_of_alarm(n: int, pd: float, line: float = AMBER) -> float:
             hi = mid
         else:
             lo = mid + 1
-    return float(binom.sf(lo - 1, n, pd))
+    return lo
+
+
+def chance_of_alarm(n: int, pd: float, line: float = AMBER) -> float:
+    """P(amber or red) for a band whose PD is right, if defaults were independent.
+
+    The chance is the binomial tail at the PD from the alarm count. It is exact for the
+    binomial model, which the plan says understates real noise.
+    """
+    k_star = alarm_threshold(n, pd, line)
+    if k_star is None:
+        return 0.0
+    return float(binom.sf(k_star - 1, n, pd))
 
 
 def _check_counts(k: int, n: int) -> None:
@@ -179,6 +200,8 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
                 "p_low": main.p_low,
                 "p_high": main.p_high,
                 "colour": main.colour,
+                "p_binomial": p_binomial(main.k, n, main.pd),
+                "colour_binomial": colour(p_binomial(main.k, n, main.pd)),
             }
         # The sensitivity count can exceed n when new obligors default; it is capped at n
         # and the cap is recorded, so it cannot pass silently.
@@ -233,6 +256,13 @@ def overall(bands: list[dict[str, Any]], year: Any) -> dict[str, Any]:
         **{c: sum(b["colour"] == c for b in tested) for c in COLOURS},
         "expected_amber_or_red_if_pd_right": sum(
             float(b["chance_of_alarm_if_pd_right"]) for b in tested
+        ),
+        "amber_or_red_exact_binomial": sum(
+            b["colour_binomial"] in ("amber", "red") for b in tested
+        ),
+        "red_exact_binomial": sum(b["colour_binomial"] == "red" for b in tested),
+        "colour_differs_under_exact_binomial": sum(
+            b["colour_binomial"] != b["colour"] for b in tested
         ),
         "note": "defaults are treated as independent, which understates real noise",
     }
