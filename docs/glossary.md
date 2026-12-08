@@ -30,3 +30,9 @@ uses the Beta distribution with half a success and half a failure added. It beha
 well when the count is small or the rate is close to zero, which is common for
 default rates. European supervisors use the matching one-sided test to check whether a
 bank's PD is too low.
+
+## Asset correlation
+
+How strongly the borrowers in a portfolio move together. Basel's capital formula gives
+every borrower the same one shared shock plus their own luck, and the asset correlation
+sets how large the shared shock is. At zero, defaults are independent.

@@ -22,4 +22,7 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Amber or red bands with new defaults kept in, fiscal 2025 | 34 | `reports/backtest_summary.json#overall.1.sensitivity_amber_or_red` | `make eval` |
 | Amber plus red bands, fiscal 2025 | 28 | `reports/backtest_summary.json#overall.1.amber_or_red` | `make eval` |
 | TD credit card bands | 7 | `reports/backtest_summary.json#by_portfolio.9.bands` | `make eval` |
-
+| Amber or red bands expected by chance if defaults share one shock of Basel's retail size, fiscal 2025 | 46.3 | `reports/backtest_summary.json#overall.1.expected_amber_or_red_basel_rho` | `make eval` |
+| Flat [asset correlation](docs/glossary.md#asset-correlation) at which the chance count of amber or red bands equals the 28 seen, fiscal 2025 | 0.0004 | `reports/backtest_summary.json#overall.1.flat_rho_matching_observed_amber_or_red` | `make eval` |
+| Bands whose colour changes under the exact binomial test, fiscal 2025 | 0 | `reports/backtest_summary.json#overall.1.colour_differs_under_exact_binomial` | `make eval` |
+| Amber or red bands under the exact binomial test, fiscal 2025 | 28 | `reports/backtest_summary.json#overall.1.amber_or_red_exact_binomial` | `make eval` |

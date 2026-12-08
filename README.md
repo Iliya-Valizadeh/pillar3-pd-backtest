@@ -2,6 +2,27 @@
 
 Backtesting the PD estimates of five big Canadian banks against the defaults they later report, from public Pillar 3 table CR9.
 
+Fiscal 2025, one retail PD band at a time:
+
+| Reading | Count |
+|---|---|
+| Retail PD bands tested | 146 |
+| Green, amber and red bands | 118, 4 and 24 |
+| Amber or red bands by chance, if every PD were right and defaults were independent | 7.3 |
+| The same, if defaults share one shock of the size Basel's retail rules assume | 46.3 |
+| Retail portfolios with fewer defaults than the PDs predicted | 20 of 23 |
+
+The 28 amber or red bands do not show a wrong PD. A shared bad year of Basel's size
+would produce 46.3 of them on average even if every PD were right, and defaults came in
+below the PDs in 20 of 23 portfolios.
+
+![TD retail PD bands, fiscal 2025](docs/img/cr9_td.png)
+
+Each marker is one PD band: the published PD across, the observed default rate up. On
+the dashed line, defaults equal the PD. A red triangle sits above it by more than chance
+allows. In TD's credit card portfolio (Qualifying Revolving Retail), six of seven bands
+are red, all just above the line.
+
 ## In plain words
 
 Each year, big banks publish the default rate they predicted for each group of retail
@@ -28,9 +49,19 @@ saved page text in `data/interim/`. Neither is in git.
 Fiscal 2025, five banks, 146 retail PD bands tested with a one-sided
 [Jeffreys interval](docs/glossary.md#jeffreys-interval) test: 118 green, 4 amber and 24
 red. If every PD were right and defaults were independent, about 7.3 bands would come
-up amber or red by chance. So the count is well above chance. Defaults are not
-independent, though, so the true chance count is higher than 7.3, and the gap is
-smaller than it looks.
+up amber or red by chance, so 28 looks high.
+
+Defaults are not independent, though: one bad year raises them across many accounts at
+once. `make eval` also runs that case, with the one-shock model behind the Basel capital
+formula and Basel's retail
+[asset correlation](docs/glossary.md#asset-correlation) values. The chance count rises
+to 46.3, above the 28 seen. A far smaller shared shock, an asset correlation of 0.0004,
+already lifts it to 28. So the count of amber and red bands cannot tell a wrong PD from
+a year when defaults moved together. Basel sets its correlations for a severe stress, so
+they probably overstate an ordinary year, but the 0.0004 figure does not depend on them.
+This is a sensitivity check, not a fit: CR9 gives no data to estimate a correlation
+from. The exact binomial test also gives every band the same colour as the Jeffreys test
+(0 of 146 differ).
 
 At the portfolio level the picture turns around. In 20 of 23 retail portfolios, there
 were fewer defaults than the PDs predicted in total. The red bands sit inside portfolios
@@ -41,12 +72,6 @@ The first full run counted 27 red bands. Three of those came from bands whose PD
 printed as 0.00%. That zero means the band had no obligors left at the year end. A dated <!-- not-a-claim -->
 change to the plan now leaves those bands untested. Both counts are in
 [CLAIMS.md](CLAIMS.md).
-
-![TD retail PD bands, fiscal 2025](docs/img/cr9_td.png)
-
-What to notice: in TD's credit card portfolio (Qualifying Revolving Retail), six of seven
-bands sit just above the diagonal and are red. With millions of accounts per band, even
-a small gap between the PD and the default rate is far outside what chance allows.
 
 ## How I worked
 
@@ -76,8 +101,9 @@ bank. The page in `site/` is built from those files and is not published.
 
 ## What's weak
 
-1. Defaults are treated as independent, so the chance count of 7.3 is too low and the
-   red count looks more surprising than it is.
+1. The main test treats defaults as independent. The shared-shock check shows how much
+   that matters: the chance count goes from 7.3 to 46.3, so the amber and red counts say
+   little on their own. The correlation is set from Basel's rules, not fitted.
 2. One year of data per bank, apart from National Bank. A single year cannot tell a
    wrong PD from a long-run PD meeting an unusual year.
 3. BMO is missing: its report would not download, so the test covers five banks.
