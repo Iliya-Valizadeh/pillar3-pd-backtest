@@ -23,6 +23,7 @@ from typing import Any
 
 from pillar3_pd_backtest import backtest as bt
 from pillar3_pd_backtest import charts
+from pillar3_pd_backtest import correlation as corr
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIMARY_YEAR = 2025
@@ -94,7 +95,7 @@ def _round(v: Any) -> Any:
     return v
 
 
-def run(root: Path = ROOT) -> dict[str, Any]:
+def run(root: Path = ROOT, *, draw: bool = True) -> dict[str, Any]:
     reports = root / "reports"
     sources = json.loads((reports / "sources.json").read_text(encoding="utf-8"))
     bands = bt.band_rows(read_retail(reports / "bands.csv"))
@@ -122,6 +123,7 @@ def run(root: Path = ROOT) -> dict[str, Any]:
             for p in summary["by_portfolio"]
             if p["year"] == o["year"] and p.get("observed_over_expected") is not None
         ]
+        o |= corr.summarise(bands, o["year"])
         o["amber_or_red"] = o["amber"] + o["red"]
         o["portfolios"] = len(ports)
         o["portfolios_fewer_defaults_than_pd"] = sum(p["observed_over_expected"] < 1 for p in ports)
@@ -133,6 +135,9 @@ def run(root: Path = ROOT) -> dict[str, Any]:
     (reports / "backtest_summary.json").write_text(
         json.dumps(_round(summary), indent=2) + LF, encoding="utf-8", newline=LF
     )
+
+    if not draw:  # the tests that only compare the numbers skip the slow charts
+        return summary
 
     img, site = root / "docs" / "img", root / "site"
     (site / "img").mkdir(parents=True, exist_ok=True)

@@ -168,3 +168,17 @@ A PD printed as 0.00% is now read as "no PD given". Such a band gets no colour, 
 summary counts it on its own line. This rule was added after results were seen. It
 changes only those three bands, and the first run's count is kept in the README next
 to the new one.
+
+2026-12-08, after the full run and the first reading of it. Two checks were added. The
+test, the traffic lights and the counts above are unchanged.
+
+- A shared-shock sensitivity. The README said the chance count of 7.3 was too low
+  because defaults are not independent, without saying by how much. The summary now
+  gives the expected count of amber or red bands under the one-factor model behind the
+  Basel capital formula, with Basel's retail asset correlations and with a flat grid.
+  These are set from the rules, not fitted, because CR9 has no data to fit them from.
+- The exact binomial test beside the Jeffreys test, for every band. It sets no colour.
+  It shows whether the choice of test changes any band.
+
+Both were added after results were seen. Both are reported next to the main count and
+never replace it.

@@ -188,3 +188,32 @@ def test_pd_printed_as_zero_is_not_tested() -> None:
     assert rows[0]["colour"] == "no_pd" and rows[0]["expected_defaults"] == 0.0
     total = bt.overall(rows, 2025)
     assert total["bands_tested"] == 0 and total["bands_pd_printed_as_zero"] == 1
+
+
+@pytest.mark.parametrize(
+    ("k", "n", "pd"), [(0, 100, 0.02), (3, 100, 0.02), (150, 10000, 0.012), (40, 1000, 0.02)]
+)
+def test_exact_binomial_test_is_the_more_cautious_of_the_two(k: int, n: int, pd: float) -> None:
+    """binom.sf(k, ...) <= Jeffreys p_low <= binom.sf(k - 1, ...): the Beta shapes are ordered."""
+    exact = bt.p_binomial(k, n, pd)
+    assert exact == pytest.approx(sum(float(binom.pmf(j, n, pd)) for j in range(k, n + 1)))
+    assert float(binom.sf(k, n, pd)) <= bt.p_low(k, n, pd) <= exact
+
+
+def test_band_rows_carry_the_exact_binomial_colour() -> None:
+    rows = bt.band_rows([_row(), _row(d_arith_pd=0.0, g_defaulted=0, h_new_defaulted=0)])
+    assert rows[0]["p_binomial"] >= rows[0]["p_low"]
+    assert rows[0]["colour_binomial"] in bt.COLOURS
+    assert "colour_binomial" not in rows[1]  # a PD printed as zero is not tested
+
+
+def test_overall_counts_the_colours_that_change_under_the_exact_binomial_test() -> None:
+    # 150 against 120 expected on 10,000: red in both. 31 against 24 on 2,000: Jeffreys and
+    # the exact test sit on either side of a line for some counts, so count what the rows say.
+    rows = bt.band_rows([_row(), _row(e_obligors_start=2000, g_defaulted=33, h_new_defaulted=0)])
+    total = bt.overall(rows, 2025)
+    assert total["colour_differs_under_exact_binomial"] == sum(
+        r["colour"] != r["colour_binomial"] for r in rows
+    )
+    assert total["amber_or_red_exact_binomial"] <= total["amber"] + total["red"]
+    assert total["red_exact_binomial"] <= total["red"]

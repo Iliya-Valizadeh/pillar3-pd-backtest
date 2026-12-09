@@ -14,6 +14,12 @@ git tag.
 - `make data` writes `reports/bands.csv` and `reports/sources.json`.
 - Datasheet, reference and decision record 0001.
 
+- Shared-shock sensitivity for the chance count of amber or red bands, in
+  `correlation.py`, with tests against a simulation.
+- The exact binomial test beside the Jeffreys test, for every band.
+- A test that `reports/backtest_summary.json` and `reports/backtest_bands.csv` regenerate
+  from the committed inputs, so CI catches stale reports.
+
 ### Changed
 
 - `make demo` parses the committed page samples. `make eval` prints a placeholder.
