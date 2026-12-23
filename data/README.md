@@ -16,3 +16,6 @@ If a bank later posts a new copy of a report, its hash will differ from the one 
 
 The 20 reports for fiscal 2021 to 2024 work the same way. Their names and addresses are in
 `src/pillar3_pd_backtest/history.py`, and `make history` reads them.
+
+BMO's five reports have to be saved in a browser, because its site does not answer a script.
+Their names, addresses and hashes are in `reports/bmo_summary.json`. `make bmo` reads them.

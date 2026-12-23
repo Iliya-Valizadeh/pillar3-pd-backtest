@@ -206,7 +206,8 @@ def plot_years(
             color=INK,
             annotation_clip=False,
         )
-    ax.set_ylim(0, 112)
+    highest = 100 * max(v for values in ratios.values() for v in values)
+    ax.set_ylim(0, max(112, highest + 12))
     ax.set_xlim(years[0] - 0.2, years[-1] + 0.2)
     ax.set_xticks(list(years))
     ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])

@@ -1,0 +1,45 @@
+
+=== PDF page 95 ===
+CR9 - RETAIL - IRB - BACKTESTING OF PROBABILITY OF DEFAULT (PD) PER PORTFOLIO (1)
+($ millions except as noted) Q4 2025
+Weighted Number of obligors (3) Defaulted Of which: new Average historical
+Moody's Investors average Arithmetic average End of End of the obligors in defaulted obligors annual default
+Service implied Standard & Poor's LINE PD (2) PD by obligors previous year year the year in the year (4) rate (5)
+Risk Profile BMO Rating PD Range (%) equivalent implied equivalent # a b c d e f
+Residential mortgages and HELOCs
+Exceptionally low ≤ 0.05 1 0.04 % 0.04 % 192,129 171,814 20 1 0.02 %
+Very low > 0.05 to 0.20 2 0.09 % 0.09 % 357,787 392,616 231 4 0.05 %
+Low > 0.20 to 0.75 3 0.51 % 0.48 % 224,588 202,387 596 23 0.26 %
+Medium > 0.75 to 7.00 4 2.61 % 2.64 % 49,008 47,114 788 12 1.56 %
+High > 7.00 to 99.99 5 22.08 % 21.47 % 8,332 8,267 1,663 7 18.48 %
+Default 100.00 (Default) 6 100.00 % 100.00 % - - - - 100.00 %
+Sub-total 7 831,844 822,198 3,298 47
+(1) The results shown in the table cover all models within these asset classes.
+(3) Obligor count for Retail portfolios is at the account level, excluding defaulted accounts. The reported count reflects the model coverage as at the reporting period for both the previous and current year.
+
+=== PDF page 96 ===
+CR9 - WHOLESALE - IRB - BACKTESTING OF PROBABILITY OF DEFAULT (PD) PER PORTFOLIO (1)
+($ millions except as noted) Q4 2025
+Weighted Number of obligors (3) Of which: new Average historical
+Moody's Investors average PD Arithmetic average End of End of the Defaulted obligors defaulted obligors annual default
+Service implied Standard & Poor's LINE (2) PD by obligors previous year year in the year in the year (4) rate (5)
+Risk Profile Rating PD Range (%) equivalent implied equivalent # a b c d e f
+Corporate
+Investment grade I-1 ≤ 0.02 - - 1 0.00 % 0.00 % - 2 - - 0.00 %
+Investment grade I-2 >0.02 to ≤ 0.03 Aaa/Aa1 AAA/AA+ 2 0.00 % 0.00 % - - - - 0.00 %
+Investment grade I-3 >0.03 to ≤ 0.07 Aa2/Aa3 AA/AA- 3 0.05 % 0.06 % 500 387 - - 0.06 %
+Investment grade I-4 >0.07 to ≤ 0.11 A1/A2/A3 A+/A/A- 4 0.07 % 0.08 % 1,574 1,663 1 - 0.04 %
+Investment grade I-5 >0.11 to ≤ 0.19 Baa1 BBB+ 5 0.11 % 0.11 % 3,657 3,244 1 - 0.06 %
+Investment grade I-6 >0.19 to ≤ 0.32 Baa2 BBB 6 0.19 % 0.19 % 5,936 5,535 6 1 0.14 %
+Investment grade I-7 >0.32 to ≤ 0.54 Baa3 BBB- 7 0.32 % 0.32 % 10,126 8,953 21 - 0.22 %
+Non-investment grade S-1 >0.54 to ≤ 0.91 Ba1 BB+ 8 0.55 % 0.57 % 8,116 7,426 30 1 0.47 %
+Non-investment grade S-2 >0.91 to ≤ 1.54 Ba2 BB 9 0.91 % 0.92 % 5,924 5,497 42 - 0.82 %
+Non-investment grade S-3 >1.54 to ≤ 2.74 Ba3 BB- 10 1.68 % 1.64 % 3,042 2,714 36 1 1.34 %
+Non-investment grade S-4 >2.74 to ≤ 5.16 B1 B+ 11 2.74 % 2.76 % 5,175 4,814 52 1 2.08 %
+Watchlist P-1 >5.16 to ≤ 9.70 B2 B 12 7.01 % 7.40 % 676 755 51 1 6.67 %
+Watchlist P-2 >9.70 to ≤ 18.23 B3 B- 13 14.46 % 14.59 % 1,006 948 107 1 13.99 %
+Watchlist P-3 >18.23 to < 100.00 Caa/Ca CCC/CC 14 20.21 % 21.42 % 163 112 26 1 22.43 %
+Default Default 100.00 (Default) C C/D 15 100.00 % 100.00 % - - - - 0.00 %
+Sub-total 16 45,895 42,050 373 7
+(1) The results shown in the table cover all models within these asset classes.
+(3) Obligor count for Wholesale portfolios is at the borrower level, excluding defaulted obligors.

@@ -28,6 +28,8 @@ git tag.
 - `make multiyear` pools five years, tests each portfolio's yearly ratio and estimates the
   shared shock from the yearly default rates (decision 0003).
 - A chart of defaults over predicted defaults by year.
+- `make bmo` runs the five-year test on BMO, from reports saved by hand (decision 0004). The
+  results for the other five banks are not changed.
 
 ### Changed
 

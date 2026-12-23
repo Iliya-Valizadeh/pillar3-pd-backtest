@@ -60,6 +60,8 @@ RBC also has `data/raw/rbc_2025q4_supp.pdf` (Supplementary Financial Information
 - Next step if wanted: download by hand in a browser.
 - Update, 2026-12-22: the files open in a browser, and I saw CR9 in the reports for fiscal
   2021, 2022, 2023, 2024 and 2025. A script still gets no answer, so no BMO row is used.
+- Update, 2026-12-23: the five reports were saved by hand in a browser. `make bmo` reads them,
+  and decision 0004 sets the rules.
 
 ## Scotiabank
 

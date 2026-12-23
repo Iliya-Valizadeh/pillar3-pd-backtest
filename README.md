@@ -17,6 +17,9 @@ Fiscal 2021 to 2025, five banks:
 | Amber or red bands | 12 | 0 |
 | Amber or red bands by chance, if defaults were independent | 6.6 | 5.8 |
 
+BMO has a test [of its own](#bmo-2021-to-2025). Its business loans had about half the defaults
+its models predicted.
+
 I committed the rules for this test [before reading the older
 tables](docs/decisions/0003-use-five-years-of-tables.md). Five years is still short, and all
 the portfolios lived through the same five years.
@@ -65,6 +68,34 @@ defaults happened. With the PD from the report one year earlier, 13 of 130 bands
 red, against 16 with the printed PDs for the same years. Leaving out years when a bank moved
 many accounts between bands gives 10 of 128. For business loans, these checks turn at most two
 bands amber.
+
+### BMO, 2021 to 2025
+
+BMO's site does not let a script save its reports. I saved them by hand and ran the same
+test on BMO alone. The [rules](docs/decisions/0004-add-bmo-as-its-own-test.md) were
+committed before I read its older tables.
+
+| Portfolio | Defaults predicted | Defaults that happened | Years above the prediction |
+|---|---|---|---|
+| Companies | 2,595 | 1,277 | 0 of 5 |
+| Mortgages and home equity lines | 22,869 | 13,052 | 0 of 5 |
+| Small business | 22,344 | 19,732 | 3 of 5 |
+| Other retail | 482,578 | 453,065 | 1 of 5 |
+| Credit cards and lines | 333,977 | 379,665 | 5 of 5 |
+
+![BMO defaults as a share of predicted defaults](docs/img/bmo_defaults_by_year.png)
+
+For companies, the predictions stayed on the careful side in every year. The closest year was
+2024. All 36 business bands are green. Of 20 retail bands, 6 are red.
+
+Credit cards and lines had more defaults than predicted in each of the five years. Five linked
+years cannot show that a PD is wrong. They do show where a reviewer would look first.
+
+I also added up the bands and compared them with the totals BMO prints. All but two
+of the 74 match, and those two are off by one borrower.
+
+Over all six banks, 23 of 24 retail portfolios and all 20 business portfolios had fewer
+defaults than predicted.
 
 ### How much defaults move together
 
@@ -143,6 +174,8 @@ change to the plan now leaves those bands untested. Both counts are in
 - Five-year plan, committed before the older tables were read:
   [decision 0003](docs/decisions/0003-use-five-years-of-tables.md) (commit `394012f`). The
   test code was committed next, checked on made-up data only (commit `f7ac7f4`).
+- BMO's rules, committed before its older tables were read:
+  [decision 0004](docs/decisions/0004-add-bmo-as-its-own-test.md) (commit `c60c6b9`).
 - Decision records: [docs/decisions/](docs/decisions/).
 - Band by band results, each with its source file and page:
   [reports/backtest_bands.csv](reports/backtest_bands.csv) for 2025 and
@@ -164,7 +197,7 @@ than obligors at the start). The result is one
 table of PD bands with the file and page each row came from. `make wholesale` runs the
 test on the company, bank and government bands. `make eval` tests each
 retail band, counts the colours against what chance would give, and draws one chart per
-bank. `make multiyear` follows each portfolio over the five years. The page in `site/` is built from those files and is not published.
+bank. `make multiyear` follows each portfolio over the five years, and `make bmo` does it for BMO. The page in `site/` is built from those files and is not published.
 
 ## What's weak
 
@@ -174,7 +207,8 @@ bank. `make multiyear` follows each portfolio over the five years. The page in `
    can be almost anything.
 3. The report gives totals per band, not single loans. When a bank moves accounts between
    bands during a year, a band can turn red for no real reason.
-4. BMO is missing. It prints the same table every year, but its site does not answer a script.
+4. BMO is not in the five-bank totals. Its files were saved by hand, because its site does not
+   answer a script.
 
 The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 

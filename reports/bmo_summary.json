@@ -1,0 +1,596 @@
+{
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "sources": {
+    "reports": [
+      {
+        "year": 2021,
+        "file": "SuppRegCapitalDisclosure_Q421.pdf",
+        "url": "https://www.bmo.com/ir/qtrinfo/1/2021-q4/SuppRegCapitalDisclosure_Q421.pdf",
+        "cr9_pages": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "sha256": "5d5a20a95beefa385eb4a1b1ed23efb8828aa29c621b5dc4fe54a4e89f8c4d0a"
+      },
+      {
+        "year": 2022,
+        "file": "SuppRegCapitalDisclosure_Q422.pdf",
+        "url": "https://www.bmo.com/ir/qtrinfo/1/2022-q4/SuppRegCapitalDisclosure_Q422.pdf",
+        "cr9_pages": [
+          61,
+          62,
+          63,
+          64
+        ],
+        "sha256": "b2f48aee77f9517738cf2f27a74a9ea05ec5670cc225fbb7d1e5e02122b992c5"
+      },
+      {
+        "year": 2023,
+        "file": "SuppRegCapitalDisclosure_Q423.pdf",
+        "url": "https://www.bmo.com/ir/qtrinfo/1/2023-q4/SuppRegCapitalDisclosure_Q423.pdf",
+        "cr9_pages": [
+          88,
+          89,
+          90,
+          91
+        ],
+        "sha256": "365d9d60f7114bc78670033ee410e228db723c659743c0f6f31f533f8909988c"
+      },
+      {
+        "year": 2024,
+        "file": "SuppRegCapitalDisclosure_Q424.pdf",
+        "url": "https://www.bmo.com/ir/qtrinfo/1/2024-q4/SuppRegCapitalDisclosure_Q424.pdf",
+        "cr9_pages": [
+          96,
+          97
+        ],
+        "sha256": "f3358793eeb24e7057305bcb08d9617a00b165f8351f54f6ae83305a58937085"
+      },
+      {
+        "year": 2025,
+        "file": "SuppRegCapitalDisclosure_Q425.pdf",
+        "url": "https://www.bmo.com/ir/qtrinfo/1/2025-q4/SuppRegCapitalDisclosure_Q425.pdf",
+        "cr9_pages": [
+          95,
+          96
+        ],
+        "sha256": "3a9a2d221917c7d33a2e19157711ec8ea864b3f450f035c603d904201894aa10"
+      }
+    ],
+    "bands": 338,
+    "retail_bands": 100,
+    "printed_totals": 74,
+    "printed_totals_that_do_not_add_up": [
+      {
+        "year": 2024,
+        "pdf_page": 97,
+        "name": "Purchased receivables",
+        "counts": [
+          34,
+          34,
+          0,
+          0
+        ],
+        "added": [
+          33,
+          34,
+          0,
+          0
+        ]
+      },
+      {
+        "year": 2024,
+        "pdf_page": 97,
+        "name": "Total (all wholesale portfolios)",
+        "counts": [
+          49844,
+          48744,
+          412,
+          16
+        ],
+        "added": [
+          49843,
+          48744,
+          412,
+          16
+        ]
+      }
+    ],
+    "years_printed_twice": {
+      "2021": {
+        "rows_printed_twice": 62,
+        "rows_that_differ": 0
+      },
+      "2022": {
+        "rows_printed_twice": 62,
+        "rows_that_differ": 0
+      }
+    }
+  },
+  "retail": {
+    "by_year": {
+      "2021": {
+        "bands_tested": 20,
+        "green": 16,
+        "amber": 0,
+        "red": 4,
+        "amber_or_red": 4,
+        "expected_amber_or_red_if_pd_right": 0.999928,
+        "expected_amber_or_red_estimated_rho": 7.04093,
+        "expected_amber_or_red_top_of_range_rho": 5.41612,
+        "expected_amber_or_red_basel_rho": 6.38836,
+        "defaults": 123905,
+        "expected_defaults": 143980.0,
+        "default_rate": 0.0159952,
+        "mean_pd": 0.0185868,
+        "robustness": {
+          "defaults_over_predicted": 0.860568,
+          "defaults_over_predicted_with_new_defaults": 0.868396,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.668854
+      },
+      "2022": {
+        "bands_tested": 19,
+        "green": 15,
+        "amber": 0,
+        "red": 4,
+        "amber_or_red": 4,
+        "expected_amber_or_red_if_pd_right": 0.922679,
+        "expected_amber_or_red_estimated_rho": 6.82414,
+        "expected_amber_or_red_top_of_range_rho": 5.28124,
+        "expected_amber_or_red_basel_rho": 6.19909,
+        "defaults": 122647,
+        "expected_defaults": 135176.0,
+        "default_rate": 0.0152621,
+        "mean_pd": 0.0168212,
+        "robustness": {
+          "defaults_over_predicted": 0.907315,
+          "defaults_over_predicted_with_new_defaults": 0.931129,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.68644
+      },
+      "2023": {
+        "bands_tested": 20,
+        "green": 13,
+        "amber": 0,
+        "red": 7,
+        "amber_or_red": 7,
+        "expected_amber_or_red_if_pd_right": 0.973288,
+        "expected_amber_or_red_estimated_rho": 6.89896,
+        "expected_amber_or_red_top_of_range_rho": 5.34516,
+        "expected_amber_or_red_basel_rho": 6.25764,
+        "defaults": 156349,
+        "expected_defaults": 165081.0,
+        "default_rate": 0.0179015,
+        "mean_pd": 0.0189013,
+        "robustness": {
+          "defaults_over_predicted": 0.947107,
+          "defaults_over_predicted_with_new_defaults": 0.980975,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.97168
+      },
+      "2024": {
+        "bands_tested": 20,
+        "green": 9,
+        "amber": 1,
+        "red": 10,
+        "amber_or_red": 11,
+        "expected_amber_or_red_if_pd_right": 0.959285,
+        "expected_amber_or_red_estimated_rho": 6.97787,
+        "expected_amber_or_red_top_of_range_rho": 5.39667,
+        "expected_amber_or_red_basel_rho": 6.31163,
+        "defaults": 212411,
+        "expected_defaults": 198979.0,
+        "default_rate": 0.0229922,
+        "mean_pd": 0.0215382,
+        "robustness": {
+          "defaults_over_predicted": 1.0675,
+          "defaults_over_predicted_with_new_defaults": 1.09319,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 1.09098
+      },
+      "2025": {
+        "bands_tested": 19,
+        "green": 8,
+        "amber": 1,
+        "red": 10,
+        "amber_or_red": 11,
+        "expected_amber_or_red_if_pd_right": 0.943661,
+        "expected_amber_or_red_estimated_rho": 6.97055,
+        "expected_amber_or_red_top_of_range_rho": 5.37612,
+        "expected_amber_or_red_basel_rho": 6.27096,
+        "defaults": 250202,
+        "expected_defaults": 218552.0,
+        "default_rate": 0.0264071,
+        "mean_pd": 0.0230667,
+        "robustness": {
+          "defaults_over_predicted": 1.14481,
+          "defaults_over_predicted_with_new_defaults": 1.1548,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 1.13855
+      }
+    },
+    "pooled": {
+      "bands_tested": 20,
+      "green": 14,
+      "amber": 0,
+      "red": 6,
+      "amber_or_red": 6,
+      "expected_amber_or_red_if_pd_right": 1.0043,
+      "bands_with_fewer_defaults_than_pd": 14,
+      "colours_changed_by_binomial": 0,
+      "chance_with_shared_shock": {
+        "estimated": {
+          "mean": 7.8577,
+          "low": 0.0,
+          "high": 20.0
+        },
+        "top_of_range": {
+          "mean": 6.9599,
+          "low": 0.0,
+          "high": 20.0
+        },
+        "basel": {
+          "mean": 7.57185,
+          "low": 0.0,
+          "high": 20.0
+        }
+      }
+    },
+    "pooled_with_last_years_pd": {
+      "bands_tested": 20,
+      "green": 12,
+      "amber": 0,
+      "red": 8,
+      "amber_or_red": 8,
+      "expected_amber_or_red_if_pd_right": 1.01864
+    },
+    "pooled_2022_to_2025": {
+      "bands_tested": 19,
+      "green": 12,
+      "amber": 1,
+      "red": 6,
+      "amber_or_red": 7,
+      "expected_amber_or_red_if_pd_right": 0.943047
+    },
+    "pooled_without_regraded_years": {
+      "bands_tested": 19,
+      "green": 12,
+      "amber": 0,
+      "red": 7,
+      "amber_or_red": 7,
+      "expected_amber_or_red_if_pd_right": 0.949085,
+      "band_years_left_out": 4,
+      "band_years": 98
+    },
+    "series": {
+      "series": 4,
+      "fewer_defaults_than_pd": 3,
+      "single_years": 20,
+      "single_years_above_pd": 9,
+      "mean_ratio_tested": 4,
+      "mean_ratio_amber": 0,
+      "mean_ratio_red": 1
+    },
+    "by_series": [
+      {
+        "bank": "bmo",
+        "segment": "retail",
+        "series": "Other retail",
+        "group": "other_retail",
+        "defaults": 453065,
+        "expected_defaults": 482578.0,
+        "observed_over_expected": 0.938843,
+        "mean_yearly_ratio": 0.93434,
+        "years_above_pd": 1,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.832638,
+        "colour_mean_ratio": "green"
+      },
+      {
+        "bank": "bmo",
+        "segment": "retail",
+        "series": "Qualifying revolving retail",
+        "group": "cards_and_lines",
+        "defaults": 379665,
+        "expected_defaults": 333977.0,
+        "observed_over_expected": 1.1368,
+        "mean_yearly_ratio": 1.12264,
+        "years_above_pd": 5,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.00586869,
+        "colour_mean_ratio": "red"
+      },
+      {
+        "bank": "bmo",
+        "segment": "retail",
+        "series": "Residential mortgages and HELOCs",
+        "group": "mortgages",
+        "defaults": 13052,
+        "expected_defaults": 22869.3,
+        "observed_over_expected": 0.570721,
+        "mean_yearly_ratio": 0.572838,
+        "years_above_pd": 0,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.999834,
+        "colour_mean_ratio": "green"
+      },
+      {
+        "bank": "bmo",
+        "segment": "retail",
+        "series": "Retail small-and-medium-sized entities",
+        "group": "other_retail",
+        "defaults": 19732,
+        "expected_defaults": 22343.8,
+        "observed_over_expected": 0.883108,
+        "mean_yearly_ratio": 0.867519,
+        "years_above_pd": 3,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.749129,
+        "colour_mean_ratio": "green"
+      }
+    ]
+  },
+  "business": {
+    "by_year": {
+      "2021": {
+        "bands_tested": 37,
+        "green": 37,
+        "amber": 0,
+        "red": 0,
+        "amber_or_red": 0,
+        "expected_amber_or_red_if_pd_right": 1.42224,
+        "expected_amber_or_red_estimated_rho": 3.36313,
+        "expected_amber_or_red_top_of_range_rho": 3.88486,
+        "expected_amber_or_red_basel_rho": 3.79497,
+        "defaults": 168,
+        "expected_defaults": 522.334,
+        "default_rate": 0.00360028,
+        "mean_pd": 0.0111937,
+        "robustness": {
+          "defaults_over_predicted": 0.321633,
+          "defaults_over_predicted_with_new_defaults": 0.325462,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.16982
+      },
+      "2022": {
+        "bands_tested": 35,
+        "green": 35,
+        "amber": 0,
+        "red": 0,
+        "amber_or_red": 0,
+        "expected_amber_or_red_if_pd_right": 2.02823,
+        "expected_amber_or_red_estimated_rho": 3.95256,
+        "expected_amber_or_red_top_of_range_rho": 4.29444,
+        "expected_amber_or_red_basel_rho": 4.21686,
+        "defaults": 151,
+        "expected_defaults": 498.526,
+        "default_rate": 0.00316821,
+        "mean_pd": 0.0104598,
+        "robustness": {
+          "defaults_over_predicted": 0.302893,
+          "defaults_over_predicted_with_new_defaults": 0.306905,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.186199
+      },
+      "2023": {
+        "bands_tested": 36,
+        "green": 36,
+        "amber": 0,
+        "red": 0,
+        "amber_or_red": 0,
+        "expected_amber_or_red_if_pd_right": 1.8098,
+        "expected_amber_or_red_estimated_rho": 3.7333,
+        "expected_amber_or_red_top_of_range_rho": 4.16698,
+        "expected_amber_or_red_basel_rho": 4.09734,
+        "defaults": 198,
+        "expected_defaults": 491.989,
+        "default_rate": 0.00408298,
+        "mean_pd": 0.0101453,
+        "robustness": {
+          "defaults_over_predicted": 0.402448,
+          "defaults_over_predicted_with_new_defaults": 0.414644,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.0
+      },
+      "2024": {
+        "bands_tested": 41,
+        "green": 40,
+        "amber": 1,
+        "red": 0,
+        "amber_or_red": 1,
+        "expected_amber_or_red_if_pd_right": 2.96526,
+        "expected_amber_or_red_estimated_rho": 4.95098,
+        "expected_amber_or_red_top_of_range_rho": 5.32681,
+        "expected_amber_or_red_basel_rho": 5.25873,
+        "defaults": 396,
+        "expected_defaults": 540.053,
+        "default_rate": 0.00794495,
+        "mean_pd": 0.0108351,
+        "robustness": {
+          "defaults_over_predicted": 0.733261,
+          "defaults_over_predicted_with_new_defaults": 0.762888,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.0
+      },
+      "2025": {
+        "bands_tested": 44,
+        "green": 44,
+        "amber": 0,
+        "red": 0,
+        "amber_or_red": 0,
+        "expected_amber_or_red_if_pd_right": 2.06577,
+        "expected_amber_or_red_estimated_rho": 4.0663,
+        "expected_amber_or_red_top_of_range_rho": 4.47311,
+        "expected_amber_or_red_basel_rho": 4.41562,
+        "defaults": 366,
+        "expected_defaults": 585.529,
+        "default_rate": 0.00750785,
+        "mean_pd": 0.0120111,
+        "robustness": {
+          "defaults_over_predicted": 0.625076,
+          "defaults_over_predicted_with_new_defaults": 0.637031,
+          "lowest_with_a_bank_left_out": null,
+          "highest_with_a_bank_left_out": null
+        },
+        "median_series_ratio": 0.0
+      }
+    },
+    "pooled": {
+      "bands_tested": 36,
+      "green": 36,
+      "amber": 0,
+      "red": 0,
+      "amber_or_red": 0,
+      "expected_amber_or_red_if_pd_right": 1.84857,
+      "bands_with_fewer_defaults_than_pd": 36,
+      "colours_changed_by_binomial": 0,
+      "chance_with_shared_shock": {
+        "estimated": {
+          "mean": 4.1106,
+          "low": 0.0,
+          "high": 13.0
+        },
+        "top_of_range": {
+          "mean": 5.62715,
+          "low": 0.0,
+          "high": 21.0
+        },
+        "basel": {
+          "mean": 5.4969,
+          "low": 0.0,
+          "high": 21.0
+        }
+      }
+    },
+    "pooled_with_last_years_pd": {
+      "bands_tested": 33,
+      "green": 33,
+      "amber": 0,
+      "red": 0,
+      "amber_or_red": 0,
+      "expected_amber_or_red_if_pd_right": 1.83465
+    },
+    "pooled_2022_to_2025": {
+      "bands_tested": 34,
+      "green": 34,
+      "amber": 0,
+      "red": 0,
+      "amber_or_red": 0,
+      "expected_amber_or_red_if_pd_right": 1.86947
+    },
+    "pooled_without_regraded_years": {
+      "bands_tested": 33,
+      "green": 33,
+      "amber": 0,
+      "red": 0,
+      "amber_or_red": 0,
+      "expected_amber_or_red_if_pd_right": 1.94217,
+      "band_years_left_out": 15,
+      "band_years": 193
+    },
+    "series": {
+      "series": 4,
+      "fewer_defaults_than_pd": 4,
+      "single_years": 17,
+      "single_years_above_pd": 0,
+      "mean_ratio_tested": 3,
+      "mean_ratio_amber": 0,
+      "mean_ratio_red": 0
+    },
+    "by_series": [
+      {
+        "bank": "bmo",
+        "segment": "wholesale",
+        "series": "Bank",
+        "group": "banks",
+        "defaults": 0,
+        "expected_defaults": 9.552,
+        "observed_over_expected": 0.0,
+        "mean_yearly_ratio": 0.0,
+        "years_above_pd": 0,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 1.0,
+        "colour_mean_ratio": "green"
+      },
+      {
+        "bank": "bmo",
+        "segment": "wholesale",
+        "series": "Corporate",
+        "group": "companies",
+        "defaults": 1277,
+        "expected_defaults": 2595.47,
+        "observed_over_expected": 0.492011,
+        "mean_yearly_ratio": 0.48444,
+        "years_above_pd": 0,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.997861,
+        "colour_mean_ratio": "green"
+      },
+      {
+        "bank": "bmo",
+        "segment": "wholesale",
+        "series": "Purchased receivables",
+        "group": "companies",
+        "defaults": 0,
+        "expected_defaults": 0.7819,
+        "observed_over_expected": 0.0,
+        "mean_yearly_ratio": 0.0,
+        "years_above_pd": 0,
+        "years_with_a_ratio": 2,
+        "p_mean_ratio": null,
+        "colour_mean_ratio": "not tested"
+      },
+      {
+        "bank": "bmo",
+        "segment": "wholesale",
+        "series": "Sovereign",
+        "group": "governments",
+        "defaults": 2,
+        "expected_defaults": 32.6282,
+        "observed_over_expected": 0.0612967,
+        "mean_yearly_ratio": 0.0712037,
+        "years_above_pd": 0,
+        "years_with_a_ratio": 5,
+        "p_mean_ratio": 0.999986,
+        "colour_mean_ratio": "green"
+      }
+    ]
+  },
+  "six_banks": {
+    "retail": {
+      "portfolios": 24,
+      "fewer_defaults_than_pd": 23
+    },
+    "business": {
+      "portfolios": 20,
+      "fewer_defaults_than_pd": 20
+    }
+  }
+}

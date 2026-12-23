@@ -215,6 +215,13 @@ def build(
     }
 
 
+def followed(series: Iterable[Mapping[str, Any]]) -> dict[str, int]:
+    """Portfolios with enough years to test, and those with fewer defaults than predicted."""
+    kept = [s for s in series if s["years_with_a_ratio"] >= my.MIN_YEARS]
+    fewer = sum(s["observed_over_expected"] < 1 for s in kept)
+    return {"portfolios": len(kept), "fewer_defaults_than_pd": fewer}
+
+
 def analyse(root: Path = rp.ROOT) -> dict[str, Any]:
     """The tests of decision 0003 on BMO alone."""
     reports = root / "reports"
@@ -228,10 +235,7 @@ def analyse(root: Path = rp.ROOT) -> dict[str, Any]:
         label: my.segment_summary(printed, shock, segment) for segment, label in my.SEGMENTS.items()
     }
     out["six_banks"] = {
-        label: {
-            key: others[label]["series"][key] + out[label]["series"][key]
-            for key in ("series", "fewer_defaults_than_pd")
-        }
+        label: followed(others[label]["by_series"] + out[label]["by_series"])
         for label in my.SEGMENTS.values()
     }
     pooled = my.pool(my.join_bands(printed))

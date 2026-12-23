@@ -28,8 +28,8 @@ follow the CR9 template letters:
 - `note`: filled when a printed row breaks a check (see "Preprocessing").
 - `obligor_unit` and `pd_band_scheme`: what the bank counts and which PD bands it uses.
 
-Five banks are covered: RBC, TD, Scotiabank, CIBC and National Bank. BMO is not,
-because its file could not be downloaded. National Bank prints two years in one file,
+Five banks are covered: RBC, TD, Scotiabank, CIBC and National Bank. BMO has a
+file of its own, `reports/bmo_bands.csv`, with fiscal 2021 to 2025. National Bank prints two years in one file,
 so its rows carry year 2025 or year 2024. Every other bank has year 2025 only. The
 default band (PD of 100%) is left out. <!-- not-a-claim -->
 

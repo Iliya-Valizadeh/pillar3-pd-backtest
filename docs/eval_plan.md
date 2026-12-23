@@ -227,3 +227,7 @@ result: defaults over predicted defaults for each year with all banks together, 
 each bank left out in turn, the median of that ratio over the series, and a chart of the first.
 The run also showed that National Bank's 2023 table lists no financial institutions at the
 start of the year, so that series has no rate for that year.
+
+2026-12-23. BMO's five reports were saved by hand, so BMO goes through the five-year test on
+its own. [Decision 0004](decisions/0004-add-bmo-as-its-own-test.md) has the rules. It was
+committed before BMO's 2021 to 2024 rows were read. The five-bank results stay as they are.
