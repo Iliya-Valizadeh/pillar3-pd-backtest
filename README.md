@@ -85,6 +85,11 @@ committed before I read its older tables.
 
 ![BMO defaults as a share of predicted defaults](docs/img/bmo_defaults_by_year.png)
 
+I also built a Power BI page from these bands. Picking a portfolio changes the years and the risk
+levels. This is the page for companies.
+
+![Power BI page for BMO's loans to companies: 2,595 defaults predicted and 1,277 that happened, by year and by risk level.](docs/img/power_bi_bmo.png)
+
 For companies, the predictions stayed on the careful side in every year. The closest year was
 2024. All 36 business bands are green. Of 20 retail bands, 6 are red.
 
