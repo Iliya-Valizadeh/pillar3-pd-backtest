@@ -23,7 +23,22 @@ git tag.
 - `make wholesale` runs the backtest on the company, bank and government bands, with a check
   that leaves out each bank in turn (decision 0002).
 
+- `make history` reads table CR9 from 20 more reports, fiscal 2021 to 2024, with hand counts
+  and page samples for each new layout.
+- `make multiyear` pools five years, tests each portfolio's yearly ratio and estimates the
+  shared shock from the yearly default rates (decision 0003).
+- A chart of defaults over predicted defaults by year.
+
 ### Changed
 
+- The README leads with the five-year result. The fiscal 2025 numbers are unchanged.
+- A PD printed as a dash, with obligors at the start and none at the end, is now left
+  untested like a PD printed as 0.00%. No fiscal 2025 row is affected. <!-- not-a-claim -->
+- The list of known odd rows now includes the year.
 - `make demo` parses the committed page samples. `make eval` prints a placeholder.
 - The template's toy modules and tests moved to `docs/archive/template/`.
+
+### Fixed
+
+- The note that National Bank changed its counting unit between 2024 and 2025. Its counts are
+  the same in both reports, and only the footnote differs.

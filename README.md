@@ -2,43 +2,32 @@
 
 Backtesting the PD estimates of five big Canadian banks against the defaults they later report, from public Pillar 3 table CR9.
 
-Fiscal 2025, one retail PD band at a time:
+Over five years, all 20 retail loan portfolios had fewer defaults than the banks predicted. The
+gap is closing: retail defaults were 41% of the predicted number in 2021 and 86% in 2025.
 
-| Reading | Count |
-|---|---|
-| Retail PD bands tested | 146 |
-| Green, amber and red bands | 118, 4 and 24 |
-| Amber or red bands by chance, if every PD were right and defaults were independent | 7.3 |
-| The same, if defaults share one shock of the size Basel's retail rules assume | 46.3 |
-| Retail portfolios with fewer defaults than the PDs predicted | 20 of 23 |
+![Defaults as a share of predicted defaults, 2021 to 2025](docs/img/defaults_by_year.png)
 
-The same test on loans to companies, banks and governments:
+Fiscal 2021 to 2025, five banks:
 
-| Reading | Count |
-|---|---|
-| Business PD bands tested | 125 |
-| Green, amber and red bands | 124, 0 and 1 |
-| Defaults that happened, against 4,838 predicted | 1,685 |
-| Business portfolios with fewer defaults than the PDs predicted | 19 of 19 |
+| Reading | Retail | Companies, banks and governments |
+|---|---|---|
+| Portfolios followed for five years | 20 | 17 |
+| Of those, with fewer defaults than the PDs predicted | 20 | 17 |
+| PD bands tested on all their years together | 131 | 102 |
+| Amber or red bands | 12 | 0 |
+| Amber or red bands by chance, if defaults were independent | 6.6 | 5.8 |
 
-The 28 amber or red retail bands do not show a wrong PD. A shared bad year of Basel's size
-would produce 46.3 of them on average even if every PD were right, and defaults came in
-below the PDs in 20 of 23 portfolios.
-
-![TD retail PD bands, fiscal 2025](docs/img/cr9_td.png)
-
-Each marker is one PD band: the published PD across, the observed default rate up. On
-the dashed line, defaults equal the PD. A red triangle sits above it by more than chance
-allows. In TD's credit card portfolio (Qualifying Revolving Retail), six of seven bands
-are red, all just above the line.
+I committed the rules for this test [before reading the older
+tables](docs/decisions/0003-use-five-years-of-tables.md). Five years is still short, and all
+the portfolios lived through the same five years.
 
 ## In plain words
 
 Each year, big banks publish the default rate they predicted for each group of retail
-borrowers, next to the share that really defaulted. This repo reads those tables from
-five Canadian banks' public reports and tests each group for more defaults than
-predicted. It is a check anyone can rerun from public files, and it does not rank the
-banks.
+borrowers, next to the share that really defaulted. This repo reads five years of
+those tables from five Canadian banks' public reports and tests each group for more
+defaults than predicted. It is a check anyone can rerun from public files, and it does
+not rank the banks.
 
 ## Try it
 
@@ -50,26 +39,75 @@ make demo
 ```
 
 `make demo` parses short page samples from `tests/fixtures/` and prints a table.
-`make data` builds the full band table. It needs the bank PDFs in `data/raw/` or the
-saved page text in `data/interim/`. Neither is in git.
+`make data` and `make history` build the band tables. They need the bank PDFs in
+`data/raw/` or the saved page text in `data/interim/`. Neither is in git. `make multiyear`
+reruns the five-year test from the committed tables.
 
 ## Result
 
-Fiscal 2025, five banks, 146 retail PD bands tested with a one-sided
-[Jeffreys interval](docs/glossary.md#jeffreys-interval) test: 118 green, 4 amber and 24
+### Five years, 2021 to 2025
+
+The [pooled test](docs/glossary.md#pooling-years) adds up each band's defaults and obligors over
+its years, then runs the same [Jeffreys interval](docs/glossary.md#jeffreys-interval) test as
+before. Of 131 retail bands, 119 are green, one is amber and 11 are red. About 6.6 would show
+up by chance. All 102 business bands are green.
+
+At the portfolio level no PD looks too low. Of 100 single retail years, 11 had more defaults
+than predicted. A second test treats each year as one observation, and it flags none of the
+20 retail and 17 business portfolios.
+
+The amber and red count grew every year: 2, 11, 14, 27 and then 28 in 2025. The average retail
+PD went from 1.78% to 1.91% in that time, while the default rate went from 0.74% to 1.64%.
+Defaults were very low in 2021, when pandemic support was still in place.
+
+Two checks leave this picture the same. Some banks print the PD as of the year end, after the
+defaults happened. With the PD from the report one year earlier, 13 of 130 bands are amber or
+red, against 16 with the printed PDs for the same years. Leaving out years when a bank moved
+many accounts between bands gives 10 of 128. For business loans, these checks turn at most two
+bands amber.
+
+### How much defaults move together
+
+Five years also allow an estimate of the
+[asset correlation](docs/glossary.md#asset-correlation), which one year could not give:
+
+| Loans | Estimate | Range | Basel's value |
+|---|---|---|---|
+| Mortgages and home equity lines | 0.013 | 0.005 to 0.096 | 0.15 |
+| Credit cards and lines | 0.025 | 0.009 to 0.172 | 0.04 |
+| Other retail | 0.049 | 0.018 to 0.299 | 0.09 |
+| Companies | 0.028 | 0.010 to 0.194 | 0.17 |
+
+The ranges are at the 95% level. All four estimates are below Basel's value, but only the <!-- not-a-claim -->
+mortgage range stays below it. Basel sets its values for a severe stress, and these five years
+were calmer than that. Taking out the changes that the PDs already show gives almost the same
+estimates: 0.012, 0.021, 0.042 and 0.029.
+
+Even with these smaller values, the count of red bands says little. If every PD were right,
+one shared shock a year would give 49 amber or red pooled retail bands on average, with a
+5% to 95% range from 0 to 128. The bands are so large that a small shock moves all of them. <!-- not-a-claim -->
+So the portfolio totals carry the result, not the colours.
+
+### Fiscal 2025 alone
+
+Five banks, 146 retail PD bands tested one at a time: 118 green, 4 amber and 24
 red. If every PD were right and defaults were independent, about 7.3 bands would come
 up amber or red by chance, so 28 looks high.
 
+![TD retail PD bands, fiscal 2025](docs/img/cr9_td.png)
+
+Each marker is one PD band: the published PD across, the observed default rate up. On
+the dashed line, defaults equal the PD. A red triangle sits above it by more than chance
+allows. In TD's credit card portfolio (Qualifying Revolving Retail), six of seven bands
+are red, all just above the line.
+
 Defaults are not independent, though: one bad year raises them across many accounts at
 once. `make eval` also runs that case, with the one-shock model behind the Basel capital
-formula and Basel's retail
-[asset correlation](docs/glossary.md#asset-correlation) values. The chance count rises
-to 46.3, above the 28 seen. A far smaller shared shock, an asset correlation of 0.0004,
+formula and Basel's retail asset correlation values. The chance count rises to 46.3, above the 28 seen. A far smaller shared shock, an asset correlation of 0.0004,
 already lifts it to 28. So the count of amber and red bands cannot tell a wrong PD from
 a year when defaults moved together. Basel sets its correlations for a severe stress, so
 they probably overstate an ordinary year, but the 0.0004 figure does not depend on them.
-This is a sensitivity check, not a fit: CR9 gives no data to estimate a correlation
-from. The exact binomial test also gives every band the same colour as the Jeffreys test
+The exact binomial test also gives every band the same colour as the Jeffreys test
 (0 of 146 differ).
 
 At the portfolio level the picture turns around. In 20 of 23 retail portfolios, there
@@ -77,7 +115,7 @@ were fewer defaults than the PDs predicted in total. The red bands sit inside po
 that are conservative overall. A PD set to a long-run average can do this in a calm
 year: too high in some bands and too low in others.
 
-### Loans to companies, banks and governments
+### Loans to companies, banks and governments in 2025
 
 The test plan for these bands was
 [committed first](docs/decisions/0002-test-the-business-loan-bands-too.md). Of 125 bands,
@@ -101,11 +139,14 @@ change to the plan now leaves those bands untested. Both counts are in
 ## How I worked
 
 - Evaluation plan, written before any results: [docs/eval_plan.md](docs/eval_plan.md)
-  (commit `192ff8c`). The three dated changes, all made before or right after the first
-  run, are listed at its end.
+  (commit `192ff8c`). Every later change is dated and listed at its end.
+- Five-year plan, committed before the older tables were read:
+  [decision 0003](docs/decisions/0003-use-five-years-of-tables.md) (commit `394012f`). The
+  test code was committed next, checked on made-up data only (commit `f7ac7f4`).
 - Decision records: [docs/decisions/](docs/decisions/).
 - Band by band results, each with its source file and page:
-  [reports/backtest_bands.csv](reports/backtest_bands.csv).
+  [reports/backtest_bands.csv](reports/backtest_bands.csv) for 2025 and
+  [reports/multiyear_bands.csv](reports/multiyear_bands.csv) for the five years.
 - How ready it is for production, scored against Breck et al.'s checklist:
   [docs/ml_test_score.md](docs/ml_test_score.md).
 
@@ -123,16 +164,17 @@ than obligors at the start). The result is one
 table of PD bands with the file and page each row came from. `make wholesale` runs the
 test on the company, bank and government bands. `make eval` tests each
 retail band, counts the colours against what chance would give, and draws one chart per
-bank. The page in `site/` is built from those files and is not published.
+bank. `make multiyear` follows each portfolio over the five years. The page in `site/` is built from those files and is not published.
 
 ## What's weak
 
-1. The main test treats defaults as independent. The shared-shock check shows how much
-   that matters: the chance count goes from 7.3 to 46.3, so the amber and red counts say
-   little on their own. The correlation is set from Basel's rules, not fitted.
-2. One year of data per bank, apart from National Bank. A single year cannot tell a
-   wrong PD from a long-run PD meeting an unusual year.
-3. BMO is missing: its report would not download, so the test covers five banks.
+1. Five years is short, and the years are linked. They start with pandemic support and end
+   after a sharp rise in interest rates. The correlation ranges are wide and still too narrow.
+2. The amber and red counts say little on their own. With a shared shock, the chance count
+   can be almost anything.
+3. The report gives totals per band, not single loans. When a bank moves accounts between
+   bands during a year, a band can turn red for no real reason.
+4. BMO is missing. It prints the same table every year, but its site does not answer a script.
 
 The full list is in [docs/whats_weak.md](docs/whats_weak.md).
 

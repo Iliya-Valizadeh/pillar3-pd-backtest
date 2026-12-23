@@ -13,12 +13,12 @@ binomial alarm chance at p(z), averaged over z. The expected count of amber or r
 bands is the sum of those chances. That needs no joint model of the bands, because an
 expected value adds up whatever the link between the bands.
 
-CR9 prints no data to fit rho from. So rho is not fitted. It is set from the Basel
-retail rules (BCBS, "Basel Framework", CRE31): 0.15 for residential real estate, 0.04
-for qualifying revolving retail, and a PD-based value from 0.03 to 0.16 for other
-retail. The same code also runs a flat rho, and solves for the flat rho at which the
-expected count equals a given count. That is a reading aid, not an estimate of the
-banks' real correlation.
+One year of CR9 gives no data to fit rho from, so here rho is not fitted (multiyear.py
+estimates it from five years). It is set from the Basel retail rules (BCBS, "Basel
+Framework", CRE31): 0.15 for residential real estate, 0.04 for qualifying revolving retail,
+and a PD-based value from 0.03 to 0.16 for other retail. The same code also runs a flat
+rho, and solves for the flat rho at which the expected count equals a given count. That is
+a reading aid, not an estimate of the banks' real correlation.
 """
 
 from __future__ import annotations

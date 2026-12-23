@@ -42,3 +42,9 @@ sets how large the shared shock is. At zero, defaults are independent.
 A group of loans where defaults are so rare that the count can be zero for years, such as
 loans to banks or governments. A test on so few defaults has little power, so it is more
 useful to ask how high the true rate could be and still give that count.
+
+## Pooling years
+
+Testing several years at once. Defaults and obligors of a PD band are added up over the
+years, the PD is averaged by the number of obligors, and the result is tested like one big
+band.

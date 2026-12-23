@@ -8,13 +8,14 @@ carry the traffic light, so colour is never the only cue. The bank's long-run de
 rate (column i) is a small hollow mark, for reading only.
 
 The plan forbids rankings: no chart puts two banks on one set of axes, and the page
-lists banks in alphabetical order.
+lists banks in alphabetical order. The five-year chart adds the banks together.
 """
 
 from __future__ import annotations
 
 import html
 import math
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -151,6 +152,76 @@ def plot_bank(bank: str, year: Any, bands: list[dict[str, Any]], unit: str, path
     fig.tight_layout(rect=(0, 0.11, 1, 0.97))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, facecolor=SURFACE, metadata={"Software": None})
+    plt.close(fig)
+    return path
+
+
+YEAR_LINES = {  # colour and marker of each line in the five-year chart
+    "retail": ("#2a78d6", "o", "Retail loans"),
+    "business": ("#eb6834", "s", "Loans to companies, banks\nand governments"),
+}
+
+
+def plot_years(years: Sequence[int], ratios: Mapping[str, Sequence[float]], path: Path) -> Path:
+    """Defaults as a share of predicted defaults, one line for retail and one for business."""
+    fig, ax = plt.subplots(figsize=(7.2, 3.9), dpi=150)
+    fig.patch.set_facecolor(SURFACE)
+    ax.set_facecolor(SURFACE)
+    ax.axhline(100, color=MUTED, linestyle="--", linewidth=1)
+    ax.text(years[0], 102, "As many defaults as predicted", fontsize=8, color=INK_SECONDARY)
+    for name, values in ratios.items():
+        colour, marker, label = YEAR_LINES[name]
+        share = [100 * v for v in values]
+        ax.plot(
+            years,
+            share,
+            color=colour,
+            marker=marker,
+            markersize=7,
+            markeredgecolor=SURFACE,
+            linewidth=2,
+        )
+        for i in (0, -1):
+            ax.annotate(
+                f"{share[i]:.0f}%",
+                (years[i], share[i]),
+                xytext=(0, 9),
+                textcoords="offset points",
+                ha="center",
+                fontsize=9,
+                color=INK,
+            )
+        ax.annotate(
+            label,
+            (years[-1], share[-1]),
+            xytext=(16, 0),
+            textcoords="offset points",
+            va="center",
+            fontsize=9,
+            color=INK,
+            annotation_clip=False,
+        )
+    ax.set_ylim(0, 112)
+    ax.set_xlim(years[0] - 0.2, years[-1] + 0.2)
+    ax.set_xticks(list(years))
+    ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"])
+    ax.grid(axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+    ax.tick_params(labelsize=8, colors=INK_SECONDARY, length=0)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.set_xlabel("Fiscal year", fontsize=8, color=INK_SECONDARY)
+    ax.set_title(
+        "Defaults as a share of the defaults the PDs predicted, five banks together",
+        fontsize=10,
+        color=INK,
+        loc="left",
+        pad=12,
+    )
+    fig.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, facecolor=SURFACE, bbox_inches="tight", metadata={"Software": None})
     plt.close(fig)
     return path
 

@@ -1,0 +1,12 @@
+=== PDF page 51 ===
+CR9: IRB – Backtesting of probability of default (PD) per portfolio - Retail(1)
+a b c d e f g h i
+Number of obligors(5)
+Arithmetic of which: new Average historical
+External rating Weighted Defaulted obligors
+Portfolio PD Range equivalent(2) average PD(3) av o e b ra li g g e o P rs D (4 ) by End y e o a f r p (6 r ) e (1 v 0 i ) ous E y n e d a r o (7 f ) t (1 h 0 e ) in the year(8) defa in u l t t h e e d y o e b a li r gors annu r a a l t e d ( e 9) fault
+Q4 2021
+Retail - insured exposures secured by
+residential real estate 0.00 to <0.15 0.04% 0.04% 216,170 198,941 67 2 0.03%
+0.15 to <0.25 0.18% 0.18% 133,989 119,891 143 - 0.13%
+0.25 to <0.50 0.44% 0.44% - 3,756 - - 0.20%

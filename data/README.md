@@ -13,3 +13,6 @@ To rebuild the results:
 
 If a bank later posts a new copy of a report, its hash will differ from the one in
 `reports/sources.json`. Check the CR9 pages before you trust the new numbers.
+
+The 20 reports for fiscal 2021 to 2024 work the same way. Their names and addresses are in
+`src/pillar3_pd_backtest/history.py`, and `make history` reads them.

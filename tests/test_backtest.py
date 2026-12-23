@@ -138,6 +138,11 @@ def test_missing_pd_is_refused() -> None:
         bt.band_rows([_row(d_arith_pd="")])
 
 
+def test_missing_pd_with_nobody_left_at_the_year_end_is_not_tested() -> None:
+    (r,) = bt.band_rows([_row(d_arith_pd="", f_obligors_end="0", g_defaulted=0, h_new_defaulted=0)])
+    assert r["colour"] == "no_pd" and r["expected_defaults"] == 0.0
+
+
 def test_portfolio_summary_and_overall_counts() -> None:
     rows = bt.band_rows(
         [

@@ -95,9 +95,10 @@ def test_touching_bands_pass_and_other_portfolios_start_again() -> None:
 
 
 def test_known_anomaly_is_kept_and_noted() -> None:
-    (bank, page, portfolio, pd_range, _rule), reason = next(iter(KNOWN_ANOMALIES.items()))
+    (bank, year, page, portfolio, pd_range, _rule), reason = next(iter(KNOWN_ANOMALIES.items()))
     odd = band(
         bank=bank,
+        year=year,
         pdf_page=page,
         portfolio=portfolio,
         pd_range=pd_range,

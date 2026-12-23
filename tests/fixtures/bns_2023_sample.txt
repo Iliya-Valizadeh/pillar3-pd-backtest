@@ -1,0 +1,15 @@
+=== PDF page 65 ===
+CR9: IRB – Backtesting of probability of default (PD) per portfolio - Retail(1)
+a b c d e f g h i
+Arithmetic Number of obligors(5) of which: new Average historical
+External rating Weighted average Defaulted obligors
+Portfolio PD Range equivalent(2) PD(3) average PD by End of previous End of the year(7) in the year(8) defaulted obligors annual default
+obligors(4) year(6) (10) (10) in the year rate(9)
+Q4 2023 R evised Basel III
+Retail - insured exposures secured by
+residential real estate 0.00 to <0.15 0.00 0.05% 191,360 177,833 85 - 0.04%
+=== PDF page 66 ===
+CR9: IRB – Backtesting of probability of default (PD) per portfolio - Retail(1)
+Retail - qualifying revolving (QRRE)
+0.00 to <0.15 0.00 0.09% 904,902 3,558,592 702 98 0.03%
+0.15 to <0.25 - 0.00% 1,997,322 - - - 0.08%

@@ -156,12 +156,14 @@ def band_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
         n = _int(row, "e_obligors_start")
         g, h = _int(row, "g_defaulted"), _int(row, "h_new_defaulted")
         pd = _float(row, "d_arith_pd")
-        if pd is None and n > 0:
+        nobody_left = str(row.get("f_obligors_end", "")) in ("0", "0.0")
+        if pd is None and n > 0 and not nobody_left:
             raise ValueError(f"{row.get('bank')} {row.get('pd_range')}: no arithmetic PD")
         # A band with no obligors at the start gets no test (plan, "Traffic lights"). Such
         # a band may print no PD at all, and its default counts are kept as printed.
         # A PD printed as 0.00% is a placeholder for a band with no obligors at the end
         # of the year, not a prediction (plan change of 2026-11-16, after the first run).
+        # RBC printed a dash in such a band until fiscal 2022 (plan change of 2026-12-22).
         no_pd = pd is None or (pd == 0.0 and n > 0)
         main = None if no_pd else test_band(max(g - h, 0) if n else 0, n, pd or 0.0)
         sens = None if no_pd or n == 0 else test_band(min(g, n), n, pd or 0.0)

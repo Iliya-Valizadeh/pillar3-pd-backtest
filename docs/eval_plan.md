@@ -187,3 +187,43 @@ never replace it.
 and the same cuts. The reasons and the plan are in
 [decision 0002](decisions/0002-test-the-business-loan-bands-too.md), committed before the
 test was run on them. The retail result does not change.
+
+2026-12-22, second change that day. The test now also covers fiscal 2021 to 2024. How the years
+are pooled and how the shared shock is estimated are fixed in
+[decision 0003](decisions/0003-use-five-years-of-tables.md), committed before any row of those
+years was read. The fiscal 2025 results do not change.
+
+2026-12-22, after the rows of 2021 to 2024 were read and before any test was run on them. The
+pages needed five more rules.
+
+- Three RBC bands in 2021 print a dash for the PD. They had obligors at the start and none at
+  the end, so they are read like a PD printed as 0.00% and are not tested. <!-- not-a-claim -->
+- Four bands print defaults but no obligors at the start: two at RBC in 2023 and two at CIBC
+  in 2024. They are kept with a note. They cannot be tested alone, but their defaults count
+  in the yearly default rate of the series.
+- Scotiabank's retail PDs turn out to be from the end of the year. In 2023 one card band had
+  1,997,322 accounts at the start, none at the end and a PD of 0.00%. So the check on the <!-- not-a-claim -->
+  date of the PD uses the report one year earlier for its retail bands too. Only its business
+  table, which prints the date, keeps its own PD.
+- When a bank updates its PD models, some reports count the year's defaults in the new bands
+  and the opening obligors in the old ones. That can turn a band red or green for no real
+  reason. So the pooled test is also run without the band and year pairs where the number of
+  obligors more than doubled or more than halved. It is a check and replaces nothing.
+- The yearly ratio in the third test is defaults over predicted defaults. A band without a PD
+  predicts none, which counts against the banks.
+- Only bands that can be tested on their own are joined and pooled. In the check on the date
+  of the PD, a joined PD is averaged by the obligors at the end of the earlier year, and a
+  band whose own PD is 0.00% can be tested, because the earlier report gives one. <!-- not-a-claim -->
+- The t-test needs predicted defaults in at least three years.
+- The check on the date of the PD has four years, so the main pooled test is also shown for the
+  same four years with the printed PDs.
+
+One old note was wrong. National Bank's footnote says "retail accounts" for the current year
+and "individual borrowers" when the same year is printed again a year later, with the same
+counts. So its unit did not change between 2024 and 2025. The footnote did.
+
+2026-12-22, after the first five-year run. Four additions, none of which replaces a planned
+result: defaults over predicted defaults for each year with all banks together, the same with
+each bank left out in turn, the median of that ratio over the series, and a chart of the first.
+The run also showed that National Bank's 2023 table lists no financial institutions at the
+start of the year, so that series has no rate for that year.

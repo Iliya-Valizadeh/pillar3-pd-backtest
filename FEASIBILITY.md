@@ -58,6 +58,8 @@ RBC also has `data/raw/rbc_2025q4_supp.pdf` (Supplementary Financial Information
 - A search result snippet says the Q4 2024 BMO report lists CR9 as annual, pages 94-95, and Q4 2023 lists it at pages 86-89. I did not open these files. Treat as a lead only.
 - Earlier-year URLs from search: .../2024-q4/SuppRegCapitalDisclosure_Q424.pdf, .../2023-q4/SuppRegCapitalDisclosure_Q423.pdf, .../2022-q4/SuppRegCapitalDisclosure_Q422.pdf (all on www.bmo.com/ir/qtrinfo/1/).
 - Next step if wanted: download by hand in a browser.
+- Update, 2026-12-22: the files open in a browser, and I saw CR9 in the reports for fiscal
+  2021, 2022, 2023, 2024 and 2025. A script still gets no answer, so no BMO row is used.
 
 ## Scotiabank
 

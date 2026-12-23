@@ -1,0 +1,10 @@
+=== PDF page 50 ===
+CR9: IRB - BACKTESTING OF PD PER PORTFOLIO (1)
+($ millions) Q4/23
+Business and government portfolios PD Range equivalent
+Corporate
+0.01 to <0.04 AAA 0.03 0.03 69 - - - -
+0.04 to <0.07 AA 0.06 0.06 741 885 - - -
+0.90 2.05 44,495 45,4 27 3 68 2 26 0. 38
+Sovereign
+0.01 to <0.02 AAA 0.02 0.02 621 197 - - -
