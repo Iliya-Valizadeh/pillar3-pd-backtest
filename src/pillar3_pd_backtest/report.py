@@ -38,12 +38,16 @@ NAMES = {
 }
 
 
-def read_retail(bands_csv: Path) -> list[dict[str, Any]]:
+def read_segment(bands_csv: Path, segment: str) -> list[dict[str, Any]]:
     with bands_csv.open(encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["segment"] == "retail"]
+        rows: list[dict[str, Any]] = [r for r in csv.DictReader(f) if r["segment"] == segment]
     for r in rows:
         r["year"] = int(r["year"])
     return rows
+
+
+def read_retail(bands_csv: Path) -> list[dict[str, Any]]:
+    return read_segment(bands_csv, "retail")
 
 
 def bank_counts(bands: list[dict[str, Any]], year: int) -> list[dict[str, Any]]:

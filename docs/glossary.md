@@ -36,3 +36,9 @@ bank's PD is too low.
 How strongly the borrowers in a portfolio move together. Basel's capital formula gives
 every borrower the same one shared shock plus their own luck, and the asset correlation
 sets how large the shared shock is. At zero, defaults are independent.
+
+## Low default portfolio
+
+A group of loans where defaults are so rare that the count can be zero for years, such as
+loans to banks or governments. A test on so few defaults has little power, so it is more
+useful to ask how high the true rate could be and still give that count.

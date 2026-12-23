@@ -182,3 +182,8 @@ test, the traffic lights and the counts above are unchanged.
 
 Both were added after results were seen. Both are reported next to the main count and
 never replace it.
+
+2026-12-22. The company, bank and government bands are now tested too, with the same test
+and the same cuts. The reasons and the plan are in
+[decision 0002](decisions/0002-test-the-business-loan-bands-too.md), committed before the
+test was run on them. The retail result does not change.

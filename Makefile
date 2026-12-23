@@ -5,7 +5,7 @@ PKG := pillar3_pd_backtest
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test data eval demo check-docs all
+.PHONY: setup lint test data eval wholesale demo check-docs all
 
 setup:
 	uv sync
@@ -23,6 +23,10 @@ data:
 
 eval:
 	$(RUN) python -m $(PKG).report
+
+# The same test on the company, bank and government bands (decision 0002).
+wholesale:
+	$(RUN) python -m $(PKG).wholesale
 
 demo:
 	$(RUN) python -m $(PKG).demo
