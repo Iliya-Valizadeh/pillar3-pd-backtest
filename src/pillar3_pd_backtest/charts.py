@@ -162,7 +162,12 @@ YEAR_LINES = {  # colour and marker of each line in the five-year chart
 }
 
 
-def plot_years(years: Sequence[int], ratios: Mapping[str, Sequence[float]], path: Path) -> Path:
+def plot_years(
+    years: Sequence[int],
+    ratios: Mapping[str, Sequence[float]],
+    path: Path,
+    who: str = "five banks together",
+) -> Path:
     """Defaults as a share of predicted defaults, one line for retail and one for business."""
     fig, ax = plt.subplots(figsize=(7.2, 3.9), dpi=150)
     fig.patch.set_facecolor(SURFACE)
@@ -213,7 +218,7 @@ def plot_years(years: Sequence[int], ratios: Mapping[str, Sequence[float]], path
     ax.spines["bottom"].set_color(GRID)
     ax.set_xlabel("Fiscal year", fontsize=8, color=INK_SECONDARY)
     ax.set_title(
-        "Defaults as a share of the defaults the PDs predicted, five banks together",
+        f"Defaults as a share of the defaults the PDs predicted, {who}",
         fontsize=10,
         color=INK,
         loc="left",
