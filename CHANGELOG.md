@@ -20,6 +20,9 @@ git tag.
 - A test that `reports/backtest_summary.json` and `reports/backtest_bands.csv` regenerate
   from the committed inputs, so CI catches stale reports.
 
+- `make wholesale` runs the backtest on the company, bank and government bands, with a check
+  that leaves out each bank in turn (decision 0002).
+
 ### Changed
 
 - `make demo` parses the committed page samples. `make eval` prints a placeholder.

@@ -10,7 +10,8 @@ Facts to look up: commands, files and settings.
 | `make data` | Extracts the CR9 pages if their text is missing, parses five banks, checks every row, and writes `reports/bands.csv` and `reports/sources.json` |
 | `make lint` | Runs ruff and mypy |
 | `make test` | Runs pytest with a coverage report for `src/` |
-| `make eval` | Prints that the evaluation is not built yet. It exits with success |
+| `make eval` | Runs the retail test from `reports/bands.csv`, writes the summary and draws the charts and the page |
+| `make wholesale` | Runs the same test on the company, bank and government bands |
 | `make demo` | Parses the short page samples in `tests/fixtures/` and prints a table. It runs offline |
 | `make check-docs` | Runs the claims, readability, writing style, link and README checks |
 | `make all` | Runs every step above in order, except `make data` |
@@ -24,6 +25,8 @@ instead of reusing the text in `data/interim/`.
 |---|---|
 | `reports/bands.csv` | One row per PD band: labels, columns c to i, source file, PDF page and table title |
 | `reports/sources.json` | Per bank: file name, URL, PDF pages, table title, obligor unit, PD band scheme and the SHA-256 hash of the PDF |
+| `reports/wholesale_bands.csv` | One row per company, bank or government band, with its test result |
+| `reports/wholesale_summary.json` | Colour counts, defaults against predicted defaults and the highest rate not ruled out, per year and group |
 
 Local only, not in git: `data/raw/` holds the PDFs and `data/interim/` holds the
 extracted page text.
@@ -38,6 +41,7 @@ extracted page text.
 | `parsers/rbc.py`, `td.py`, `bns.py`, `cibc.py`, `nbc.py` | One parser per bank, each with its hand-counted `EXPECTED_*` constants |
 | `build.py` | The command that runs extraction, parsing, checks and writing |
 | `demo.py` | The offline demo |
+| `wholesale.py` | The backtest on company, bank and government bands |
 
 ## Reading a parser
 

@@ -12,7 +12,16 @@ Fiscal 2025, one retail PD band at a time:
 | The same, if defaults share one shock of the size Basel's retail rules assume | 46.3 |
 | Retail portfolios with fewer defaults than the PDs predicted | 20 of 23 |
 
-The 28 amber or red bands do not show a wrong PD. A shared bad year of Basel's size
+The same test on loans to companies, banks and governments:
+
+| Reading | Count |
+|---|---|
+| Business PD bands tested | 125 |
+| Green, amber and red bands | 124, 0 and 1 |
+| Defaults that happened, against 4,838 predicted | 1,685 |
+| Business portfolios with fewer defaults than the PDs predicted | 19 of 19 |
+
+The 28 amber or red retail bands do not show a wrong PD. A shared bad year of Basel's size
 would produce 46.3 of them on average even if every PD were right, and defaults came in
 below the PDs in 20 of 23 portfolios.
 
@@ -68,6 +77,22 @@ were fewer defaults than the PDs predicted in total. The red bands sit inside po
 that are conservative overall. A PD set to a long-run average can do this in a calm
 year: too high in some bands and too low in others.
 
+### Loans to companies, banks and governments
+
+The test plan for these bands was
+[committed first](docs/decisions/0002-test-the-business-loan-bands-too.md). Of 125 bands,
+124 are green and one is red, with 7.0 amber or red expected by chance. The banks predicted
+4,838 defaults and 1,685 happened, a ratio of 0.35. One bank holds a large share of the
+predicted defaults, so I left out each bank in turn: the ratio stays between 0.23 and 0.51.
+
+A green band says little here, because 82 of the 125 bands had no default at all. That is
+the usual problem with a [low default portfolio](docs/glossary.md#low-default-portfolio).
+For loans to banks the PDs average 0.35% and none of the 2,616 obligors defaulted. If
+defaults were independent, a true rate up to 0.11% would still fit that count. The PDs look
+cautious for this year, which is what a long-run PD should do in a calm one.
+
+### An earlier count
+
 The first full run counted 27 red bands. Three of those came from bands whose PD was
 printed as 0.00%. That zero means the band had no obligors left at the year end. A dated <!-- not-a-claim -->
 change to the plan now leaves those bands untested. Both counts are in
@@ -95,7 +120,8 @@ flowchart LR
 Each bank's report is a PDF. `make data` pulls the text of the CR9 pages and runs that
 bank's own parser, which checks each row for impossible values (such as more old defaults
 than obligors at the start). The result is one
-table of PD bands with the file and page each row came from. `make eval` tests each
+table of PD bands with the file and page each row came from. `make wholesale` runs the
+test on the company, bank and government bands. `make eval` tests each
 retail band, counts the colours against what chance would give, and draws one chart per
 bank. The page in `site/` is built from those files and is not published.
 
