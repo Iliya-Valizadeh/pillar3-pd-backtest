@@ -19,10 +19,10 @@ the parsed table had been seen, so this is a dated addition to the plan and not 
   financial institutions) and governments.
 - The chance count is given twice, as for retail. One treats defaults as independent. The
   other shares one shock, with the Basel [asset correlation](../glossary.md#asset-correlation)
-  for wholesale loans: 0.12 to 0.24, lower as the default rate rises. The cut for small
+  for wholesale loans: 0.12 to 0.24, lower as the default rate rises. The cut for small <!-- not-a-claim -->
   companies is left out, because the table does not show company size.
 - For a group with no defaults a colour says little. So each group also reports the highest
-  default rate that its count cannot rule out at 95% (exact binomial), next to the average
+  default rate that its count cannot rule out at 95% (exact binomial), next to the average <!-- not-a-claim -->
   predicted rate.
 
 ## Consequences
