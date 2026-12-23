@@ -110,3 +110,8 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Average retail PD, fiscal 2025 | 1.91% | `reports/multiyear_summary.json#retail.by_year.2025.mean_pd` | `make multiyear` |
 | Retail default rate, fiscal 2021 | 0.74% | `reports/multiyear_summary.json#retail.by_year.2021.default_rate` | `make multiyear` |
 | Retail default rate, fiscal 2025 | 1.64% | `reports/multiyear_summary.json#retail.by_year.2025.default_rate` | `make multiyear` |
+| Estimated asset correlation net of changes in the PD, mortgages and home equity lines | 0.012 | `reports/multiyear_summary.json#shared_shock.mortgages.rho_net_of_pd` | `make multiyear` |
+| Estimated asset correlation net of changes in the PD, credit cards and lines | 0.021 | `reports/multiyear_summary.json#shared_shock.cards_and_lines.rho_net_of_pd` | `make multiyear` |
+| Estimated asset correlation net of changes in the PD, other retail | 0.042 | `reports/multiyear_summary.json#shared_shock.other_retail.rho_net_of_pd` | `make multiyear` |
+| Estimated asset correlation net of changes in the PD, companies | 0.029 | `reports/multiyear_summary.json#shared_shock.companies.rho_net_of_pd` | `make multiyear` |
+| Amber or red business bands with the printed PD, 2022 to 2025 (the most in any check) | 2 | `reports/multiyear_summary.json#business.pooled_2022_to_2025.amber_or_red` | `make multiyear` |
