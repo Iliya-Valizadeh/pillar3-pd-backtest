@@ -10,6 +10,8 @@ from decimal import Decimal
 PAGE_HEADER_RE = re.compile(r"^=== PDF page (\d+) ===\s*$")
 # "0.00 to <0.15" and "0.00 to < 0.15" (RBC, NBC). CIBC's "Over 11%" is read in pd_bounds.
 PD_RANGE_RE = re.compile(r"(\d+\.\d\d) to <\s*(\d+\.\d\d)")
+# "Q4 2025", and "Q4 2023 R evised Basel III" as Scotiabank's text comes out.
+YEAR_LINE_RE = re.compile(r"^Q4 (\d{4})(?: R ?evised Basel III)?$")
 DASHES = {"-", "–", "−", "—"}
 _NUM_RE = re.compile(r"^\d[\d,]*(?:\.\d+)?%?$")
 _STRAY_RE = re.compile(r"^(\d[\d,]*)-$")
@@ -202,18 +204,36 @@ class RawRow:
     i_token: str
 
 
+def _read_plain_row(line: str, match: re.Match[str]) -> RawRow:
+    """A row read by its seven numbers c to i, with or without percent signs."""
+    numbers = number_tokens(line[match.end() :])
+    if len(numbers) != 7:
+        raise ParseError(f"expected 7 numbers in {line!r}")
+    return RawRow(
+        prefix=squash(line[: match.start()]),
+        pd_range=squash(match.group(0)),
+        c_token=numbers[0],
+        d_token=numbers[1],
+        count_tokens=numbers[2:6],
+        i_token=numbers[6],
+    )
+
+
 def read_pct_row(line: str) -> RawRow | None:
-    """Read a row where c and d both carry a percent sign (RBC, Scotiabank, National Bank).
+    """Read a row of RBC, Scotiabank or National Bank. c and d mostly carry a percent sign.
 
     Text between the PD range and c is rating text and is ignored. Text before the PD
     range is a portfolio label (or part of one).
+
+    Some reports leave the percent sign out of c or d, or print a dash for both. Such a row
+    must have exactly seven numbers. A line with a PD range is never skipped in silence.
     """
     match = PD_RANGE_RE.search(line)
     if not match:
         return None
     pair = _PCT_PAIR_RE.search(line, match.end())
     if not pair:
-        return None
+        return _read_plain_row(line, match)
     counts, i_token = split_counts(number_tokens(pair.group(3)))
     return RawRow(
         prefix=squash(line[: match.start()]),
@@ -240,22 +260,27 @@ def join_name(parts: list[str]) -> str:
     return squash(re.sub(r"\(\d+\)", "", name))
 
 
-def read_blocks(lines: list[str], *, collect_label_lines: bool) -> list[tuple[str, list[RawRow]]]:
+def read_blocks(
+    lines: list[str], *, collect_label_lines: bool, label_starts: tuple[str, ...] = ()
+) -> list[tuple[str, list[RawRow]]]:
     """Group the rows of one page into portfolios and name them.
 
     A new portfolio starts when a row's PD band is not above the last one. The name is
     the label lines seen since the last row (only if `collect_label_lines`) plus the text
     printed before the PD range on each row of the block. Header lines (up to the last
     line ending in a footnote mark like 'rate(9)' or equal to 'Q4 2025') and footnotes
-    (from the first line that starts with '(1)') are not label lines.
+    (from the first line that starts with '(1)') are not label lines. If `label_starts` is
+    given, everything above the last line that starts with one of them is a header too.
     """
     first = next((i for i, ln in enumerate(lines) if PD_RANGE_RE.search(ln)), None)
     if first is None:
         return []
     body_start = 0
     for i, ln in enumerate(lines[:first]):
-        if re.search(r"rate\(\d+\)\s*$", ln) or re.fullmatch(r"Q4 \d{4}", ln.strip()):
+        if re.search(r"rate\(\d+\)\s*$", ln) or YEAR_LINE_RE.match(ln.strip()):
             body_start = i + 1
+        if label_starts and ln.strip().startswith(label_starts):
+            body_start = max(body_start, i)
     blocks: list[tuple[list[str], list[RawRow]]] = []
     pending: list[str] = []
     last_low = None
@@ -280,11 +305,28 @@ def read_blocks(lines: list[str], *, collect_label_lines: bool) -> list[tuple[st
 
 # Rows where the bank's own printed numbers break a rule. Each entry is checked, kept,
 # and labelled in the `note` column. Nothing else is allowed through.
-# Key: (bank, pdf_page, portfolio, pd_range, rule).
-KNOWN_ANOMALIES: dict[tuple[str, int, str, str, str], str] = {
-    ("cibc", 59, "SME retail", "0.14 to <0.35", "g-h<=e"): (
+# Key: (bank, year, pdf_page, portfolio, pd_range, rule).
+KNOWN_ANOMALIES: dict[tuple[str, int, int, str, str, str], str] = {
+    ("cibc", 2025, 59, "SME retail", "0.14 to <0.35", "g-h<=e"): (
         "Printed start count is a dash (zero) but 2 defaults and 1 new default are printed, "
         "so 1 default came from a start count of 0."
+    ),
+    ("cibc", 2024, 58, "SME retail", "0.14 to <0.35", "g-h<=e"): (
+        "Printed start count is a dash (zero) but 1 default is printed."
+    ),
+    ("cibc", 2024, 58, "Real estate secured personal lending", "0.01 to <0.04", "g-h<=e"): (
+        "Printed start count is a dash (zero) but 34 defaults are printed."
+    ),
+    (
+        "rbc",
+        2023,
+        68,
+        "Retail - Insured exposure secured by real estate",
+        "0.15 to < 0.25",
+        "g-h<=e",
+    ): "Printed start count is a dash (zero) but 77 defaults are printed.",
+    ("rbc", 2023, 69, "HELOCs", "0.75 to < 2.50", "g-h<=e"): (
+        "Printed start count is a dash (zero) but 246 defaults and 2 new defaults are printed."
     ),
 }
 
@@ -303,7 +345,7 @@ def validate_bands(rows: list[Band]) -> list[Band]:
                 f"{_where(row)}: need 0 <= h <= g, got h={row.h_new_defaulted} g={row.g_defaulted}"
             )
         if row.g_defaulted - row.h_new_defaulted > row.e_obligors_start:
-            key = (row.bank, row.pdf_page, row.portfolio, row.pd_range, "g-h<=e")
+            key = (row.bank, row.year, row.pdf_page, row.portfolio, row.pd_range, "g-h<=e")
             if key not in KNOWN_ANOMALIES:
                 raise ValidationError(
                     f"{_where(row)}: need g - h <= e, got g={row.g_defaulted} "

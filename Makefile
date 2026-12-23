@@ -5,7 +5,7 @@ PKG := pillar3_pd_backtest
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test data eval wholesale demo check-docs all
+.PHONY: setup lint test data history eval wholesale multiyear demo check-docs all
 
 setup:
 	uv sync
@@ -21,12 +21,20 @@ test:
 data:
 	$(RUN) python -m $(PKG).build
 
+# Fiscal 2021 to 2024, from the PDFs in data/raw/ (decision 0003).
+history:
+	$(RUN) python -m $(PKG).history
+
 eval:
 	$(RUN) python -m $(PKG).report
 
 # The same test on the company, bank and government bands (decision 0002).
 wholesale:
 	$(RUN) python -m $(PKG).wholesale
+
+# The five-year test and the shared-shock estimate (decision 0003).
+multiyear:
+	$(RUN) python -m $(PKG).multiyear
 
 demo:
 	$(RUN) python -m $(PKG).demo

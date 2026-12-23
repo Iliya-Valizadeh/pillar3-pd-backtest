@@ -39,7 +39,14 @@ HEADINGS: list[tuple[str, str, str, bool]] = [
         "retail",
         False,
     ),
-    (r"^\d+c Of which: HELOCs$", "HELOCs", "retail", False),
+    # Fiscal 2021 and 2022: one mortgage portfolio without HELOCs, and no insured split.
+    (
+        r"^Retail residential mortgages excl\.$",
+        "Retail residential mortgages excl. HELOCs",
+        "retail",
+        False,
+    ),
+    (r"^(?:\d+c Of which:|\d+) HELOCs$", "HELOCs", "retail", False),
     (r"^\d+ Qualifying revolving retail\d?$", "Qualifying revolving retail", "retail", False),
     (r"^\d+ Retail – SME$", "Retail – SME", "retail", False),
     (r"^\d+ Other retail$", "Other retail", "retail", False),

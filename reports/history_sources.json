@@ -1,0 +1,257 @@
+{
+  "reports": [
+    {
+      "bank": "rbc",
+      "year": 2021,
+      "file": "rbc_2021q4_pillar3.pdf",
+      "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2021q4pillar3.pdf",
+      "cr9_pages": [
+        55,
+        56,
+        57
+      ],
+      "sha256": "801005dc952dfe78e72a98e9f4b668eeda7e1744d1b46196121c4bcaae7d9eae"
+    },
+    {
+      "bank": "rbc",
+      "year": 2022,
+      "file": "rbc_2022q4_pillar3.pdf",
+      "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2022q4pillar3.pdf",
+      "cr9_pages": [
+        55,
+        56,
+        57
+      ],
+      "sha256": "97841866b3b341f9c9d9c5bfc1f6a2ddeaafdcd03258633faf85d1bbd16a2108"
+    },
+    {
+      "bank": "rbc",
+      "year": 2023,
+      "file": "rbc_2023q4_pillar3.pdf",
+      "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2023q4pillar3.pdf",
+      "cr9_pages": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "sha256": "df6ec0333191e9e2f83b5a983de0fcb0b18bfdf0b3cad2c09e293b0ba4ca2538"
+    },
+    {
+      "bank": "rbc",
+      "year": 2024,
+      "file": "rbc_2024q4_pillar3.pdf",
+      "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/2024q4pillar3.pdf",
+      "cr9_pages": [
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "sha256": "3032888d1a19c4ec9e0796ee918269921f743aa1abf9f0a8e906c96a8a0948b7"
+    },
+    {
+      "bank": "td",
+      "year": 2021,
+      "file": "td_2021q4_supp_reg.pdf",
+      "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2021/2021-Q4_Supplemental_Regulatory_Disclosure_F_EN.pdf",
+      "cr9_pages": [
+        67,
+        68
+      ],
+      "sha256": "dfa920d93b8fdeac66ba4e3014307531574c1e39fb9553cc42a111de5b086d01"
+    },
+    {
+      "bank": "td",
+      "year": 2022,
+      "file": "td_2022q4_supp_reg.pdf",
+      "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2022/2022-Q4_Supplemental_Regulatory_Disclosure_F_EN.pdf",
+      "cr9_pages": [
+        67,
+        68
+      ],
+      "sha256": "7a2c5cd85753c31c15f0b856c45816c668d3baf9affd4fc524bafac39b2ecb14"
+    },
+    {
+      "bank": "td",
+      "year": 2023,
+      "file": "td_2023q4_supp_reg.pdf",
+      "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2023/q4/2023-q4-supp-reg-en.pdf",
+      "cr9_pages": [
+        83,
+        84
+      ],
+      "sha256": "7747a69180019d92d7a23dbce66239531a15ce064be08ced86675a02f35a3cfe"
+    },
+    {
+      "bank": "td",
+      "year": 2024,
+      "file": "td_2024q4_supp_reg.pdf",
+      "url": "https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2024/q4/2024-q4-supp-regulatory-disclosure-en.pdf",
+      "cr9_pages": [
+        88,
+        89
+      ],
+      "sha256": "e69e2743a1e90f06c4d9f562cfe0d7575401b8e05f87597a3cb18f002ba0bac1"
+    },
+    {
+      "bank": "bns",
+      "year": 2021,
+      "file": "bns_2021q4_suppreg.pdf",
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/corporate/quarterly-reports/2021/q4/Q421-Supplementary-Regulatory-Capital-Disclosures.pdf",
+      "cr9_pages": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "sha256": "9943a460ac5bc3c606b6a6d7c9de602d741ec2925c55a3a977050afc64ca11bf"
+    },
+    {
+      "bank": "bns",
+      "year": 2022,
+      "file": "bns_2022q4_suppreg.pdf",
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/corporate/quarterly-reports/2022/q4/Q422-Supplementary_Regulatory_Capital_Disclosures.pdf",
+      "cr9_pages": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "sha256": "cc725a2ff536a4f2505f86080790e9295c35a29ba7b7454d3abb7c5eecb28da2"
+    },
+    {
+      "bank": "bns",
+      "year": 2023,
+      "file": "bns_2023q4_suppreg.pdf",
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/corporate/quarterly-reports/2023/q4/Q423_Supplementary_Regulatory_Capital_Disclosures-EN.pdf",
+      "cr9_pages": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "sha256": "adaf02f5fe3cb34d69ef326a99ed674e233c224674ce058bfefe6d8681f245ee"
+    },
+    {
+      "bank": "bns",
+      "year": 2024,
+      "file": "bns_2024q4_suppreg.pdf",
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/corporate/quarterly-reports/2024/q4/Q424_Supplementary_Regulatory_Capital_Disclosures-EN.pdf",
+      "cr9_pages": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "sha256": "4d29d43cbf3c7ad9e7ce0d253b1ccec0778aa1dbcf6618fd1f9bb79dd4a8cece"
+    },
+    {
+      "bank": "cibc",
+      "year": 2021,
+      "file": "cibc_2021q4_disclosure.pdf",
+      "url": "https://www.cibc.com/content/dam/about_cibc/investor_relations/pdfs/quarterly_results/2021/q421disclosure-en.pdf",
+      "cr9_pages": [
+        39,
+        40
+      ],
+      "sha256": "ca890d3c59eabb8676731ccaf0357c2558841b718bc48e45d45910ac574b66e7"
+    },
+    {
+      "bank": "cibc",
+      "year": 2022,
+      "file": "cibc_2022q4_disclosure.pdf",
+      "url": "https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/2022/q422disclosure-en.pdf",
+      "cr9_pages": [
+        39,
+        40
+      ],
+      "sha256": "4afd42006580f7da0527dde0d1745f493e2627fb503ef832f474f338aa46d227"
+    },
+    {
+      "bank": "cibc",
+      "year": 2023,
+      "file": "cibc_2023q4_disclosure.pdf",
+      "url": "https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/2023/q423disclosure-en.pdf",
+      "cr9_pages": [
+        50,
+        51
+      ],
+      "sha256": "ed98bbf6492c2d170af267f905b79521223c4e6f669e767ff102492213d84b00"
+    },
+    {
+      "bank": "cibc",
+      "year": 2024,
+      "file": "cibc_2024q4_disclosure.pdf",
+      "url": "https://www.cibc.com/content/dam/cibc-public-assets/about-cibc/investor-relations/pdfs/quarterly-results/2024/q424disclosure-en.pdf",
+      "cr9_pages": [
+        57,
+        58
+      ],
+      "sha256": "53ef4083327b2421dabed7d95db1c62a213b410e9d8e989e4e698e3085969a37"
+    },
+    {
+      "bank": "nbc",
+      "year": 2021,
+      "file": "nbc_2021q4_regcap.pdf",
+      "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/resultats-trimestriels/2021/suppack-regulatory-capital-q4-2021.pdf",
+      "cr9_pages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "sha256": "34f43714d86e6488419fa1d1a0b0362766f01488ffebe3e2d8906b48820ba2f9"
+    },
+    {
+      "bank": "nbc",
+      "year": 2022,
+      "file": "nbc_2022q4_regcap.pdf",
+      "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/resultats-trimestriels/2022/suppack-regulatory-capital-q4-2022.pdf",
+      "cr9_pages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "sha256": "b9e9d897b6f038dfad6c324f5653bfff36cb59b027445998be5adce5c353d6e1"
+    },
+    {
+      "bank": "nbc",
+      "year": 2023,
+      "file": "nbc_2023q4_regcap.pdf",
+      "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/resultats-trimestriels/2023/suppack-regulatory-capital-q4-2023.pdf",
+      "cr9_pages": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "sha256": "4186fc78dee427d03ecf2ece0c76f26b29a121714d431443ff8540ec8d99088c"
+    },
+    {
+      "bank": "nbc",
+      "year": 2024,
+      "file": "nbc_2024q4_regcap.pdf",
+      "url": "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/resultats-trimestriels/2024/suppack-regulatory-capital-q4-2024.pdf",
+      "cr9_pages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "sha256": "e1bc3de75e91d382f859e57571f00c26e79660a5273f6319132634cf9ef1cc10"
+    }
+  ],
+  "bands": 1141,
+  "retail_bands": 616,
+  "national_bank_repeats": {
+    "rows_printed_twice": 154,
+    "rows_that_differ": 0
+  }
+}

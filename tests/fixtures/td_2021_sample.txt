@@ -1,0 +1,17 @@
+=== PDF page 67 ===
+IRB – Backtesting of Probability of Default (PD) per Portfolio – Non-Retail (CR9)
+LINE 2021
+Corporate PD range equivalent1 average PD by Obligors End of previous End of the year in the year2 the year default rate
+U.S. 9 0.00 to <0.15 % AAA to A- 0.05 0.07 636 678 – – –
+10 0.15 to <0.25 n/a n/a – – – – – –
+11 0.25 to <0.50 BBB+ 0.29 0.29 183 179 – – –
+Sovereign 17 0.00 to <0.15 % AAA to BBB- 0.01 0.04 355 366 – – –
+18 0.15 to <0.25 BB+ 0.20 0.20 3 2 – – –
+19 0.25 to <0.50 BB to BB- 0.29 0.36 16 9 – – –
+20 0.50 to <0.75 B+ – – – – – – –
+=== PDF page 68 ===
+IRB – Backtesting of Probability of Default (PD) per Portfolio – Retail (CR9)
+LINE 2021
+Canadian Retail Insured PD range average PD by Obligors End of previous End of the year in the year1 the year default rate
+1 0.00 to <0.15 % 0.07 % 0.05 % 361,679 340,911 137 – 0.04 %
+2 0.15 to <0.25 0.20 0.19 52,013 45,525 91 1 0.17

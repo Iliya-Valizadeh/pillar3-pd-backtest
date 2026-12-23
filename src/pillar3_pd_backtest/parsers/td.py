@@ -24,6 +24,8 @@ BANK = "td"
 _PD = r"\d+\.\d\d to <\d+\.\d\d"
 ROW_RE = re.compile(rf"^(?:(?P<label>.+?)\s+)?(?P<line>\d+)\s+(?P<pd>{_PD})\s*(?P<rest>.*)$")
 SPLIT_HEAD_RE = re.compile(rf"^(?P<pd>{_PD})\s+[A-Za-z].*$")
+# Fiscal 2021 prints the first retail label at the start of the column headings.
+HEADING_LABEL_RE = re.compile(r"^(?P<label>Canadian Retail Insured) PD range\b")
 SPLIT_TAIL_RE = re.compile(r"^(?P<line>\d+) and below\s+(?P<rest>.*)$")
 
 # Counted by hand from data/interim/td_cr9_pages.txt (PDF page 89). Seven bands in each
@@ -65,6 +67,10 @@ def parse(text: str, source_file: str | None = None) -> list[Band]:
             rest: str
             row = ROW_RE.match(stripped)
             tail = SPLIT_TAIL_RE.match(stripped)
+            heading = HEADING_LABEL_RE.match(stripped)
+            if heading:
+                portfolio = heading.group("label")
+                continue
             if row:
                 if row.group("label"):
                     portfolio = _clean_label(row.group("label"))
@@ -80,6 +86,8 @@ def parse(text: str, source_file: str | None = None) -> list[Band]:
                 continue
             if portfolio is None:
                 raise ParseError(f"td page {page}: band row before any portfolio: {line!r}")
+            # "n/a" is a rating first, and after that a value that is not given.
+            rest = re.sub(r"^n/a\b", "", rest).replace("n/a", "–")
             numbers = number_tokens(rest)
             if len(numbers) != 7:
                 raise ParseError(f"td page {page}: expected 7 numbers in {line!r}")
