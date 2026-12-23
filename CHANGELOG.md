@@ -8,6 +8,7 @@ git tag.
 
 ### Added
 
+- A Power BI page of BMO's predicted and real defaults by year and risk level (2026-12-23).
 - Project skeleton generated from `ds-project-standard`.
 - Source table, PDF hashing and page extraction for five banks' CR9 tables.
 - One parser per bank, row checks, hand-counted band totals and page-sample tests.
