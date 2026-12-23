@@ -187,3 +187,8 @@ never replace it.
 and the same cuts. The reasons and the plan are in
 [decision 0002](decisions/0002-test-the-business-loan-bands-too.md), committed before the
 test was run on them. The retail result does not change.
+
+2026-12-22, second change that day. The test now also covers fiscal 2021 to 2024. How the years
+are pooled and how the shared shock is estimated are fixed in
+[decision 0003](decisions/0003-use-five-years-of-tables.md), committed before any row of those
+years was read. The fiscal 2025 results do not change.
