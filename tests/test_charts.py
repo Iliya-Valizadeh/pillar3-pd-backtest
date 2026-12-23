@@ -43,6 +43,12 @@ def test_plot_bank_refuses_a_bank_with_no_tested_bands(tmp_path: Path) -> None:
         charts.plot_bank("Bank Z", 2025, _bands(), "accounts", tmp_path / "z.png")
 
 
+def test_plot_years_writes_one_chart(tmp_path: Path) -> None:
+    ratios = {"retail": [0.4, 0.6, 0.9], "business": [0.1, 0.2, 0.3]}
+    path = charts.plot_years((2021, 2022, 2023), ratios, tmp_path / "years.png")
+    assert path.stat().st_size > 10_000
+
+
 def test_chart_name_is_a_safe_file_name() -> None:
     assert charts.chart_name("National Bank") == "cr9_national_bank.png"
     assert charts.chart_name("Scotiabank (BNS)") == "cr9_scotiabank__bns.png"

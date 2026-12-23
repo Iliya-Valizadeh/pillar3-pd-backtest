@@ -119,7 +119,9 @@ def test_ratio_test_matches_scipy() -> None:
 def test_series_without_predicted_defaults_gets_no_ratio_test() -> None:
     rows = [raw(y, e_obligors_start=0, f_obligors_end=5, g_defaulted=0) for y in my.YEARS[1:]]
     rows.append(raw(2021))
-    (s,) = my.series_tests(my.series_years([b for b in my.printed_rows(rows) if b["n_start"]]))
+    years = my.series_years(my.printed_rows(rows))
+    assert years[1]["rate"] is None and years[1]["ratio"] is None
+    (s,) = my.series_tests(years)
     assert s["colour_mean_ratio"] == "not tested" and s["years_with_a_ratio"] == 1
 
 

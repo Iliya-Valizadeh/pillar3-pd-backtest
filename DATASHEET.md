@@ -67,6 +67,14 @@ It shows a dash for the start count but two defaults and one new default. It is 
 and its `note` column says why. The parser lists it by name, so no other row can pass
 this way.
 
+### Fiscal 2021 to 2024
+
+`reports/history_bands.csv` has the same columns for 20 older reports, without the last two.
+Each year comes from that year's own report, and `make history` builds it. It holds 1,141
+rows: seven per portfolio, checked against a hand count for each report. Four more rows fail
+the check on `g - h <= e` and are kept with a note. The file addresses and hashes are in
+`reports/history_sources.json`.
+
 ## Uses
 
 Fits: the backtest in the evaluation plan, and reading one bank's published CR9 rows

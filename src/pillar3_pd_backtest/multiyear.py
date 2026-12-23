@@ -6,6 +6,7 @@ Follows docs/decisions/0003-use-five-years-of-tables.md. Reads reports/history_b
 - reports/multiyear_bands.csv: one row per PD band of a series, pooled over its years
 - reports/multiyear_series.csv: one row per series and year
 - reports/multiyear_summary.json: counts, the t-test, the shared shock and the checks
+- docs/img/defaults_by_year.png: defaults as a share of the defaults the PDs predicted
 
 A series is one portfolio of one bank followed over the years. The files that `make eval`
 and `make wholesale` write are not touched.
@@ -18,13 +19,14 @@ import json
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from math import sqrt
 from pathlib import Path
-from statistics import fmean, stdev, variance
+from statistics import fmean, median, stdev, variance
 from typing import Any
 
 import numpy as np
 from scipy.stats import chi2, norm, t
 
 from pillar3_pd_backtest import backtest as bt
+from pillar3_pd_backtest import charts
 from pillar3_pd_backtest import correlation as corr
 from pillar3_pd_backtest import report as rp
 from pillar3_pd_backtest import wholesale as wh
@@ -218,7 +220,11 @@ def counts(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
 
 
 def series_years(printed: Iterable[Mapping[str, Any]]) -> list[Row]:
-    """All bands of a series added together, one row per year. No row is left out."""
+    """All bands of a series added together, one row per year. No row is left out.
+
+    National Bank's 2023 table shows no financial institutions at the start of the year, so
+    that series has no rate for 2023.
+    """
     groups: dict[tuple[Any, ...], list[Mapping[str, Any]]] = {}
     for b in printed:
         groups.setdefault((b["bank"], b["segment"], b["series"], b["year"]), []).append(b)
@@ -236,8 +242,8 @@ def series_years(printed: Iterable[Mapping[str, Any]]) -> list[Row]:
                 "n": n,
                 "k": k,
                 "expected_defaults": expected,
-                "rate": k / n,
-                "pd": expected / n,
+                "rate": k / n if n else None,
+                "pd": expected / n if n else None,
                 "ratio": k / expected if expected else None,
             }
         )
@@ -427,7 +433,8 @@ def segment_summary(
     mine = [b for b in printed if b["segment"] == segment]
     joined = join_bands(mine)
     pooled = pool(joined)
-    tests = series_tests(series_years(mine))
+    years = series_years(mine)
+    tests = series_tests(years)
     rhos = {
         "estimated": fitted_rho(shock, "rho"),
         "top_of_range": fitted_rho(shock, "rho_high"),
@@ -436,14 +443,23 @@ def segment_summary(
     by_year = {}
     for year in YEARS:
         rows = [b for b in mine if b["year"] == year]
+        obligors = sum(int(b["n_start"]) for b in rows)
+        defaults = sum(_k(b) for b in rows)
+        expected = sum(float(b["expected_defaults"]) for b in rows)
         by_year[str(year)] = {
             **counts(rows),
             **{
                 f"expected_amber_or_red_{name}_rho": expected_in_one_year(rows, rho)
                 for name, rho in rhos.items()
             },
-            "defaults": sum(_k(b) for b in rows),
-            "expected_defaults": sum(float(b["expected_defaults"]) for b in rows),
+            "defaults": defaults,
+            "expected_defaults": expected,
+            "default_rate": defaults / obligors,
+            "mean_pd": expected / obligors,
+            "robustness": wh.without_each_bank(rows, year),
+            "median_series_ratio": median(
+                float(r["ratio"]) for r in years if r["year"] == year and r["ratio"] is not None
+            ),
         }
     timing = pool(with_last_years_pd(mine))
     same = pool([b for b in joined if b["year"] > YEARS[0]])
@@ -499,7 +515,7 @@ def load(reports: Path) -> list[Row]:
     return [r for r in rows if f"{r['year']}q4" in str(r["source_file"])]
 
 
-def run(root: Path = rp.ROOT) -> dict[str, Any]:
+def run(root: Path = rp.ROOT, *, draw: bool = True) -> dict[str, Any]:
     reports = root / "reports"
     printed = printed_rows(load(reports))
     years = series_years(printed)
@@ -516,6 +532,15 @@ def run(root: Path = rp.ROOT) -> dict[str, Any]:
     rp.write_bands(_named(years), reports / "multiyear_series.csv")
     text = json.dumps(rp._round(summary), indent=2) + rp.LF
     (reports / "multiyear_summary.json").write_text(text, encoding="utf-8", newline=rp.LF)
+    if draw:
+        ratios = {
+            label: [
+                float(summary[label]["by_year"][str(y)]["robustness"]["defaults_over_predicted"])
+                for y in YEARS
+            ]
+            for label in SEGMENTS.values()
+        }
+        charts.plot_years(YEARS, ratios, root / "docs" / "img" / "defaults_by_year.png")
     return summary
 
 

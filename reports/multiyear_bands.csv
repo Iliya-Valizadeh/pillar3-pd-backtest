@@ -1,0 +1,234 @@
+bank,segment,series,group,pd_range,n,k,pd,expected_defaults,rate,p_low,colour,colour_binomial,chance_of_alarm_if_pd_right,years
+RBC,retail,Mortgages without HELOCs,mortgages,0.00 to < 0.15,3795356,2414,0.00135874,5156.89,0.00063604,1,green,green,0.0495904,5
+RBC,retail,Mortgages without HELOCs,mortgages,0.15 to < 0.25,166614,136,0.00150089,250.07,0.000816258,1,green,green,0.0489882,5
+RBC,retail,Mortgages without HELOCs,mortgages,0.25 to < 0.50,904670,742,0.0032647,2953.47,0.000820189,1,green,green,0.0509461,5
+RBC,retail,Mortgages without HELOCs,mortgages,0.75 to < 2.50,437874,2144,0.0102721,4497.9,0.00489639,1,green,green,0.0506547,5
+RBC,retail,Mortgages without HELOCs,mortgages,2.50 to < 10.00,190004,4543,0.0437467,8312.04,0.02391,1,green,green,0.050517,5
+RBC,retail,Mortgages without HELOCs,mortgages,10.00 to < 100.00,38938,8211,0.279382,10878.6,0.210874,1,green,green,0.0498178,5
+RBC,retail,HELOCs,mortgages,0.00 to < 0.15,4110564,1977,0.000924459,3800.05,0.000480956,1,green,green,0.0502996,5
+RBC,retail,HELOCs,mortgages,2.50 to < 10.00,74198,2280,0.0450524,3342.79,0.0307286,1,green,green,0.0508831,5
+RBC,retail,HELOCs,mortgages,10.00 to < 100.00,9522,2320,0.288792,2749.87,0.243646,1,green,green,0.0505428,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,0.00 to < 0.15,26037594,21754,0.00111863,29126.5,0.000835484,1,green,green,0.0499102,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,0.15 to < 0.25,13976704,18486,0.00183594,25660.3,0.00132263,1,green,green,0.0502262,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,0.25 to < 0.50,18619374,52632,0.00430432,80143.8,0.00282673,1,green,green,0.0500698,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,0.50 to < 0.75,1107165,12594,0.0059,6532.27,0.011375,0,red,red,0.0494954,4
+RBC,retail,Qualifying revolving retail,cards_and_lines,0.75 to < 2.50,11628875,173402,0.0152097,176872,0.0149113,1,green,green,0.0499579,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,2.50 to < 10.00,6694729,244765,0.0443869,297158,0.0365609,1,green,green,0.0500527,5
+RBC,retail,Qualifying revolving retail,cards_and_lines,10.00 to < 100.00,2447312,648991,0.33415,817768,0.265185,1,green,green,0.0500608,5
+RBC,retail,Other retail,other_retail,0.00 to < 0.15,1152961,447,0.000803519,926.426,0.000387697,1,green,green,0.0508419,5
+RBC,retail,Other retail,other_retail,0.15 to < 0.25,676156,332,0.00218533,1477.62,0.000491011,1,green,green,0.0488493,5
+RBC,retail,Other retail,other_retail,0.25 to < 0.50,2370095,3488,0.00315522,7478.16,0.00147167,1,green,green,0.0499546,5
+RBC,retail,Other retail,other_retail,0.50 to < 0.75,368440,644,0.00580447,2138.6,0.00174791,1,green,green,0.0504905,5
+RBC,retail,Other retail,other_retail,0.75 to < 2.50,2732829,25033,0.0124384,33992,0.0091601,1,green,green,0.0500859,5
+RBC,retail,Other retail,other_retail,2.50 to < 10.00,1158171,57410,0.0462765,53596,0.0495695,8.40827e-63,red,red,0.0498573,5
+RBC,retail,Other retail,other_retail,10.00 to < 100.00,215696,55877,0.282575,60950.3,0.259054,1,green,green,0.0499589,5
+TD,retail,Canada Insured,mortgages,0.00 to <0.15,1560617,624,0.000423175,660.415,0.000399842,0.922788,green,green,0.0518184,5
+TD,retail,Canada Insured,mortgages,0.15 to <0.25,196055,358,0.00192322,377.057,0.00182602,0.836989,green,green,0.0486883,5
+TD,retail,Canada Insured,mortgages,0.25 to <0.50,189564,581,0.00352179,667.605,0.00306493,0.999696,green,green,0.0492508,5
+TD,retail,Canada Insured,mortgages,0.50 to <0.75,90824,323,0.00600733,545.61,0.00355633,1,green,green,0.0486793,5
+TD,retail,Canada Insured,mortgages,0.75 to <2.50,93121,810,0.0131389,1223.51,0.00869836,1,green,green,0.0512897,5
+TD,retail,Canada Insured,mortgages,2.50 to <10.00,34466,1173,0.0486739,1677.6,0.0340335,1,green,green,0.0501554,5
+TD,retail,Canada Insured,mortgages,10.00 to <100.00,7258,855,0.242227,1758.08,0.117801,1,green,green,0.0493402,5
+TD,retail,Canada Uninsured,mortgages,0.00 to <0.15,4074368,1108,0.0005,2037.18,0.000271944,1,green,green,0.0504256,5
+TD,retail,Canada Uninsured,mortgages,0.15 to <0.25,654585,717,0.00191891,1256.09,0.00109535,1,green,green,0.0503227,5
+TD,retail,Canada Uninsured,mortgages,0.25 to <0.50,500366,1077,0.00345493,1728.73,0.00215242,1,green,green,0.0494704,5
+TD,retail,Canada Uninsured,mortgages,0.50 to <0.75,173033,621,0.00594074,1027.94,0.00358891,1,green,green,0.0509663,5
+TD,retail,Canada Uninsured,mortgages,0.75 to <2.50,181552,1777,0.0126415,2295.1,0.00978783,1,green,green,0.0503724,5
+TD,retail,Canada Uninsured,mortgages,2.50 to <10.00,49211,1887,0.0467072,2298.51,0.0383451,1,green,green,0.0505699,5
+TD,retail,Canada Uninsured,mortgages,10.00 to <100.00,9227,1087,0.255577,2358.21,0.117806,1,green,green,0.0494185,5
+TD,retail,U.S. Uninsured,mortgages,0.00 to <0.15,584419,353,0.000679123,396.892,0.000604019,0.987389,green,green,0.0521991,5
+TD,retail,U.S. Uninsured,mortgages,0.15 to <0.25,127347,185,0.00197806,251.9,0.00145272,0.999995,green,green,0.0484863,5
+TD,retail,U.S. Uninsured,mortgages,0.25 to <0.50,133853,334,0.00349768,468.175,0.00249527,1,green,green,0.0522811,5
+TD,retail,U.S. Uninsured,mortgages,0.50 to <0.75,47526,188,0.0061,289.909,0.00395573,1,green,green,0.0477115,5
+TD,retail,U.S. Uninsured,mortgages,0.75 to <2.50,82498,547,0.013253,1093.34,0.00663046,1,green,green,0.0504497,5
+TD,retail,U.S. Uninsured,mortgages,2.50 to <10.00,29672,629,0.0474437,1407.75,0.0211984,1,green,green,0.0492709,5
+TD,retail,U.S. Uninsured,mortgages,10.00 to <100.00,11520,1145,0.224957,2591.5,0.0993924,1,green,green,0.0497141,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,0.00 to <0.15,85339137,50636,0.0005,42669.6,0.00059335,1.95873e-307,red,red,0.050019,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,0.15 to <0.25,11352692,24352,0.00191904,21786.3,0.00214504,1.12814e-65,red,red,0.0497126,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,0.25 to <0.50,13640863,47419,0.0036,49107.1,0.00347625,1,green,green,0.0498761,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,0.50 to <0.75,7828646,43628,0.00616041,48227.7,0.00557287,1,green,green,0.0497878,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,0.75 to <2.50,21936565,264130,0.0146617,321627,0.0120406,1,green,green,0.0500758,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2.50 to <10.00,16656664,633144,0.0484315,806707,0.0380115,1,green,green,0.0499965,5
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,10.00 to <100.00,6577106,1369573,0.342223,2.25083e+06,0.208233,1,green,green,0.049999,5
+TD,retail,Other Retail,other_retail,0.00 to <0.15,3279026,2226,0.0008,2623.22,0.00067886,1,green,green,0.0504279,5
+TD,retail,Other Retail,other_retail,0.15 to <0.25,1821764,2250,0.002,3643.53,0.00123507,1,green,green,0.0508466,5
+TD,retail,Other Retail,other_retail,0.25 to <0.50,2512858,4856,0.0036,9046.29,0.00193246,1,green,green,0.0502525,5
+TD,retail,Other Retail,other_retail,0.50 to <0.75,1375851,4764,0.00613911,8446.5,0.00346258,1,green,green,0.0499883,5
+TD,retail,Other Retail,other_retail,0.75 to <2.50,4476563,36245,0.0143054,64038.9,0.00809661,1,green,green,0.0499916,5
+TD,retail,Other Retail,other_retail,2.50 to <10.00,2549941,80518,0.0462841,118022,0.0315764,1,green,green,0.050126,5
+TD,retail,Other Retail,other_retail,10.00 to <100.00,707748,109307,0.229477,162412,0.154443,1,green,green,0.0501414,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,0.00 to <0.15,952356,378,0.000456412,434.667,0.00039691,0.997223,green,green,0.0487161,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,0.15 to <0.25,567335,760,0.00187345,1062.87,0.0013396,1,green,green,0.0507157,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,0.50 to <0.75,199753,1147,0.00697441,1393.16,0.00574209,1,green,green,0.0503202,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,0.75 to <2.50,113362,1275,0.0198483,2250.04,0.0112472,1,green,green,0.050119,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2.50 to <10.00,8889,506,0.0657845,584.759,0.0569243,0.999707,green,green,0.0497688,4
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,10.00 to <100.00,13149,3415,0.224498,2951.93,0.259716,9.22086e-22,red,red,0.0506097,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,0.00 to <0.15,3819192,845,0.000616043,2352.79,0.000221251,1,green,green,0.0506976,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,0.15 to <0.25,1671044,1732,0.00181046,3025.35,0.00103648,1,green,green,0.0491255,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,0.25 to <0.50,12784,31,0.00423946,54.1973,0.00242491,0.999676,green,green,0.0506414,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,0.50 to <0.75,641933,3473,0.00710908,4563.56,0.00541022,1,green,green,0.0500847,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,0.75 to <2.50,278160,2053,0.0152002,4228.08,0.00738064,1,green,green,0.0499892,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2.50 to <10.00,44647,1801,0.0446003,1991.27,0.0403387,0.999995,green,green,0.0494677,5
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,10.00 to <100.00,26302,7147,0.197722,5200.48,0.271728,2.37609e-184,red,red,0.0506318,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,0.00 to <0.15,10077721,5359,0.000827323,8337.54,0.000531767,1,green,green,0.0505047,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,0.25 to <0.50,1840562,4790,0.00381263,7017.38,0.00260247,1,green,green,0.0496133,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,0.50 to <0.75,662472,878,0.00521726,3456.29,0.00132534,1,green,green,0.049163,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,0.75 to <2.50,5166184,31181,0.0140247,72454.4,0.0060356,1,green,green,0.049919,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2.50 to <10.00,2467936,55988,0.0520254,128395,0.0226862,1,green,green,0.0499762,5
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,10.00 to <100.00,732911,102520,0.267274,195888,0.139881,1,green,green,0.0498827,5
+Scotiabank,retail,Other Retail Exposures,other_retail,0.00 to <0.15,1485081,703,0.000936103,1390.19,0.000473375,1,green,green,0.0507383,5
+Scotiabank,retail,Other Retail Exposures,other_retail,0.25 to <0.50,1448366,2004,0.00328806,4762.32,0.00138363,1,green,green,0.0506287,5
+Scotiabank,retail,Other Retail Exposures,other_retail,0.50 to <0.75,279119,2052,0.00628042,1752.99,0.0073517,1.48777e-12,red,red,0.0510214,5
+Scotiabank,retail,Other Retail Exposures,other_retail,0.75 to <2.50,2025116,10114,0.0128963,26116.5,0.00499428,1,green,green,0.0502352,5
+Scotiabank,retail,Other Retail Exposures,other_retail,2.50 to <10.00,518116,13910,0.0509235,26384.3,0.0268473,1,green,green,0.0502009,5
+Scotiabank,retail,Other Retail Exposures,other_retail,10.00 to <100.00,151342,32867,0.28228,42720.8,0.21717,1,green,green,0.0502735,5
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,0.25 to <0.50,11409,20,0.00424148,48.391,0.001753,0.999998,green,green,0.044418,4
+CIBC,retail,Real estate secured personal lending,mortgages,0.01 to <0.04,435036,207,0.0003,130.511,0.000475823,3.2525e-10,red,red,0.0506408,3
+CIBC,retail,Real estate secured personal lending,mortgages,0.04 to <0.07,1529268,646,0.000605387,925.799,0.000422424,1,green,green,0.0487206,5
+CIBC,retail,Real estate secured personal lending,mortgages,0.07 to <0.14,1501524,1378,0.00105895,1590.04,0.000917734,1,green,green,0.0509578,5
+CIBC,retail,Real estate secured personal lending,mortgages,0.14 to <0.35,2523255,3615,0.00204851,5168.9,0.00143267,1,green,green,0.0497421,5
+CIBC,retail,Real estate secured personal lending,mortgages,0.35 to <1.45,854857,7986,0.00914086,7814.13,0.00934191,0.025703,amber,amber,0.0495832,5
+CIBC,retail,Real estate secured personal lending,mortgages,1.45 to <11.00,191429,4170,0.0440288,8428.39,0.0217835,1,green,green,0.0497618,5
+CIBC,retail,Real estate secured personal lending,mortgages,Over 11%,23372,8304,0.319185,7459.99,0.355297,4.28501e-32,red,red,0.0497392,5
+CIBC,retail,Qualifying revolving retail,cards_and_lines,0.14 to <0.35,11794208,14166,0.00219436,25880.8,0.0012011,1,green,green,0.049939,5
+CIBC,retail,Qualifying revolving retail,cards_and_lines,0.35 to <1.45,10316756,35126,0.00678466,69995.7,0.00340475,1,green,green,0.0500694,5
+CIBC,retail,Qualifying revolving retail,cards_and_lines,1.45 to <11.00,9339314,84800,0.0336069,313865,0.0090799,1,green,green,0.0500061,5
+CIBC,retail,Qualifying revolving retail,cards_and_lines,Over 11%,1315789,76162,0.282492,371701,0.0578831,1,green,green,0.0499191,5
+CIBC,retail,Other retail,other_retail,0.04 to <0.07,14003,1,0.000554845,7.7695,7.14133e-05,0.998593,green,green,0.0532864,5
+CIBC,retail,Other retail,other_retail,0.07 to <0.14,136683,136,0.00100241,137.013,0.000995003,0.528863,green,green,0.0502626,5
+CIBC,retail,Other retail,other_retail,0.14 to <0.35,533478,1532,0.00265812,1418.05,0.00287172,0.00137117,red,red,0.0491587,5
+CIBC,retail,Other retail,other_retail,0.35 to <1.45,1361556,4465,0.0077048,10490.5,0.00327934,1,green,green,0.050122,5
+CIBC,retail,Other retail,other_retail,1.45 to <11.00,903045,12838,0.0396489,35804.7,0.0142163,1,green,green,0.0502591,5
+CIBC,retail,Other retail,other_retail,Over 11%,1259984,208925,0.193381,243657,0.165816,1,green,green,0.0499183,5
+CIBC,retail,Qualifying revolving retail,cards_and_lines,0.04 to <0.07,9131358,600,0.0005,4565.68,6.57076e-05,1,green,green,0.0493612,4
+CIBC,retail,Qualifying revolving retail,cards_and_lines,0.07 to <0.14,9028577,2691,0.000974487,8798.23,0.000298054,1,green,green,0.0502415,4
+National Bank,retail,Residential Mortgages – insured,mortgages,0.00 to < 0.15,250364,117,0.0008,200.291,0.00046732,1,green,green,0.052412,5
+National Bank,retail,Residential Mortgages – insured,mortgages,0.15 to < 0.25,64638,55,0.00197274,127.514,0.000850893,1,green,green,0.0486469,5
+National Bank,retail,Residential Mortgages – insured,mortgages,0.25 to < 0.50,81645,102,0.00352339,287.667,0.00124931,1,green,green,0.0517477,5
+National Bank,retail,Residential Mortgages – insured,mortgages,0.50 to < 0.75,32354,77,0.0062,200.595,0.00237992,1,green,green,0.0471948,5
+National Bank,retail,Residential Mortgages – insured,mortgages,0.75 to < 2.50,45675,259,0.0126433,577.482,0.0056705,1,green,green,0.0480528,5
+National Bank,retail,Residential Mortgages – insured,mortgages,2.50 to < 10.00,13864,419,0.0466594,646.886,0.0302222,1,green,green,0.0520167,5
+National Bank,retail,Residential Mortgages – insured,mortgages,10.00 to < 100.00,4500,624,0.190791,858.559,0.138667,1,green,green,0.0484239,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,0.00 to < 0.15,1164544,440,0.0006,698.726,0.00037783,1,green,green,0.0498945,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,0.15 to < 0.25,153848,151,0.0019,292.311,0.000981488,1,green,green,0.0510848,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,0.25 to < 0.50,138369,275,0.003478,481.247,0.00198744,1,green,green,0.0502094,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,0.50 to < 0.75,45191,183,0.00607697,274.624,0.00404948,1,green,green,0.0474775,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,0.75 to < 2.50,66847,735,0.0124644,833.209,0.0109953,0.999757,green,green,0.0505867,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2.50 to < 10.00,19969,904,0.0467588,933.727,0.0452702,0.840478,green,green,0.0485024,5
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,10.00 to < 100.00,5430,931,0.190067,1032.06,0.171455,0.999798,green,green,0.051047,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,0.00 to < 0.15,4373132,1400,0.000807805,3532.64,0.000320137,1,green,green,0.0502509,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,0.15 to < 0.25,1013794,848,0.00197911,2006.41,0.000836462,1,green,green,0.0495376,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,0.25 to < 0.50,837406,1817,0.00345093,2889.83,0.0021698,1,green,green,0.0497724,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,0.50 to < 0.75,325673,1465,0.00618004,2012.67,0.00449838,1,green,green,0.0500344,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,0.75 to < 2.50,1004474,10390,0.0146954,14761.2,0.0103437,1,green,green,0.0502883,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2.50 to < 10.00,1088279,26546,0.040291,43847.8,0.0243926,1,green,green,0.0499963,5
+National Bank,retail,Qualifying revolving retail,cards_and_lines,10.00 to < 100.00,174684,48903,0.266749,46596.8,0.279951,1.11205e-35,red,red,0.0497336,5
+National Bank,retail,Other retail,other_retail,0.00 to < 0.15,538961,365,0.000781808,421.364,0.000677229,0.997472,green,green,0.0494802,5
+National Bank,retail,Other retail,other_retail,0.15 to < 0.25,239211,359,0.002,478.422,0.00150077,1,green,green,0.0506572,5
+National Bank,retail,Other retail,other_retail,0.25 to < 0.50,421000,982,0.003718,1565.28,0.00233254,1,green,green,0.0500356,5
+National Bank,retail,Other retail,other_retail,0.50 to < 0.75,342441,1174,0.0062,2123.13,0.00342833,1,green,green,0.0510473,5
+National Bank,retail,Other retail,other_retail,0.75 to < 2.50,1118068,9933,0.0138003,15429.6,0.00888408,1,green,green,0.0502503,5
+National Bank,retail,Other retail,other_retail,2.50 to < 10.00,327778,10001,0.0402834,13204,0.0305115,1,green,green,0.0499485,5
+National Bank,retail,Other retail,other_retail,10.00 to < 100.00,52929,8928,0.251195,13295.5,0.168679,1,green,green,0.0502955,5
+RBC,wholesale,Sovereigns,governments,0.00 to < 0.15,6618,5,0.000385434,2.5508,0.000755515,0.0738157,green,green,0.0454679,5
+RBC,wholesale,Sovereigns,governments,0.15 to < 0.25,417,0,0.0024,1.0008,0,0.84324,green,green,0.0802274,5
+RBC,wholesale,Sovereigns,governments,0.25 to < 0.50,986,0,0.00480162,4.7344,0,0.997939,green,green,0.051694,4
+RBC,wholesale,Sovereigns,governments,0.75 to < 2.50,386,0,0.0120324,4.6445,0,0.997772,green,green,0.0462868,5
+RBC,wholesale,Sovereigns,governments,2.50 to < 10.00,60,1,0.0489617,2.9377,0.0166667,0.888332,green,green,0.0727478,5
+RBC,wholesale,Sovereigns,governments,10.00 to < 100.00,22,0,0.250082,5.5018,0,0.999655,green,green,0.0747213,5
+RBC,wholesale,Banks,banks,0.00 to < 0.15,1360,1,0.000712353,0.9688,0.000735294,0.414612,green,green,0.0745875,5
+RBC,wholesale,Banks,banks,0.15 to < 0.25,121,1,0.0024,0.2904,0.00826446,0.0990717,green,green,0.0346413,5
+RBC,wholesale,Banks,banks,0.25 to < 0.50,131,1,0.00471908,0.6182,0.00763359,0.255845,green,green,0.0246147,5
+RBC,wholesale,Banks,banks,0.75 to < 2.50,181,0,0.0125812,2.2772,0,0.967834,green,green,0.079852,5
+RBC,wholesale,Banks,banks,2.50 to < 10.00,59,0,0.037661,2.222,0,0.967065,green,green,0.071122,5
+RBC,wholesale,Banks,banks,10.00 to < 100.00,20,0,0.23983,4.7966,0,0.999141,green,green,0.0318642,5
+RBC,wholesale,Corporates,companies,0.00 to < 0.15,106736,38,0.000882812,94.2278,0.000356019,1,green,green,0.0496036,5
+RBC,wholesale,Corporates,companies,0.15 to < 0.25,48151,34,0.0024,115.562,0.000706112,1,green,green,0.0499682,5
+RBC,wholesale,Corporates,companies,0.25 to < 0.50,39987,99,0.00472211,188.823,0.0024758,1,green,green,0.0510659,5
+RBC,wholesale,Corporates,companies,0.75 to < 2.50,117085,699,0.0132657,1553.22,0.00597002,1,green,green,0.051003,5
+RBC,wholesale,Corporates,companies,2.50 to < 10.00,51145,653,0.0441751,2259.33,0.0127676,1,green,green,0.0489748,5
+RBC,wholesale,Corporates,companies,10.00 to < 100.00,10360,830,0.25748,2667.49,0.0801158,1,green,green,0.0507622,5
+TD,wholesale,Corporate - Canada,companies,0.00 to <0.15,35740,18,0.00109909,39.2814,0.000503637,0.99992,green,green,0.0555866,5
+TD,wholesale,Corporate - Canada,companies,0.15 to <0.25,13134,18,0.00197947,25.9983,0.00137049,0.948267,green,green,0.0526284,5
+TD,wholesale,Corporate - Canada,companies,0.25 to <0.50,42375,52,0.00343693,145.64,0.00122714,1,green,green,0.0519139,5
+TD,wholesale,Corporate - Canada,companies,0.50 to <0.75,13391,24,0.0068052,91.1284,0.00179225,1,green,green,0.0455142,5
+TD,wholesale,Corporate - Canada,companies,0.75 to <2.50,62908,328,0.0172654,1086.13,0.00521396,1,green,green,0.0488918,5
+TD,wholesale,Corporate - Canada,companies,2.50 to <10.00,2184,78,0.0952243,207.97,0.0357143,1,green,green,0.0518986,5
+TD,wholesale,Corporate - Canada,companies,10.00 to <100.00,4064,566,0.238287,968.4,0.139272,1,green,green,0.0489542,5
+TD,wholesale,Corporate - U.S.,companies,0.00 to <0.15,2372,0,0.000659022,1.5632,0,0.923031,green,green,0.0737604,5
+TD,wholesale,Corporate - U.S.,companies,0.25 to <0.50,739,0,0.00393356,2.9069,0,0.98422,green,green,0.0744344,4
+TD,wholesale,Corporate - U.S.,companies,0.50 to <0.75,16767,26,0.00661281,110.877,0.00155066,1,green,green,0.0491664,5
+TD,wholesale,Corporate - U.S.,companies,0.75 to <2.50,43382,59,0.0141203,612.565,0.00136001,1,green,green,0.0490155,5
+TD,wholesale,Corporate - U.S.,companies,2.50 to <10.00,8588,39,0.0470142,403.758,0.00454122,1,green,green,0.0488602,5
+TD,wholesale,Corporate - U.S.,companies,10.00 to <100.00,3613,279,0.312549,1129.24,0.0772211,1,green,green,0.0488061,5
+TD,wholesale,Sovereign,governments,0.00 to <0.15,10042,0,0.000336487,3.379,0,0.990674,green,green,0.0563305,5
+TD,wholesale,Sovereign,governments,0.15 to <0.25,212,0,0.00205566,0.4358,0,0.650019,green,green,0.0712367,5
+TD,wholesale,Sovereign,governments,0.25 to <0.50,467,0,0.0032137,1.5008,0,0.917148,green,green,0.0654396,3
+TD,wholesale,Sovereign,governments,0.75 to <2.50,990,1,0.0167018,16.5348,0.0010101,1,green,green,0.0481593,5
+TD,wholesale,Bank,banks,0.00 to <0.15,4278,0,0.000576274,2.4653,0,0.973641,green,green,0.0396961,5
+TD,wholesale,Bank,banks,0.15 to <0.25,139,0,0.00207986,0.2891,0,0.553627,green,green,0.0343844,5
+TD,wholesale,Bank,banks,0.25 to <0.50,187,0,0.0034016,0.6361,0,0.74137,green,green,0.0265826,5
+TD,wholesale,Bank,banks,0.50 to <0.75,165,0,0.00653455,1.0782,0,0.858977,green,green,0.0946336,5
+TD,wholesale,Bank,banks,0.75 to <2.50,182,0,0.0180945,3.2932,0,0.990117,green,green,0.048895,5
+TD,wholesale,Bank,banks,2.50 to <10.00,28,0,0.0492571,1.3792,0,0.90886,green,green,0.0468819,5
+TD,wholesale,Bank,banks,10.00 to <100.00,7,0,0.339771,2.3784,0,0.985941,green,green,0.0490852,4
+TD,wholesale,Sovereign,governments,2.50 to <10.00,19,0,0.0482526,0.9168,0,0.832403,green,green,0.0610711,4
+TD,wholesale,Corporate - U.S.,companies,0.15 to <0.25,458,0,0.0023,1.0534,0,0.853697,green,green,0.0901702,3
+Scotiabank,wholesale,Sovereign,governments,0.00 to <0.15,979,0,0.0005,0.4895,0,0.677676,green,green,0.0869983,5
+Scotiabank,wholesale,Sovereign,governments,0.15 to <0.25,36,0,0.00194444,0.07,0,0.292823,green,green,0.0676697,5
+Scotiabank,wholesale,Sovereign,governments,0.25 to <0.50,56,0,0.00363929,0.2038,0,0.478117,green,green,0.0179081,5
+Scotiabank,wholesale,Sovereign,governments,0.75 to <2.50,56,0,0.0131893,0.7386,0,0.778355,green,green,0.037911,5
+Scotiabank,wholesale,Sovereign,governments,2.50 to <10.00,20,0,0.02632,0.5264,0,0.701381,green,green,0.0963023,4
+Scotiabank,wholesale,Sovereign,governments,10.00 to <100.00,4,0,0.159575,0.6383,0,0.776459,green,green,0.122223,4
+Scotiabank,wholesale,Bank,banks,0.00 to <0.15,2773,1,0.000808439,2.2418,0.00036062,0.786369,green,green,0.0770146,5
+Scotiabank,wholesale,Bank,banks,0.15 to <0.25,415,0,0.00191422,0.7944,0,0.792857,green,green,0.046456,5
+Scotiabank,wholesale,Bank,banks,0.25 to <0.50,602,0,0.00341578,2.0563,0,0.957655,green,green,0.0575586,5
+Scotiabank,wholesale,Bank,banks,0.75 to <2.50,122,0,0.0128984,1.5736,0,0.925189,green,green,0.0739669,5
+Scotiabank,wholesale,Bank,banks,2.50 to <10.00,26,0,0.0446269,1.1603,0,0.878432,green,green,0.0270217,5
+Scotiabank,wholesale,Bank,banks,10.00 to <100.00,16,0,0.312113,4.9938,0,0.999513,green,green,0.0331209,5
+Scotiabank,wholesale,Corporate - Other,companies,0.00 to <0.15,24965,0,0.000968272,24.1729,0,1,green,green,0.0503646,5
+Scotiabank,wholesale,Corporate - Other,companies,0.15 to <0.25,12663,0,0.00187825,23.7843,0,1,green,green,0.0421684,5
+Scotiabank,wholesale,Corporate - Other,companies,0.25 to <0.50,33653,29,0.00335392,112.87,0.000861736,1,green,green,0.050818,5
+Scotiabank,wholesale,Corporate - Other,companies,0.75 to <2.50,13757,62,0.0114282,157.218,0.0045068,1,green,green,0.0540406,5
+Scotiabank,wholesale,Corporate - Other,companies,2.50 to <10.00,2165,27,0.0403279,87.31,0.0124711,1,green,green,0.0512656,5
+Scotiabank,wholesale,Corporate - Other,companies,10.00 to <100.00,796,95,0.236604,188.337,0.119347,1,green,green,0.0475561,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,0.00 to <0.15,1369,0,0.00116435,1.594,0,0.92593,green,green,0.0778764,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,0.15 to <0.25,2578,0,0.00189973,4.8975,0,0.99826,green,green,0.0614271,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,0.25 to <0.50,4410,2,0.00319107,14.0726,0.000453515,0.999967,green,green,0.0497379,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,0.75 to <2.50,382,5,0.0107377,4.1018,0.013089,0.30465,green,green,0.0564255,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2.50 to <10.00,37,2,0.0440216,1.6288,0.0540541,0.340512,green,green,0.078423,5
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,10.00 to <100.00,64,3,0.280547,17.955,0.046875,0.999999,green,green,0.0642744,5
+CIBC,wholesale,Corporate,companies,0.01 to <0.04,116,0,0.0003,0.0348,0,0.208314,green,green,0.0342065,3
+CIBC,wholesale,Corporate,companies,0.04 to <0.07,2722,0,0.000591514,1.6101,0,0.927321,green,green,0.0801545,5
+CIBC,wholesale,Corporate,companies,0.07 to <0.14,6648,8,0.00100711,6.6953,0.00120337,0.290274,green,green,0.0406789,5
+CIBC,wholesale,Corporate,companies,0.14 to <0.35,36018,32,0.00250321,90.1607,0.000888445,1,green,green,0.0453604,5
+CIBC,wholesale,Corporate,companies,0.35 to <1.45,40872,96,0.00831984,340.048,0.0023488,1,green,green,0.0501512,5
+CIBC,wholesale,Corporate,companies,1.45 to <11.00,124248,187,0.0506517,6293.37,0.00150505,1,green,green,0.0503461,5
+CIBC,wholesale,Corporate,companies,Over 11%,8609,413,0.265937,2289.45,0.0479731,1,green,green,0.0487896,5
+CIBC,wholesale,Sovereign,governments,0.01 to <0.02,2205,0,0.0002,0.441,0,0.652397,green,green,0.0728552,5
+CIBC,wholesale,Sovereign,governments,0.02 to <0.04,2212,0,0.000457505,1.012,0,0.84524,green,green,0.0824798,5
+CIBC,wholesale,Sovereign,governments,0.04 to <0.14,876,0,0.00076347,0.6688,0,0.7527,green,green,0.0303978,5
+CIBC,wholesale,Sovereign,governments,0.14 to <0.35,883,0,0.00253749,2.2406,0,0.96587,green,green,0.0767102,5
+CIBC,wholesale,Sovereign,governments,0.35 to <1.45,429,3,0.00821445,3.524,0.00699301,0.576974,green,green,0.0663536,5
+CIBC,wholesale,Sovereign,governments,1.45 to <11.00,1275,1,0.0552173,70.4021,0.000784314,1,green,green,0.0449421,5
+CIBC,wholesale,Sovereign,governments,Over 11%,40,7,0.24828,9.9312,0.175,0.859826,green,green,0.0515842,5
+CIBC,wholesale,Banks,banks,0.01 to <0.04,345,0,0.000312754,0.1079,0,0.357888,green,green,0.102298,3
+CIBC,wholesale,Banks,banks,0.04 to <0.07,760,0,0.000547632,0.4162,0,0.638565,green,green,0.0659037,5
+CIBC,wholesale,Banks,banks,0.07 to <0.14,1072,0,0.000867537,0.93,0,0.827518,green,green,0.0678073,5
+CIBC,wholesale,Banks,banks,0.14 to <0.35,313,0,0.00215112,0.6733,0,0.754569,green,green,0.0308088,5
+CIBC,wholesale,Banks,banks,0.35 to <1.45,169,0,0.00695858,1.176,0,0.875814,green,green,0.0311924,5
+CIBC,wholesale,Banks,banks,1.45 to <11.00,410,0,0.0605659,24.832,0,1,green,green,0.0411223,5
+National Bank,wholesale,Corporate,companies,0.00 to < 0.15,4354,0,0.00084814,3.6928,0,0.993438,green,green,0.0348416,5
+National Bank,wholesale,Corporate,companies,0.15 to < 0.25,14448,8,0.00197028,28.4666,0.00055371,0.999997,green,green,0.0499649,5
+National Bank,wholesale,Corporate,companies,0.25 to < 0.50,11996,7,0.00345978,41.5035,0.000583528,1,green,green,0.0477908,5
+National Bank,wholesale,Corporate,companies,0.50 to < 0.75,13098,21,0.0053557,70.149,0.0016033,1,green,green,0.0461483,5
+National Bank,wholesale,Corporate,companies,0.75 to < 2.50,38005,137,0.0104916,398.734,0.00360479,1,green,green,0.0509117,5
+National Bank,wholesale,Corporate,companies,2.50 to < 10.00,5857,84,0.044017,257.808,0.0143418,1,green,green,0.0524898,5
+National Bank,wholesale,Corporate,companies,10.00 to < 100.00,348,47,0.175061,60.9214,0.135057,0.977967,green,green,0.0536597,5
+National Bank,wholesale,Sovereign,governments,0.00 to < 0.15,3016,0,0.000356034,1.0738,0,0.857259,green,green,0.094332,5
+National Bank,wholesale,Sovereign,governments,2.50 to < 10.00,12,0,0.078775,0.9453,0,0.843832,green,green,0.0627757,5
+National Bank,wholesale,Financial institutions,banks,0.00 to < 0.15,272,0,0.0007,0.1904,0,0.463083,green,green,0.0159369,4
+National Bank,wholesale,Financial institutions,banks,0.15 to < 0.25,107,0,0.0019514,0.2088,0,0.482557,green,green,0.0188581,4
+National Bank,wholesale,Financial institutions,banks,0.25 to < 0.50,31,0,0.0035129,0.1089,0,0.360922,green,green,0.103352,4
+National Bank,wholesale,Financial institutions,banks,0.50 to < 0.75,28,0,0.00536429,0.1502,0,0.418559,green,green,0.139812,4
+National Bank,wholesale,Financial institutions,banks,0.75 to < 2.50,31,0,0.0137645,0.4267,0,0.648017,green,green,0.0677314,4

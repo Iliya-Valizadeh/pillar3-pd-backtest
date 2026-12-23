@@ -1,0 +1,186 @@
+bank,segment,series,group,year,n,k,expected_defaults,rate,pd,ratio
+Scotiabank,retail,Other Retail Exposures,other_retail,2021,1296873,9811,19404.3,0.00756512,0.0149624,0.50561
+Scotiabank,retail,Other Retail Exposures,other_retail,2022,1241915,9785,18552.5,0.00787896,0.0149386,0.527422
+Scotiabank,retail,Other Retail Exposures,other_retail,2023,1175188,11756,20226.2,0.0100035,0.017211,0.581227
+Scotiabank,retail,Other Retail Exposures,other_retail,2024,1133544,14310,23393.4,0.0126241,0.0206374,0.611711
+Scotiabank,retail,Other Retail Exposures,other_retail,2025,1059719,15988,21550.8,0.015087,0.0203364,0.741874
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2021,437821,1371,2601.82,0.00313142,0.00594265,0.52694
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2022,395798,1196,1568.81,0.00302174,0.00396365,0.762364
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2023,376800,1503,1496.44,0.00398885,0.00397143,1.00439
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2024,341135,1810,1542.2,0.00530582,0.00452078,1.17365
+Scotiabank,retail,Retail - insured exposures secured by residential real estate,mortgages,2025,314810,1621,1516.56,0.00514914,0.0048174,1.06886
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2021,5000739,37345,85114.9,0.0074679,0.0170205,0.43876
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2022,4674192,36043,69524.3,0.00771107,0.0148741,0.518423
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2023,5159453,17590,83520.4,0.00340928,0.0161878,0.210607
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2024,5731234,23952,91401,0.0041792,0.0159479,0.262054
+Scotiabank,retail,Retail - qualifying revolving (QRRE),cards_and_lines,2025,6030286,88139,92560.8,0.0146161,0.0153493,0.952228
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2021,1208181,1811,4289.16,0.00149895,0.0035501,0.422227
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2022,1281820,1801,4188.42,0.00140503,0.00326755,0.429995
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2023,1333845,2957,3699.65,0.0022169,0.00277368,0.799264
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2024,1322492,5258,4507.22,0.00397583,0.00340813,1.16657
+Scotiabank,retail,Retail - uninsured exposures secured by residential real estate,mortgages,2025,1347724,5255,4731.28,0.00389917,0.00351057,1.11069
+Scotiabank,wholesale,Bank,banks,2021,837,1,3.316,0.00119474,0.00396177,0.301568
+Scotiabank,wholesale,Bank,banks,2022,775,0,2.9516,0,0.00380852,0
+Scotiabank,wholesale,Bank,banks,2023,753,0,2.4129,0,0.00320438,0
+Scotiabank,wholesale,Bank,banks,2024,746,0,2.5829,0,0.00346233,0
+Scotiabank,wholesale,Bank,banks,2025,920,0,2.0116,0,0.00218652,0
+Scotiabank,wholesale,Corporate - Other,companies,2021,17032,33,122.678,0.00193753,0.00720279,0.268997
+Scotiabank,wholesale,Corporate - Other,companies,2022,17787,29,116.342,0.0016304,0.00654084,0.249265
+Scotiabank,wholesale,Corporate - Other,companies,2023,18571,41,109.073,0.00220774,0.00587332,0.375894
+Scotiabank,wholesale,Corporate - Other,companies,2024,20124,28,113.012,0.00139137,0.00561577,0.247762
+Scotiabank,wholesale,Corporate - Other,companies,2025,21418,90,179.037,0.00420207,0.00835919,0.502689
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2021,1368,2,8.8748,0.00146199,0.00648743,0.225357
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2022,1620,0,8.3644,0,0.00516321,0
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2023,1911,5,9.6887,0.00261643,0.00506996,0.516065
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2024,2112,2,7.5346,0.00094697,0.00356752,0.265442
+Scotiabank,wholesale,Corporate-Specialized Lending,companies,2025,2106,3,11.6431,0.0014245,0.00552854,0.257663
+Scotiabank,wholesale,Sovereign,governments,2021,233,0,0.6542,0,0.00280773,0
+Scotiabank,wholesale,Sovereign,governments,2022,241,0,0.6274,0,0.00260332,0
+Scotiabank,wholesale,Sovereign,governments,2023,236,0,0.5705,0,0.00241737,0
+Scotiabank,wholesale,Sovereign,governments,2024,239,0,0.384,0,0.00160669,0
+Scotiabank,wholesale,Sovereign,governments,2025,221,0,0.5519,0,0.00249729,0
+CIBC,retail,Other retail,other_retail,2021,732433,9106,48047.7,0.0124325,0.0656002,0.18952
+CIBC,retail,Other retail,other_retail,2022,786263,19135,52200.7,0.0243366,0.0663909,0.366566
+CIBC,retail,Other retail,other_retail,2023,869986,66552,58700.6,0.0764978,0.067473,1.13375
+CIBC,retail,Other retail,other_retail,2024,862714,66553,62627.4,0.0771438,0.0725934,1.06268
+CIBC,retail,Other retail,other_retail,2025,966308,66553,69941.1,0.0688735,0.0723797,0.951558
+CIBC,retail,Qualifying revolving retail,cards_and_lines,2021,10266412,22721,136243,0.00221314,0.0132708,0.166768
+CIBC,retail,Qualifying revolving retail,cards_and_lines,2022,10608275,45088,130778,0.00425027,0.0123279,0.344767
+CIBC,retail,Qualifying revolving retail,cards_and_lines,2023,11521595,49184,155085,0.00426885,0.0134604,0.317142
+CIBC,retail,Qualifying revolving retail,cards_and_lines,2024,11920104,49184,184273,0.00412614,0.015459,0.266908
+CIBC,retail,Qualifying revolving retail,cards_and_lines,2025,12529647,49184,191290,0.00392541,0.015267,0.257118
+CIBC,retail,Real estate secured personal lending,mortgages,2021,1370256,3223,5669.28,0.00235212,0.00413739,0.568503
+CIBC,retail,Real estate secured personal lending,mortgages,2022,1431750,4974,5239.96,0.00347407,0.00365983,0.949244
+CIBC,retail,Real estate secured personal lending,mortgages,2023,1428399,6059,5937.58,0.00424181,0.00415681,1.02045
+CIBC,retail,Real estate secured personal lending,mortgages,2024,1421314,6059,7354.39,0.00426296,0.00517436,0.823862
+CIBC,retail,Real estate secured personal lending,mortgages,2025,1407022,6025,7316.55,0.00428209,0.00520002,0.823476
+CIBC,wholesale,Banks,banks,2021,711,0,5.1492,0,0.00724219,0
+CIBC,wholesale,Banks,banks,2022,712,0,7.5145,0,0.0105541,0
+CIBC,wholesale,Banks,banks,2023,689,0,9.0946,0,0.0131997,0
+CIBC,wholesale,Banks,banks,2024,451,0,2.9351,0,0.00650798,0
+CIBC,wholesale,Banks,banks,2025,506,0,3.442,0,0.00680237,0
+CIBC,wholesale,Corporate,companies,2021,38243,243,1837.65,0.0063541,0.0480519,0.132234
+CIBC,wholesale,Corporate,companies,2022,41799,66,1873.94,0.00157899,0.0448321,0.03522
+CIBC,wholesale,Corporate,companies,2023,44495,142,1731.26,0.00319137,0.0389091,0.0820212
+CIBC,wholesale,Corporate,companies,2024,45516,143,1790.89,0.00314175,0.0393464,0.0798486
+CIBC,wholesale,Corporate,companies,2025,49180,142,1787.63,0.00288735,0.0363488,0.0794347
+CIBC,wholesale,Sovereign,governments,2021,1605,1,15.8264,0.000623053,0.00986069,0.0631856
+CIBC,wholesale,Sovereign,governments,2022,1565,2,15.4582,0.00127796,0.00987744,0.129381
+CIBC,wholesale,Sovereign,governments,2023,1392,1,14.4264,0.000718391,0.0103638,0.0693174
+CIBC,wholesale,Sovereign,governments,2024,1605,3,19.3356,0.00186916,0.0120471,0.155154
+CIBC,wholesale,Sovereign,governments,2025,1753,4,23.1731,0.0022818,0.0132191,0.172614
+National Bank,retail,Other retail,other_retail,2021,581859,2978,8971.4,0.00511808,0.0154185,0.331944
+National Bank,retail,Other retail,other_retail,2022,570984,3295,8544.82,0.00577074,0.0149651,0.385614
+National Bank,retail,Other retail,other_retail,2023,581875,5911,8259.07,0.0101585,0.0141939,0.715698
+National Bank,retail,Other retail,other_retail,2024,647544,10090,10162.4,0.015582,0.0156937,0.992878
+National Bank,retail,Other retail,other_retail,2025,658126,9468,10579.7,0.0143863,0.0160755,0.894922
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2021,1680448,12220,17372.4,0.00727187,0.010338,0.703415
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2022,1728663,14070,19647.6,0.00813924,0.0113658,0.716119
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2023,1764642,17647,21192.5,0.0100003,0.0120095,0.832701
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2024,1792643,21730,24143.3,0.0121218,0.013468,0.900044
+National Bank,retail,Qualifying revolving retail,cards_and_lines,2025,1851046,25702,33291.7,0.0138851,0.0179853,0.772024
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2021,295714,500,951.714,0.00169082,0.00321836,0.525368
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2022,313052,600,724.812,0.00191661,0.00231531,0.827801
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2023,324312,746,917.342,0.00230025,0.00282858,0.813219
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2024,328489,959,1003.94,0.00291943,0.00305625,0.955232
+National Bank,retail,Residential Mortgages and HELOCs – uninsured,mortgages,2025,332631,814,948.098,0.00244716,0.0028503,0.858561
+National Bank,retail,Residential Mortgages – insured,mortgages,2021,119302,344,962.885,0.00288344,0.00807099,0.35726
+National Bank,retail,Residential Mortgages – insured,mortgages,2022,108673,311,535.602,0.0028618,0.00492857,0.580655
+National Bank,retail,Residential Mortgages – insured,mortgages,2023,96243,303,503.019,0.00314828,0.00522655,0.602363
+National Bank,retail,Residential Mortgages – insured,mortgages,2024,88155,363,464.946,0.00411775,0.00527418,0.780736
+National Bank,retail,Residential Mortgages – insured,mortgages,2025,80667,332,432.542,0.00411569,0.00536207,0.767555
+National Bank,wholesale,Corporate,companies,2021,15493,40,169.981,0.00258181,0.0109715,0.23532
+National Bank,wholesale,Corporate,companies,2022,16343,28,151.485,0.00171327,0.0092691,0.184837
+National Bank,wholesale,Corporate,companies,2023,16563,47,147.565,0.00283765,0.00890933,0.318503
+National Bank,wholesale,Corporate,companies,2024,16990,96,163.815,0.00565038,0.00964184,0.586028
+National Bank,wholesale,Corporate,companies,2025,22717,93,228.429,0.00409385,0.0100554,0.407129
+National Bank,wholesale,Financial institutions,banks,2021,112,0,0.4521,0,0.00403661,0
+National Bank,wholesale,Financial institutions,banks,2022,121,0,0.5128,0,0.00423802,0
+National Bank,wholesale,Financial institutions,banks,2023,0,0,0,,,
+National Bank,wholesale,Financial institutions,banks,2024,124,0,0.2563,0,0.00206694,0
+National Bank,wholesale,Financial institutions,banks,2025,117,0,0.2277,0,0.00194615,0
+National Bank,wholesale,Sovereign,governments,2021,613,0,0.3806,0,0.000620881,0
+National Bank,wholesale,Sovereign,governments,2022,630,0,0.2154,0,0.000341905,0
+National Bank,wholesale,Sovereign,governments,2023,607,0,0.4546,0,0.000748929,0
+National Bank,wholesale,Sovereign,governments,2024,595,0,0.5244,0,0.000881345,0
+National Bank,wholesale,Sovereign,governments,2025,585,0,0.4441,0,0.000759145,0
+RBC,retail,HELOCs,mortgages,2021,817951,721,1959.38,0.000881471,0.00239548,0.367973
+RBC,retail,HELOCs,mortgages,2022,853157,1049,1829.62,0.00122955,0.00214452,0.573344
+RBC,retail,HELOCs,mortgages,2023,891925,1611,1744.34,0.00180621,0.0019557,0.92356
+RBC,retail,HELOCs,mortgages,2024,902780,2129,2686.9,0.00235827,0.00297625,0.792363
+RBC,retail,HELOCs,mortgages,2025,933766,2096,2879.62,0.00224467,0.00308388,0.727873
+RBC,retail,Mortgages without HELOCs,mortgages,2021,1104339,2427,6529.77,0.00219769,0.00591283,0.371683
+RBC,retail,Mortgages without HELOCs,mortgages,2022,1124705,2455,5819.6,0.00218279,0.00517434,0.42185
+RBC,retail,Mortgages without HELOCs,mortgages,2023,1031431,3499,5287.86,0.00339237,0.00512672,0.661705
+RBC,retail,Mortgages without HELOCs,mortgages,2024,1155539,4850,6890.44,0.00419718,0.00596297,0.703873
+RBC,retail,Mortgages without HELOCs,mortgages,2025,1221865,5036,7547.35,0.00412157,0.00617691,0.667254
+RBC,retail,Other retail,other_retail,2021,1714968,10214,30506.7,0.0059558,0.0177885,0.334812
+RBC,retail,Other retail,other_retail,2022,1773809,51943,31954.3,0.0292833,0.0180145,1.62554
+RBC,retail,Other retail,other_retail,2023,1782653,20088,29702.3,0.0112686,0.0166619,0.676311
+RBC,retail,Other retail,other_retail,2024,1661045,28575,31195.1,0.017203,0.0187804,0.916008
+RBC,retail,Other retail,other_retail,2025,1741991,32411,37200.7,0.0186057,0.0213553,0.871246
+RBC,retail,Qualifying revolving retail,cards_and_lines,2021,16031100,79277,260536,0.0049452,0.0162519,0.304284
+RBC,retail,Qualifying revolving retail,cards_and_lines,2022,15922488,171688,265300,0.0107827,0.016662,0.647147
+RBC,retail,Qualifying revolving retail,cards_and_lines,2023,15976280,248672,268352,0.0155651,0.0167969,0.926664
+RBC,retail,Qualifying revolving retail,cards_and_lines,2024,16654746,316663,314723,0.0190134,0.0188969,1.00617
+RBC,retail,Qualifying revolving retail,cards_and_lines,2025,17040038,356324,324350,0.020911,0.0190346,1.09858
+RBC,wholesale,Banks,banks,2021,319,0,3.6624,0,0.0114809,0
+RBC,wholesale,Banks,banks,2022,332,1,1.7573,0.00301205,0.00529307,0.569055
+RBC,wholesale,Banks,banks,2023,351,2,1.9458,0.00569801,0.00554359,1.02785
+RBC,wholesale,Banks,banks,2024,344,0,1.815,0,0.00527616,0
+RBC,wholesale,Banks,banks,2025,549,0,1.9927,0,0.00362969,0
+RBC,wholesale,Corporates,companies,2021,88646,280,2172.46,0.00315863,0.0245071,0.128886
+RBC,wholesale,Corporates,companies,2022,64869,187,1013.31,0.00288273,0.0156209,0.184543
+RBC,wholesale,Corporates,companies,2023,69232,376,975.452,0.00543101,0.0140896,0.385462
+RBC,wholesale,Corporates,companies,2024,75698,590,1142.43,0.00779413,0.0150919,0.516443
+RBC,wholesale,Corporates,companies,2025,85131,920,1575,0.0108069,0.0185009,0.584128
+RBC,wholesale,Sovereigns,governments,2021,2134,1,5.9135,0.000468604,0.00277109,0.169105
+RBC,wholesale,Sovereigns,governments,2022,2131,4,5.6198,0.00187705,0.00263717,0.711769
+RBC,wholesale,Sovereigns,governments,2023,1596,1,3.0162,0.000626566,0.00188985,0.331543
+RBC,wholesale,Sovereigns,governments,2024,1359,0,2.6984,0,0.00198558,0
+RBC,wholesale,Sovereigns,governments,2025,1420,0,4.1221,0,0.00290289,0
+TD,retail,Canada Insured,mortgages,2021,522894,1065,2033.44,0.00203674,0.00388881,0.523744
+TD,retail,Canada Insured,mortgages,2022,472418,893,1347.18,0.00189028,0.00285166,0.662867
+TD,retail,Canada Insured,mortgages,2023,428194,914,1103.6,0.00213455,0.00257734,0.828197
+TD,retail,Canada Insured,mortgages,2024,389176,964,1215.88,0.00247703,0.00312425,0.79284
+TD,retail,Canada Insured,mortgages,2025,359223,888,1209.77,0.002472,0.00336775,0.734021
+TD,retail,Canada Uninsured,mortgages,2021,1025174,1250,2836.62,0.00121931,0.00276697,0.440665
+TD,retail,Canada Uninsured,mortgages,2022,1071977,1232,2135.22,0.00114928,0.00199185,0.576991
+TD,retail,Canada Uninsured,mortgages,2023,1129208,1679,2117.57,0.00148688,0.00187527,0.79289
+TD,retail,Canada Uninsured,mortgages,2024,1191604,1938,2755.48,0.00162638,0.00231241,0.703326
+TD,retail,Canada Uninsured,mortgages,2025,1224379,2175,3156.88,0.00177641,0.00257835,0.688972
+TD,retail,Other Retail,other_retail,2021,3528169,43075,83220.8,0.0122089,0.0235875,0.517599
+TD,retail,Other Retail,other_retail,2022,3538623,34177,68758.3,0.00965828,0.0194308,0.49706
+TD,retail,Other Retail,other_retail,2023,3156158,40412,59063.8,0.0128042,0.0187138,0.68421
+TD,retail,Other Retail,other_retail,2024,3220641,52675,71590.9,0.0163554,0.0222288,0.735778
+TD,retail,Other Retail,other_retail,2025,3280160,69827,85598.5,0.0212877,0.0260958,0.81575
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2021,31782153,345895,701973,0.0108833,0.022087,0.492747
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2022,31963267,302627,591548,0.00946796,0.0185071,0.511585
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2023,33291630,531613,692132,0.0159684,0.02079,0.768081
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2024,33642205,593388,823331,0.0176382,0.0244732,0.720716
+TD,retail,Qualifying Revolving Retail (QRR),cards_and_lines,2025,32652418,659359,731975,0.0201933,0.0224172,0.900794
+TD,retail,U.S. Uninsured,mortgages,2021,211084,682,1469.93,0.00323094,0.00696374,0.463967
+TD,retail,U.S. Uninsured,mortgages,2022,190222,937,1245.38,0.00492582,0.00654696,0.752384
+TD,retail,U.S. Uninsured,mortgages,2023,193826,261,1076.92,0.00134657,0.0055561,0.242359
+TD,retail,U.S. Uninsured,mortgages,2024,208070,303,1257.99,0.00145624,0.00604598,0.240861
+TD,retail,U.S. Uninsured,mortgages,2025,213633,1198,1449.26,0.00560775,0.00678388,0.826628
+TD,wholesale,Bank,banks,2021,1574,0,2.9816,0,0.00189428,0
+TD,wholesale,Bank,banks,2022,1219,0,2.7819,0,0.00228212,0
+TD,wholesale,Bank,banks,2023,1136,0,2.2554,0,0.00198539,0
+TD,wholesale,Bank,banks,2024,533,0,1.901,0,0.0035666,0
+TD,wholesale,Bank,banks,2025,524,0,1.5996,0,0.00305267,0
+TD,wholesale,Corporate - Canada,companies,2021,42537,134,597.126,0.0031502,0.0140378,0.224408
+TD,wholesale,Corporate - Canada,companies,2022,30193,102,456.907,0.00337827,0.0151329,0.22324
+TD,wholesale,Corporate - Canada,companies,2023,31035,234,451.488,0.00753987,0.0145477,0.518286
+TD,wholesale,Corporate - Canada,companies,2024,34499,330,509.795,0.00956549,0.0147771,0.647319
+TD,wholesale,Corporate - Canada,companies,2025,35532,284,549.232,0.0079928,0.0154574,0.517086
+TD,wholesale,Corporate - U.S.,companies,2021,16595,79,509.929,0.00476047,0.0307279,0.154923
+TD,wholesale,Corporate - U.S.,companies,2022,15565,41,513.886,0.00263412,0.0330155,0.0797842
+TD,wholesale,Corporate - U.S.,companies,2023,14360,35,378.82,0.00243733,0.0263802,0.0923921
+TD,wholesale,Corporate - U.S.,companies,2024,15188,103,402.139,0.00678167,0.0264774,0.25613
+TD,wholesale,Corporate - U.S.,companies,2025,14211,145,457.187,0.0102034,0.0321713,0.317157
+TD,wholesale,Sovereign,governments,2021,380,0,0.2938,0,0.000773158,0
+TD,wholesale,Sovereign,governments,2022,1079,0,0.2206,0,0.000204449,0
+TD,wholesale,Sovereign,governments,2023,1055,0,0.1755,0,0.000166351,0
+TD,wholesale,Sovereign,governments,2024,5065,5,21.4864,0.000987167,0.00424213,0.232705
+TD,wholesale,Sovereign,governments,2025,4336,4,12.4185,0.000922509,0.00286405,0.3221

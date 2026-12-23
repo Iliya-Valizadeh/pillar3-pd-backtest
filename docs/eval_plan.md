@@ -221,3 +221,9 @@ pages needed five more rules.
 One old note was wrong. National Bank's footnote says "retail accounts" for the current year
 and "individual borrowers" when the same year is printed again a year later, with the same
 counts. So its unit did not change between 2024 and 2025. The footnote did.
+
+2026-12-22, after the first five-year run. Four additions, none of which replaces a planned
+result: defaults over predicted defaults for each year with all banks together, the same with
+each bank left out in turn, the median of that ratio over the series, and a chart of the first.
+The run also showed that National Bank's 2023 table lists no financial institutions at the
+start of the year, so that series has no rate for that year.
