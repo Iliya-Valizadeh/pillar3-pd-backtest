@@ -9,7 +9,8 @@ Follows docs/decisions/0003-use-five-years-of-tables.md. Reads reports/history_b
 - docs/img/defaults_by_year.png: defaults as a share of the defaults the PDs predicted
 
 A series is one portfolio of one bank followed over the years. The files that `make eval`
-and `make wholesale` write are not touched.
+and `make wholesale` write are not touched. Floats are added with `fsum`, because plain `sum`
+rounds differently in Python 3.11 and 3.12.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from math import sqrt
+from math import fsum, sqrt
 from pathlib import Path
 from statistics import fmean, median, stdev, variance
 from typing import Any
@@ -113,7 +114,7 @@ def join_bands(printed: Iterable[Mapping[str, Any]]) -> list[Row]:
                 "n": n,
                 "n_end": sum(int(b["n_end"]) for b in rows),
                 "k": sum(_k(b) for b in rows),
-                "pd": sum(int(b["n_start"]) * float(b["pd_arith"]) for b in rows) / n,
+                "pd": fsum(int(b["n_start"]) * float(b["pd_arith"]) for b in rows) / n,
             }
         )
     return out
@@ -178,7 +179,7 @@ def pool(joined: Iterable[Mapping[str, Any]]) -> list[Row]:
             continue
         rows = sorted(rows, key=lambda b: int(b["year"]))
         n, k = sum(int(b["n"]) for b in rows), sum(int(b["k"]) for b in rows)
-        expected = sum(int(b["n"]) * float(b["pd"]) for b in rows)
+        expected = fsum(int(b["n"]) * float(b["pd"]) for b in rows)
         test = bt.test_band(k, n, expected / n)
         assert test is not None  # n is above zero in every joined row
         exact = bt.p_binomial(k, n, test.pd)
@@ -213,7 +214,7 @@ def counts(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "bands_tested": len(tested),
         **{c: sum(b["colour"] == c for b in tested) for c in bt.COLOURS},
         "amber_or_red": sum(b["colour"] in ("amber", "red") for b in tested),
-        "expected_amber_or_red_if_pd_right": sum(
+        "expected_amber_or_red_if_pd_right": fsum(
             float(b["chance_of_alarm_if_pd_right"]) for b in tested
         ),
     }
@@ -231,7 +232,7 @@ def series_years(printed: Iterable[Mapping[str, Any]]) -> list[Row]:
     out = []
     for (bank, segment, series, year), rows in sorted(groups.items(), key=lambda kv: kv[0]):
         n, k = sum(int(b["n_start"]) for b in rows), sum(_k(b) for b in rows)
-        expected = sum(float(b["expected_defaults"]) for b in rows)
+        expected = fsum(float(b["expected_defaults"]) for b in rows)
         out.append(
             {
                 "bank": bank,
@@ -274,7 +275,7 @@ def series_tests(years: Iterable[Mapping[str, Any]]) -> list[Row]:
     for rows in by_series(years):
         ratios = [float(s["ratio"]) for s in rows if s["ratio"] is not None]
         k = sum(int(s["k"]) for s in rows)
-        expected = sum(float(s["expected_defaults"]) for s in rows)
+        expected = fsum(float(s["expected_defaults"]) for s in rows)
         p, colour = ratio_test(ratios) if len(ratios) >= MIN_YEARS else (None, "not tested")
         out.append(
             {
@@ -341,7 +342,7 @@ def estimate_shock(years: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, An
         # Obligor-weighted, so it is the value Basel would use for the average obligor.
         pairs = [(int(s["n"]), s) for rows in used for s in rows]
         segment = str(used[0][0]["segment"])
-        basel = sum(
+        basel = fsum(
             n * basel_rho(segment, str(s["series"]), float(s["pd"])) for n, s in pairs
         ) / sum(n for n, _ in pairs)
         out[group] = {
@@ -374,7 +375,7 @@ def basel_rho_of(b: Mapping[str, Any], pd: float) -> float:
 
 
 def expected_in_one_year(printed: Iterable[Mapping[str, Any]], rho: Callable[..., float]) -> float:
-    return sum(
+    return fsum(
         corr.chance_of_alarm_shared_shock(
             int(b["n_start"]), float(b["pd_arith"]), rho(b, float(b["pd_arith"]))
         )
@@ -445,7 +446,7 @@ def segment_summary(
         rows = [b for b in mine if b["year"] == year]
         obligors = sum(int(b["n_start"]) for b in rows)
         defaults = sum(_k(b) for b in rows)
-        expected = sum(float(b["expected_defaults"]) for b in rows)
+        expected = fsum(float(b["expected_defaults"]) for b in rows)
         by_year[str(year)] = {
             **counts(rows),
             **{
