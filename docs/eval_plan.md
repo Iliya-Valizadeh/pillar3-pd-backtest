@@ -215,6 +215,8 @@ pages needed five more rules.
   of the PD, a joined PD is averaged by the obligors at the end of the earlier year, and a
   band whose own PD is 0.00% can be tested, because the earlier report gives one. <!-- not-a-claim -->
 - The t-test needs predicted defaults in at least three years.
+- The check on the date of the PD has four years, so the main pooled test is also shown for the
+  same four years with the printed PDs.
 
 One old note was wrong. National Bank's footnote says "retail accounts" for the current year
 and "individual borrowers" when the same year is printed again a year later, with the same
