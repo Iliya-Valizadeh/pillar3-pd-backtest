@@ -27,7 +27,7 @@ RHO_LOW, RHO_HIGH, RHO_K = 0.12, 0.24, 50.0  # corporates, sovereigns and banks 
 def group_of(portfolio: str) -> str:
     """Companies, banks or governments, from the name the bank prints."""
     name = portfolio.lower()
-    if "corporate" in name:
+    if "corporate" in name or "receivable" in name:
         return "companies"
     if "sovereign" in name:
         return "governments"

@@ -5,7 +5,7 @@ PKG := pillar3_pd_backtest
 RUN := uv run
 DOCS := README.md CLAIMS.md CHANGELOG.md $(wildcard MODEL_CARD.md DATASHEET.md) docs
 
-.PHONY: setup lint test data history eval wholesale multiyear demo check-docs all
+.PHONY: setup lint test data history eval wholesale multiyear bmo demo check-docs all
 
 setup:
 	uv sync
@@ -35,6 +35,10 @@ wholesale:
 # The five-year test and the shared-shock estimate (decision 0003).
 multiyear:
 	$(RUN) python -m $(PKG).multiyear
+
+# The same test on BMO, from PDFs saved by hand (decision 0004).
+bmo:
+	$(RUN) python -m $(PKG).bmo
 
 demo:
 	$(RUN) python -m $(PKG).demo

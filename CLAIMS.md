@@ -115,3 +115,13 @@ one line by hand, add the comment `<!-- not-a-claim -->` to it.
 | Estimated asset correlation net of changes in the PD, other retail | 0.042 | `reports/multiyear_summary.json#shared_shock.other_retail.rho_net_of_pd` | `make multiyear` |
 | Estimated asset correlation net of changes in the PD, companies | 0.029 | `reports/multiyear_summary.json#shared_shock.companies.rho_net_of_pd` | `make multiyear` |
 | Amber or red business bands with the printed PD, 2022 to 2025 (the most in any check) | 2 | `reports/multiyear_summary.json#business.pooled_2022_to_2025.amber_or_red` | `make multiyear` |
+| BMO, companies, 2021 to 2025: defaults predicted, defaults that happened, years above the PD | 2,595; 1,277; 0 | `reports/bmo_summary.json#business.by_series.1` | `make bmo` |
+| BMO, mortgages and home equity lines, 2021 to 2025: defaults predicted, defaults that happened, years above the PD | 22,869; 13,052; 0 | `reports/bmo_summary.json#retail.by_series.2` | `make bmo` |
+| BMO, small business, 2021 to 2025: defaults predicted, defaults that happened, years above the PD | 22,344; 19,732; 3 | `reports/bmo_summary.json#retail.by_series.3` | `make bmo` |
+| BMO, other retail, 2021 to 2025: defaults predicted, defaults that happened, years above the PD | 482,578; 453,065; 1 | `reports/bmo_summary.json#retail.by_series.0` | `make bmo` |
+| BMO, credit cards and lines, 2021 to 2025: defaults predicted, defaults that happened, years above the PD | 333,977; 379,665; 5 | `reports/bmo_summary.json#retail.by_series.1` | `make bmo` |
+| BMO business bands tested over five years, and green | 36; 36 | `reports/bmo_summary.json#business.pooled` | `make bmo` |
+| BMO retail bands tested over five years, and red | 20; 6 | `reports/bmo_summary.json#retail.pooled` | `make bmo` |
+| Totals printed by BMO that were checked | 74 | `reports/bmo_summary.json#sources.printed_totals` | `make bmo` |
+| Retail portfolios of six banks, and those with fewer defaults than predicted | 24; 23 | `reports/bmo_summary.json#six_banks.retail` | `make bmo` |
+| Business portfolios of six banks, and those with fewer defaults than predicted | 20; 20 | `reports/bmo_summary.json#six_banks.business` | `make bmo` |
